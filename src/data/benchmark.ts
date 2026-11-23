@@ -138,6 +138,22 @@ export const BM = {
           'I\u2019m really glad I got to be part of your OC, and even more grateful to have had you as a leader and a friend.',
         ],
       },
+      {
+        id: 'benchmark-testimonial-02',
+        name: 'Harrish Andrew',
+        role: 'OC Vice President, Logistics and Events, Benchmark 3.0',
+        preview: 'Despite my lack of experience and the doubts I had about my own abilities, Yohan believed in me and trusted me with the responsibility of being the Organizing Committee Vice President for Logistics. He saw potential in me that I couldn’t see in myself at the time.',
+        paragraphs: [
+          'Before joining the Organizing Committee of Benchmark 3.0, I had very little experience working in an OC. In fact, Benchmark 3.0 was where I learned what being part of an Organizing Committee truly meant, how an OC functions, how to collaborate with people, handle responsibilities, solve problems, and work together towards delivering a successful event.',
+          'Despite my lack of experience and the doubts I had about my own abilities, Yohan believed in me and trusted me with the responsibility of being the Organizing Committee Vice President for Logistics. He saw potential in me that I couldn’t see in myself at the time.',
+          'Throughout the journey, Yohan patiently guided me and taught me how to manage tasks, handle challenges, approach problems, and fulfil my responsibilities as an OC member. Even when I lacked confidence or wasn’t sure how to handle certain situations, he was always willing to guide me and help me learn.',
+          'Of course, the journey wasn’t easy. We faced numerous challenges and obstacles throughout the preparation of the event. However, Yohan handled every situation with patience, dedication, and great coordination. His ability to bring the committee together, guide the members, and keep everyone moving towards the same goal played a huge role in making Benchmark 3.0 a success. A huge hats off to Yohan and every member of the OC who put in their hard work and dedication to make this event one of the most memorable experiences in AIESEC in SLIIT.',
+          'Beyond Benchmark 3.0, Yohan has also been a personal mentor to me. He encouraged me to step out of my comfort zone, apply for more Organizing Committees at the Local Committee level, and pursue opportunities at the national level. He helped me build confidence in myself and recognise the opportunities and possibilities ahead of me.',
+          'There were times when I doubted my abilities and questioned whether I was capable of taking on greater responsibilities. But Yohan constantly encouraged me, motivated me, and showed me that I was capable of achieving much more than I thought.',
+          'Sometimes, all it takes is one person believing in you before you learn to believe in yourself. For me, Yohan was that person.',
+          'I’m genuinely grateful for the trust, guidance, patience, and opportunities he gave me. Thank you, Yohan, for not only helping me become a better OC member but also for helping me grow as an individual and a leader.',
+        ],
+      },
     ],
   },
 
