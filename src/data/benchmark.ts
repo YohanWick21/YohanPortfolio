@@ -126,7 +126,7 @@ export const BM = {
       {
         id: 'benchmark-testimonial-01',
         name: 'Warsha Herath',
-        role: 'Marketing Vice President, Benchmark 3.0',
+        role: 'OC Vice President, Marketing, Benchmark 3.0',
         preview: 'I was just a newbie when Yohan interviewed me for the OC. Despite being new and having little experience, he believed in me and gave me the chance to be part of his team. Little did I know that this opportunity would become the beginning of an entirely new journey in my life.',
         paragraphs: [
           'My journey with AIESEC took a completely different turn when I got the opportunity to be part of the Organizing Committee of Benchmark 3.0 as a Marketing Vice President. And Yohan was the person who made that opportunity possible.',
