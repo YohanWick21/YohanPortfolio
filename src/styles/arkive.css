@@ -183,3 +183,16 @@
 .ar-pal>div{padding:clamp(.8rem,1.6vw,1.4rem);display:flex;flex-direction:column;gap:.2rem}
 .ar-pal b{font-weight:600;font-size:clamp(1.2rem,2.2vw,2rem);letter-spacing:-.03em;margin-bottom:auto}
 .ar-pal span{font-size:.78rem;font-weight:600;opacity:.85}
+
+/* Social carousels */
+.ar-soc .ar-split{margin-bottom:clamp(2.4rem,5vw,4rem)}
+.ar-ser{margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(1.6rem,3vw,2.4rem);border-top:1px solid var(--line)}
+.ar-ser-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.6rem clamp(1.6rem,6vw,6rem);align-items:start;margin-bottom:1.6rem}
+.ar-ser-h h3{grid-row:1/3;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.ar-ser-h p{color:var(--mute);line-height:1.6;max-width:56ch}
+.ar-ser-h span{font-size:.8rem;color:var(--dim)}
+.ar-strip{list-style:none;margin:0;padding:0 0 1rem;display:flex;gap:clamp(.8rem,1.6vw,1.4rem);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.ar-strip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.ar-strip li{flex:0 0 clamp(250px,26vw,340px);scroll-snap-align:start}
+.ar-strip img{display:block;width:100%;height:auto;aspect-ratio:900/1164;border:1px solid var(--line)}
+@media (max-width:980px){.ar-ser-h{grid-template-columns:1fr}.ar-ser-h h3{grid-row:auto}.ar-strip li{flex-basis:72vw}}

@@ -88,9 +88,31 @@ const schema = {
     </div>
   </section>
 
+  <section class="ar-sec ar-dark ar-soc" aria-labelledby="ar-soc">
+    <div class="ar-in">
+      <p class="ar-ch"><b>Topic 04</b><span>Social content</span></p>
+      <div class="ar-split">
+        <Reveal client:visible><h2 id="ar-soc" class="ar-h2">{AK.social.title}</h2></Reveal>
+        <Reveal client:visible><p class="ar-p">{AK.social.lead}</p></Reveal>
+      </div>
+    </div>
+    {AK.social.series.map((sr: any) => (
+      <div class="ar-in ar-ser">
+        <div class="ar-ser-h">
+          <h3>{sr.name}</h3>
+          <p>{sr.body}</p>
+          <span>{sr.count} slides, swipe or scroll</span>
+        </div>
+        <ul class="ar-strip" tabindex="0" role="list" aria-label={`${sr.name}, ${sr.count} slides`} data-lenis-prevent-touch>
+          {sr.alts.map((alt: string, i: number) => <li><img src={`/assets/arkive/social-${sr.id}-${i+1}.webp`} alt={alt} width="900" height="1164" loading="lazy" decoding="async" /></li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+
   <section class="ar-sec ar-slate ar-web" aria-labelledby="ar-web">
     <div class="ar-in">
-      <p class="ar-ch"><b>Topic 04</b><span>The digital experience</span></p>
+      <p class="ar-ch"><b>Topic 05</b><span>The digital experience</span></p>
       <div class="ar-split">
         <Reveal client:visible><h2 id="ar-web" class="ar-h2">{AK.digital.title}</h2></Reveal>
         <div>{AK.digital.body.map((t: string) => <Reveal client:visible><p class="ar-p">{t}</p></Reveal>)}</div>
@@ -160,7 +182,7 @@ const schema = {
 
   <section class="ar-sec ar-dark ar-sys" aria-labelledby="ar-sys">
     <div class="ar-in">
-      <p class="ar-ch"><b>Topic 05</b><span>The operating system</span></p>
+      <p class="ar-ch"><b>Topic 06</b><span>The operating system</span></p>
       <div class="ar-split">
         <Reveal client:visible><h2 id="ar-sys" class="ar-h2">{AK.system.title}</h2></Reveal>
         <Reveal client:visible><p class="ar-p">{AK.system.lead}</p></Reveal>
@@ -190,7 +212,7 @@ const schema = {
 
   <section class="ar-sec ar-light ar-founders" aria-labelledby="ar-fd">
     <div class="ar-in">
-      <p class="ar-ch"><b>Topic 06</b><span>The people</span></p>
+      <p class="ar-ch"><b>Topic 07</b><span>The people</span></p>
       <div class="ar-split">
         <Reveal client:visible><h2 id="ar-fd" class="ar-h2">{AK.founders.title}</h2></Reveal>
         <Reveal client:visible><p class="ar-p">{AK.founders.lead}</p></Reveal>
@@ -211,7 +233,7 @@ const schema = {
 
   <section class="ar-sec ar-dark ar-next" aria-labelledby="ar-next">
     <div class="ar-in">
-      <p class="ar-ch"><b>Topic 07</b><span>Where we are</span></p>
+      <p class="ar-ch"><b>Topic 08</b><span>Where we are</span></p>
       <Reveal client:visible><h2 id="ar-next" class="ar-h2 ar-wide">{AK.next.title}</h2></Reveal>
       <div class="ar-split">
         <div>{AK.next.body.map((t: string) => <Reveal client:visible><p class="ar-p">{t}</p></Reveal>)}</div>

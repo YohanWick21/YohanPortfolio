@@ -71,6 +71,18 @@ export const AK = {
       ['A process you can read.', 'Four steps, Discover, Define, Build and Measure, set out plainly so a visitor knows what working with us looks like.'],
     ],
   },
+  social: {
+    title: 'Content that sounds like the studio.',
+    lead: 'The same palette and typeface carry into social. Three carousels show how Arkive explains itself: plainly, one idea at a time, in the brand\'s colours.',
+    series: [
+      { id: 'asm', name: 'Some assembly required', count: 7, body: 'Arkive\'s process told as five steps (understand, clarify, build, learn, grow), each drawn as blocks that stack up. The last slide lists what is not in the box.',
+        alts: ['Some assembly required. We do the assembly.', 'Step 1, Understand. We learn your business, product, customers and proof before we touch anything.', 'Step 2, Clarify. We fix the positioning and the message so your story is simple enough to repeat.', 'Step 3, Build. We make the website, content, creative or campaigns that tell that story.', 'Step 4, Learn. We measure what happens and read the signals.', 'Step 5, Grow. We keep what works and cut what does not.', 'Not included: templates, buzzwords and strategy decks nobody uses.'] },
+      { id: 'brief', name: 'Brief check', count: 5, body: 'A mock brief for a local bakery, with the weak answer circled and a sticky note that corrects it. Each post teaches one habit: pick one audience, one message, one platform, one goal and one way to think about spend.',
+        alts: ['Brief check 01. Audience: Everyone, crossed out. Nobody buys from everyone. Pick one person.', 'Brief check 02. Message: Best quality, crossed out. Pick one thing you do better. Say only that.', 'Brief check 03. Platforms: All of them, crossed out. Be great on one before you show up on five.', 'Brief check 04. Goal: Awareness, crossed out. Aware of what? By when? Measured how?', 'Brief check 05. Spend: Whatever\'s left, crossed out. Work out what a customer is worth first.'] },
+      { id: 'menu', name: 'The first call menu', count: 5, body: 'The questions Arkive asks on a first call, laid out as a menu, each with the reason it gets asked.',
+        alts: ['Starter. What happens if this works?', 'Main. What have you already tried?', 'Side. Who has to say yes?', 'Dessert. What would make you walk away from us?', 'Chef\'s special. What does your best customer say about you?'] },
+    ],
+  },
   system: {
     title: 'Building beyond the brand.',
     lead: 'Arkive was never meant to be only an identity and a website. Someone has to say yes, and then the business has to work. So we built the foundations to operate as a studio, not just look like one.',
