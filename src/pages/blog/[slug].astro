@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { resolveCreativeSlots } from '../../plugins/creative-slots.mjs';
 export async function getStaticPaths() {
   const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
   return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, prev: posts[(i + posts.length - 1) % posts.length], next: posts[(i + 1) % posts.length] } }));
@@ -9,7 +10,15 @@ export async function getStaticPaths() {
 const { post, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h: any) => h.depth === 2);
+// Only articles that use <ev-slot> creative slots are rendered from resolved HTML. Every other article keeps <Content />.
+const slotted = post.rendered?.html?.includes('<ev-slot') ? resolveCreativeSlots(post.rendered.html) : null;
 const d = post.data;
+const cta = d.cta ?? {
+  title: 'Got something rough?',
+  text: 'I turn rough ideas into brands people remember. Send me yours and I will come back with a first idea.',
+  primary: { label: 'Start a project', href: '/contact/' },
+  secondary: { label: 'See the work', href: '/work/' },
+};
 const stamp = d.published ? new Date(d.published + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 const schema = {
@@ -39,15 +48,15 @@ const schema = {
             <ol>{toc.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </aside>
         )}
-        <div class="prose"><Content /></div>
+        <div class="prose">{slotted ? <Fragment set:html={slotted} /> : <Content />}</div>
       </div>
     </div>
     <section class="sec a-end">
       <ul class="tag-row">{d.tags.map((t: string) => <li>{t}</li>)}</ul>
       <div class="a-cta">
-        <h2 class="display">Got something rough?</h2>
-        <p>I turn rough ideas into brands people remember. Send me yours and I will come back with a first idea.</p>
-        <div class="btns"><a class="btn" href="/contact/">Start a project</a><a class="btn line" href="/work/">See the work</a></div>
+        <h2 class="display">{cta.title}</h2>
+        <p>{cta.text}</p>
+        <div class="btns"><a class="btn" href={cta.primary.href}>{cta.primary.label}</a>{cta.secondary && <a class="btn line" href={cta.secondary.href}>{cta.secondary.label}</a>}</div>
       </div>
     </section>
     <nav class="pn paper" aria-label="More articles">

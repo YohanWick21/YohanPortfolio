@@ -113,3 +113,97 @@ body{font-family:var(--body);line-height:1.62}
 .prose th,.prose td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--rule)}
 .prose th{font-weight:800;border-bottom:2px solid var(--stock);white-space:nowrap}
 @media (max-width:980px){.a-layout.has-toc{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Article: Benchmark event marketing visuals ----------
+   Every class starts with .ev- so no other page or article is affected.
+   The site runs the light theme here: --stock is the dark ink, --ink is the cream paper. */
+.ev-label{margin:2.4rem 0 .8rem;font-family:var(--mono);font-size:.75rem;line-height:1.5;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ev-note{margin:-.6rem 0 2rem;font-family:var(--mono);font-size:.72rem;line-height:1.5;color:var(--mute)}
+
+/* 1. Facts strip */
+.ev-stats{list-style:none;margin:2rem 0 .9rem;padding:1.1rem 0 1.2rem;border-top:2px solid var(--stock);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ev-stats li{margin:0;padding:.1rem 1rem .1rem 0;display:grid;gap:.35rem;align-content:start}
+.ev-stats li+li{padding-left:1rem;border-left:1px solid var(--rule)}
+.ev-stats b{font-family:var(--display);font-style:italic;font-weight:900;line-height:.95;font-size:clamp(2rem,4.4vw,2.6rem)}
+.ev-stats b i{color:var(--acid);font-style:italic}
+.ev-stats span{font-family:var(--mono);font-size:.7rem;line-height:1.4;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+@media (max-width:560px){
+  .ev-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.1rem}
+  .ev-stats li:nth-child(odd){padding-left:0;border-left:0}
+  .ev-stats li:nth-child(even){padding-left:1rem;border-left:1px solid var(--rule)}
+}
+
+/* 2. Three phases as a timeline */
+.ev-phases{list-style:none;margin:2rem 0 2.2rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.4rem}
+.ev-phase{margin:0;position:relative;padding-top:2.6rem}
+.ev-phase::before{content:"";position:absolute;left:0;right:-1.4rem;top:.95rem;height:2px;background:var(--stock)}
+.ev-phase:last-child::before{right:0}
+.ev-phase::after{content:"";position:absolute;left:0;top:.35rem;width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid var(--stock);background:var(--ink)}
+.ev-phase:nth-child(2)::after{background:var(--electric)}
+.ev-phase:nth-child(3)::after{background:var(--acid)}
+.ev-no{display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ev-phase h3{margin:.15rem 0 .6rem;font-family:var(--display);font-style:italic;text-transform:uppercase;font-weight:900;font-size:clamp(1.8rem,3vw,2.2rem);line-height:.95}
+.ev-phase p{margin:0 0 .8rem;font-size:.9rem;line-height:1.5}
+.ev-phase dl{margin:0;display:grid;gap:.7rem;font-size:.86rem;line-height:1.45}
+.ev-phase dt{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ev-phase dd{margin:.1rem 0 0}
+@media (max-width:720px){
+  .ev-phases{grid-template-columns:1fr}
+  .ev-phase{padding:0 0 1.8rem 2.5rem}
+  .ev-phase::before{left:.6rem;right:auto;top:1.2rem;bottom:0;width:2px;height:auto}
+  .ev-phase:last-child::before{display:none}
+  .ev-phase::after{top:.25rem}
+}
+
+/* 3. Campaign creative slots (filled automatically when the image exists, see src/plugins/remark-creative-slots.mjs) */
+.ev-creatives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem}
+.ev-creative{margin:0}
+.ev-frame{aspect-ratio:4/5;overflow:hidden;border:1.5px solid var(--stock);background:var(--ink2,#E8E1D4)}
+.ev-creative.is-empty .ev-frame{border-style:dashed}
+.prose .ev-frame img{width:100%;height:100%;margin:0;border:0;object-fit:cover}
+.ev-ph{height:100%;display:grid;place-content:center;gap:.4rem;padding:1rem;text-align:center;background:repeating-linear-gradient(135deg,rgba(7,7,7,.07) 0 10px,transparent 10px 20px)}
+.ev-ph .mono{color:var(--mute);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.ev-ph b{font-family:var(--mono);font-size:.68rem;font-weight:700;overflow-wrap:break-word;line-height:1.4}
+.ev-ph small{font-size:.74rem;line-height:1.4;color:var(--mute)}
+.ev-creative figcaption{margin-top:.6rem;font-size:.84rem;line-height:1.45}
+.ev-creative figcaption .mono{display:block;color:var(--mute);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
+@media (max-width:640px){
+  .ev-creatives{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;padding:0 var(--pad) .6rem;margin-inline:calc(var(--pad) * -1);scrollbar-width:thin}
+  .ev-creative{flex:0 0 68%;scroll-snap-align:start}
+}
+
+/* 4. Committee as one connected operation */
+.ev-org{margin:2rem 0}
+.ev-org-ring{border:1.5px dashed var(--stock);padding:1.1rem 1.1rem 1.2rem}
+.ev-org-ring>.mono{margin:0 0 1rem;color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev-web{position:relative;aspect-ratio:100/60;max-width:34rem;margin-inline:auto}
+.ev-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ev-links line{stroke:var(--stock);stroke-width:2;vector-effect:non-scaling-stroke}
+.ev-node{position:absolute;display:grid;place-items:center;text-align:center;padding:.3rem .4rem;border:1.5px solid var(--stock);background:var(--ink);font-weight:800;font-size:clamp(.66rem,2.3vw,.88rem);line-height:1.2}
+.ev-node.hub{background:var(--electric);box-shadow:5px 5px 0 var(--stock)}
+.ev-node.n1,.ev-node.n2,.ev-node.n3{top:0;width:31%;height:40%}
+.ev-node.n1{left:0}.ev-node.n2{left:34.5%}.ev-node.n3{right:0}
+.ev-node.hub{left:30%;width:40%;top:70%;height:30%;font-size:clamp(.8rem,2.8vw,1.05rem)}
+.ev-support{list-style:none;margin:1.1rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.ev-support li{margin:0;padding:.35rem .8rem;border:1.5px solid var(--stock);font-weight:700;font-size:.84rem}
+.ev-org figcaption{margin-top:.8rem;font-size:.86rem;line-height:1.5;color:var(--mute)}
+
+/* 5. Results against the plan */
+.ev-result{margin:2rem 0}
+.ev-row{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.6rem 1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--rule)}
+.ev-row:last-of-type{border-bottom:1px solid var(--rule)}
+.ev-row>span{font-weight:800;font-size:.92rem;line-height:1.25}
+.ev-bars{display:grid;gap:.4rem}
+.ev-bar{font-style:normal;display:flex;align-items:center;height:1.9rem;width:var(--w);min-width:max-content;padding:0 .6rem;font-family:var(--mono);font-size:.74rem;font-weight:700;white-space:nowrap;transform-origin:left center}
+.ev-bar.plan{border:1.5px dashed var(--stock);background:transparent}
+.ev-bar.got{border:1.5px solid var(--stock);background:var(--electric);color:#070707}
+.ev-result figcaption{margin-top:.8rem;font-size:.86rem;line-height:1.5;color:var(--mute)}
+@media (max-width:520px){.ev-row{grid-template-columns:1fr}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .ev-bar{animation:ev-grow linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+    .ev-stats li{animation:ev-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes ev-grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+    @keyframes ev-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+}
