@@ -15,6 +15,12 @@ const blog = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     medium: z.string().optional(),
+    cta: z.object({
+      title: z.string(),
+      text: z.string(),
+      primary: z.object({ label: z.string(), href: z.string() }),
+      secondary: z.object({ label: z.string(), href: z.string() }).optional(),
+    }).optional(),
   }),
 });
 export const collections = { blog };

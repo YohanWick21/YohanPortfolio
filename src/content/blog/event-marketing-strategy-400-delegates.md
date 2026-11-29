@@ -1,5 +1,5 @@
 ---
-title: "Event Marketing Strategy: How We Got 400+ Delegates to a Student UI/UX Event"
+title: "The Event Marketing Strategy Behind 400+ Delegates"
 description: "An event marketing plan from Benchmark 3.0: 600+ registrations, 400+ delegates and a 100-team hackathon. Audience design, phased promotion, team structure and what I'd change."
 tags: ["Event Marketing", "Strategy", "Benchmark 3.0"]
 badge: "Case Study"
@@ -7,11 +7,28 @@ order: 1
 minutes: 7
 published: "2026-11"
 cover: "/assets/blog/benchmark-event-marketing-cover.webp"
-coverAlt: "Benchmark 3.0 event marketing playbook: 600+ registrations, 400+ delegates, 100 hackathon teams"
+coverAlt: "The event marketing strategy behind 400+ delegates: Benchmark 3.0, 600+ registrations, 400+ delegates, 100 hackathon teams"
+cta:
+  title: "Planning an event or campaign?"
+  text: "Let's build a strategy that gets people through the door."
+  primary:
+    label: "Start a project"
+    href: "/contact/#brief"
+  secondary:
+    label: "See the Benchmark 3.0 case study"
+    href: "/work/benchmark-3/"
 ---
 *Benchmark 3.0 was a two-day UI/UX event with a 100-team hackathon, run by an 18-person committee. It ended with 600+ registrations, 400+ delegates in the room and the Most Outstanding Event award at AIESEC in SLIIT. This is the plan behind the numbers, including the parts that didn't work.*
 
 I was the Organising Committee President. Below is the structure we used, written so you can lift it for your own event. If you only read one section, read section 3.
+
+<ul class="ev-stats" aria-label="Benchmark 3.0 at a glance">
+  <li><b>600<i>+</i></b><span>Registrations</span></li>
+  <li><b>400<i>+</i></b><span>Delegates</span></li>
+  <li><b>100</b><span>Hackathon teams</span></li>
+  <li><b>18</b><span>Organising committee members</span></li>
+</ul>
+<p class="ev-note">Benchmark 3.0, AIESEC in SLIIT. Event days: 30 Nov and 7 Dec 2024.</p>
 
 ## 1. The number that matters is not registrations
 
@@ -40,6 +57,36 @@ Each segment got its own message in the content. A beginner and a captain do not
 ## 3. Use phases, and give each phase one job
 
 Announcing once and repeating it is the most common event marketing failure. Attention decays, and the same message gets ignored. We ran three phases, and each had exactly one job:
+
+<ol class="ev-phases" aria-label="The three campaign phases">
+  <li class="ev-phase">
+    <span class="ev-no">Phase 01</span>
+    <h3>Intrigue</h3>
+    <p>Build awareness and curiosity around the event before revealing everything.</p>
+    <dl>
+      <div><dt>Role in the campaign</dt><dd>The opening. Create questions rather than sign-ups.</dd></div>
+      <div><dt>Content</dt><dd>Teasers that withhold details.</dd></div>
+    </dl>
+  </li>
+  <li class="ev-phase">
+    <span class="ev-no">Phase 02</span>
+    <h3>Proof</h3>
+    <p>Communicate the value of attending through announcements, speakers, event information and the hackathon opportunity.</p>
+    <dl>
+      <div><dt>Role in the campaign</dt><dd>The middle. Turn curiosity into evidence, and make the registration push.</dd></div>
+      <div><dt>Content</dt><dd>Speakers, the hackathon problem, what you leave with.</dd></div>
+    </dl>
+  </li>
+  <li class="ev-phase">
+    <span class="ev-no">Phase 03</span>
+    <h3>Urgency</h3>
+    <p>Encourage registrations through clear calls to action and time-sensitive communication.</p>
+    <dl>
+      <div><dt>Role in the campaign</dt><dd>The close. Convert the undecided.</dd></div>
+      <div><dt>Content</dt><dd>Real deadlines and real numbers. Never invented scarcity.</dd></div>
+    </dl>
+  </li>
+</ol>
 
 **Phase 1: Intrigue (job: create questions).**
 Teasers that withhold details. Success looks like people asking "what is this?" in comments and DMs, not signups.
@@ -79,6 +126,27 @@ An 18-person committee is big enough to be chaotic. We split it into seven depar
 
 A weekly sync-up, our OC meeting (OCM), kept the departments in step.
 
+<figure class="ev-org">
+  <div class="ev-org-ring">
+    <p class="mono">Benchmark 3.0 organising committee, led by the President</p>
+    <div class="ev-web">
+      <svg class="ev-links" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line x1="50" y1="42" x2="15.5" y2="24"/>
+        <line x1="50" y1="42" x2="50" y2="24"/>
+        <line x1="50" y1="42" x2="84.5" y2="24"/>
+      </svg>
+      <span class="ev-node n1">Public relations</span>
+      <span class="ev-node n2">Partnership development</span>
+      <span class="ev-node n3">Delegate experience</span>
+      <span class="ev-node hub">Marketing</span>
+    </div>
+    <ul class="ev-support" aria-label="Other functions in the same operation">
+      <li>Logistics</li><li>Finance</li><li>Web development</li>
+    </ul>
+  </div>
+  <figcaption>Seven functions, one event. The lines link marketing with PR, partnership development and delegate experience, because what the event said, who backed it and how delegates experienced it all shaped one another.</figcaption>
+</figure>
+
 If you're running a team this size, these are the habits I'd put in place from day one:
 
 - **One owner per deliverable.** Every poster, post and email has one named person, not a team "responsible" for it.
@@ -108,6 +176,32 @@ Honest admission: **we didn't track registration sources.** We knew the total wa
 ## The takeaway
 
 The room filled because we did four things deliberately: we planned backwards from attendance, spoke to distinct audiences, gave each phase a single job, and used the hackathon so every team recruited more people. It came down to decisions made early.
+
+<figure class="ev-result">
+  <p class="ev-label" style="margin-top:0">Against the plan</p>
+  <div class="ev-row">
+    <span>Registrations</span>
+    <div class="ev-bars" aria-label="Registrations: target 300, result 600 plus">
+      <i class="ev-bar plan" style="--w:50%">Target 300</i>
+      <i class="ev-bar got" style="--w:100%">600+</i>
+    </div>
+  </div>
+  <div class="ev-row">
+    <span>Delegates in the room</span>
+    <div class="ev-bars" aria-label="Delegates: target 150, result 400 plus">
+      <i class="ev-bar plan" style="--w:25%">Target 150</i>
+      <i class="ev-bar got" style="--w:66.7%">400+</i>
+    </div>
+  </div>
+  <div class="ev-row">
+    <span>Hackathon teams</span>
+    <div class="ev-bars" aria-label="Hackathon: 100 teams, 25 shortlisted to present on Day 2">
+      <i class="ev-bar got" style="--w:100%">100 teams</i>
+      <i class="ev-bar plan" style="--w:25%">25 on Day 2</i>
+    </div>
+  </div>
+  <figcaption>Dashed bars show the plan or the shortlist, solid bars show what happened. As noted above, we did not track which channels brought people in, so this shows the outcome and not what caused it.</figcaption>
+</figure>
 
 If you're planning an event, write your three numbers first, and everything else follows.
 
