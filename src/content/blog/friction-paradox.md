@@ -3,7 +3,7 @@ title: "The Friction Paradox: Why a Seamless Strategy is Killing Your Brand"
 description: "When everything is easy, nothing is memorable. Why strategic friction is the secret to building brand loyalty in 2026."
 tags: ["Marketing Psychology", "Consumer Behaviour", "Brand Strategy", "Content Architecture", "Digital Trends 2026"]
 badge: "Strategy"
-order: 7
+order: 8
 minutes: 3
 cover: "/assets/blog/friction-paradox-cover.webp"
 coverAlt: "The Friction Paradox cover: a brass padlock on an orange background labelled earned access only"

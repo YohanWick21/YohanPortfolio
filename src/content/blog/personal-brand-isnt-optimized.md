@@ -3,7 +3,7 @@ title: "Your Personal Brand Isn't Optimized. It's Just Boring."
 description: "Why perfectly optimized personal brands all look the same, and how to bring a human voice back."
 tags: ["Personal Branding", "Digital Marketing", "Authenticity"]
 badge: "Personal brand"
-order: 9
+order: 10
 minutes: 3
 cover: "/assets/blog/personal-brand-isnt-optimized-cover.webp"
 coverAlt: "Your personal brand isn't optimized. It's just boring. A split dark poster with a jagged dividing line"

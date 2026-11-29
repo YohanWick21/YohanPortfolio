@@ -3,7 +3,7 @@ title: "The Fragmented Self: Why Your Audience Personas Are Dead"
 description: "Human identity is modular in 2026. Why targeting rigid buyer personas is causing brands to lose the battle for attention."
 tags: ["Business", "Psychology", "Marketing Strategy", "Media", "Creativity"]
 badge: "Strategy"
-order: 6
+order: 7
 minutes: 3
 cover: "/assets/blog/fragmented-self-cover.webp"
 coverAlt: "The Fragmented Self cover: bold title over angular, fractured colour shapes"

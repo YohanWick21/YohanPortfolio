@@ -3,7 +3,7 @@ title: "The Architecture of Attention: Why Culture is Your Strongest Marketing L
 description: "How cultural cues and human signals earn attention that generic content cannot."
 tags: ["Marketing Strategy", "Culture", "Branding"]
 badge: "Marketing"
-order: 2
+order: 3
 minutes: 2
 published: "2026-04"
 cover: "/assets/blog/architecture-of-attention-1.webp"

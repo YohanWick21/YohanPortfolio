@@ -3,7 +3,7 @@ title: "The Art of the Hijack: Why ‘Shot on Faber-Castell’ is a Strategic Ma
 description: "How Faber-Castell hijacked the Apple aesthetic to prove that 400 hours of craft can beat a digital sensor. A study in cultural leverage."
 tags: ["Marketing Strategy", "Branding", "Case Study", "Creative Leadership", "Design Thinking"]
 badge: "Case Study"
-order: 4
+order: 5
 minutes: 3
 published: "2026-04"
 cover: "/assets/blog/art-of-the-hijack-1.webp"

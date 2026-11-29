@@ -3,7 +3,7 @@ title: "The Labyrinth Blueprint: Why the Funnel is a 20th Century Relic"
 description: "Why the linear funnel no longer matches how buyers behave, and what to design instead."
 tags: ["Marketing Strategy", "Psychology", "Branding"]
 badge: "Personal"
-order: 3
+order: 4
 minutes: 3
 published: "2026-04"
 cover: "/assets/blog/labyrinth-blueprint-1.webp"

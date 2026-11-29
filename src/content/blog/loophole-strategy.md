@@ -3,7 +3,7 @@ title: "The Loophole Strategy: How TD Bank Hijacked the World’s Biggest Brands
 description: "How Ogilvy Canada helped TD Bank hijack Nike and Apple’s brand equity without asking for permission. A study in strategic framing."
 tags: ["Marketing Strategy", "Branding", "Ogilvy Canada", "Creative Loophole", "Investment Marketing"]
 badge: "Case Study"
-order: 5
+order: 6
 minutes: 3
 published: "2026-05"
 cover: "/assets/medium5.webp"

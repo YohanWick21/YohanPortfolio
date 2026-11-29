@@ -3,7 +3,7 @@ title: "The Ghosts in Our Pockets: What Happens to Our Digital Footprints When W
 description: "What happens to our digital footprints when we disappear, and why intentional curation matters."
 tags: ["Digital Identity", "Culture", "Personal Branding"]
 badge: "Reflection"
-order: 8
+order: 9
 minutes: 5
 cover: "/assets/blog/ghosts-in-our-pockets-cover.webp"
 coverAlt: "The Ghosts in Our Pockets cover: glitched title in a retro terminal style"

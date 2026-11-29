@@ -3,7 +3,7 @@ title: "Why “Messy” Design is Winning in 2026: The Rise of the Anti-AI Aesth
 description: "Why Imperfect by Design is the top marketing trend of 2026, and how to use it without looking sloppy."
 tags: ["Design Trends", "Branding", "UX Design", "Creativity", "Digital Marketing"]
 badge: "Featured"
-order: 1
+order: 2
 minutes: 3
 published: "2026-04"
 cover: "/assets/medium1.webp"
