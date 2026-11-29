@@ -7,6 +7,7 @@ order: 1
 minutes: 7
 published: "2026-11"
 cover: "/assets/blog/benchmark-event-marketing-cover.webp"
+coverArticle: "/assets/blog/benchmark-event-marketing-cover-article.webp"
 coverAlt: "The event marketing strategy behind 400+ delegates: Benchmark 3.0, 600+ registrations, 400+ delegates, 100 hackathon teams"
 cta:
   title: "Planning an event or campaign?"
