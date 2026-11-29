@@ -155,23 +155,6 @@ body{font-family:var(--body);line-height:1.62}
   .ev-phase::after{top:.25rem}
 }
 
-/* 3. Campaign creative slots (filled automatically when the image exists, see src/plugins/remark-creative-slots.mjs) */
-.ev-creatives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem}
-.ev-creative{margin:0}
-.ev-frame{aspect-ratio:4/5;overflow:hidden;border:1.5px solid var(--stock);background:var(--ink2,#E8E1D4)}
-.ev-creative.is-empty .ev-frame{border-style:dashed}
-.prose .ev-frame img{width:100%;height:100%;margin:0;border:0;object-fit:cover}
-.ev-ph{height:100%;display:grid;place-content:center;gap:.4rem;padding:1rem;text-align:center;background:repeating-linear-gradient(135deg,rgba(7,7,7,.07) 0 10px,transparent 10px 20px)}
-.ev-ph .mono{color:var(--mute);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
-.ev-ph b{font-family:var(--mono);font-size:.68rem;font-weight:700;overflow-wrap:break-word;line-height:1.4}
-.ev-ph small{font-size:.74rem;line-height:1.4;color:var(--mute)}
-.ev-creative figcaption{margin-top:.6rem;font-size:.84rem;line-height:1.45}
-.ev-creative figcaption .mono{display:block;color:var(--mute);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
-@media (max-width:640px){
-  .ev-creatives{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;padding:0 var(--pad) .6rem;margin-inline:calc(var(--pad) * -1);scrollbar-width:thin}
-  .ev-creative{flex:0 0 68%;scroll-snap-align:start}
-}
-
 /* 4. Committee as one connected operation */
 .ev-org{margin:2rem 0}
 .ev-org-ring{border:1.5px dashed var(--stock);padding:1.1rem 1.1rem 1.2rem}

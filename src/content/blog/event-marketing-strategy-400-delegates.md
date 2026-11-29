@@ -99,13 +99,6 @@ Real deadlines and real numbers. The rule: never invent scarcity. The audience i
 
 The point of splitting it this way is that each post has a clear reason to exist. If a post doesn't serve the phase's one job, it doesn't go out.
 
-<p class="ev-label">The work behind the phases</p>
-<div class="ev-creatives" role="group" aria-label="Campaign creatives from each phase" tabindex="0">
-  <ev-slot id="benchmark-creative-teaser" phase="Phase 01 / Intrigue" caption="A teaser from the intrigue phase." alt="A Benchmark 3.0 teaser post from the intrigue phase"></ev-slot>
-  <ev-slot id="benchmark-creative-proof" phase="Phase 02 / Proof" caption="A speaker, hackathon or event announcement." alt="A Benchmark 3.0 speaker, hackathon or event announcement from the proof phase"></ev-slot>
-  <ev-slot id="benchmark-creative-urgency" phase="Phase 03 / Urgency" caption="A registration-focused post." alt="A Benchmark 3.0 registration post from the urgency phase"></ev-slot>
-</div>
-
 ## 4. Make the hackathon do the distribution
 
 A hackathon changes the maths of promotion, because **a team is a distribution channel.** One registered captain who needs teammates recruits more people. A 100-team hackathon meant several hundred people, each with a personal reason to bring someone else.
