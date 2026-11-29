@@ -13,6 +13,7 @@ const blog = defineCollection({
     minutes: z.number(),
     published: z.string().optional(),
     cover: z.string().optional(),
+    coverArticle: z.string().optional(),
     coverAlt: z.string().optional(),
     medium: z.string().optional(),
     cta: z.object({

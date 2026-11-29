@@ -30,7 +30,7 @@ const schema = {
 <Base title={`${d.title} | Yohan Wickramasinghe`} desc={d.description} current="blog" og={d.cover} schema={schema}>
   <article>
     <header class={`a-head${d.cover ? ' with-cover' : ''}`}>
-      {d.cover && <figure class="a-cover"><img src={d.cover} alt={d.coverAlt ?? ''} /></figure>}
+      {d.cover && <figure class="a-cover"><img src={d.coverArticle ?? d.cover} alt={d.coverAlt ?? ''} /></figure>}
       <div class="a-intro">
         <p class="crumb mono"><a href="/blog/">Writing</a><span>/</span><span>{d.badge}</span></p>
         <h1 class="display">{d.title}</h1>
