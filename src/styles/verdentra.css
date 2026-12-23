@@ -132,9 +132,11 @@
 /* the hard one */
 .vd-yellow{background:#ffc52e;color:var(--navy)}
 .vd-hard-l{font-weight:600;font-size:clamp(1.1rem,1.5vw,1.3rem);margin-top:1.2rem!important}
-.vd-hard{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:clamp(1.6rem,4vw,4rem);margin-top:clamp(2.2rem,4.5vw,3.8rem)}
+.vd-hard{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:clamp(1.6rem,4vw,4rem);margin-top:clamp(2.2rem,4.5vw,3.8rem)}
 .vd-hard h3{font-size:clamp(1.3rem,2vw,1.75rem);margin-bottom:.8rem}
 .vd-hard p{line-height:1.65;font-size:1.06rem}
+.vd-hard .vd-big{font-weight:700;line-height:1.3;margin-bottom:.9rem}
+.vd-big b{display:block;font-size:clamp(2.3rem,3.7vw,3.5rem);letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
 .vd-lane span+b{margin-top:1rem}
 
 /* lessons */

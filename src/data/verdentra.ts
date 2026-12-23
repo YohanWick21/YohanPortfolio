@@ -92,7 +92,7 @@ export const VD = {
     beats: [
       { t: 'The problem', x: 'By the time we were ready to start, we realised the window was too short. It was also a stretch when not many people were in the office, which is a hard time to get anyone excited about anything.' },
       { t: 'What we did', x: 'We went ahead anyway. There wasn’t time for a slow build, so most of the hype came from word of mouth: people telling people, with fewer of them around to tell.' },
-      { t: 'What happened', x: 'A huge turnout. Next time I’d start earlier, but I’d keep the word of mouth.' },
+      { t: 'What happened', n: 55, of: 'of 115 people joined in', x: 'That’s nearly half the company, with plenty of people away from the office. Next time I’d start earlier, but I’d keep the word of mouth.' },
     ],
   },
 
@@ -102,7 +102,7 @@ export const VD = {
       { t: 'The brand starts inside.', x: 'Culture posts only work if there’s a culture to post about. Leading the events and the CSR work puts me next to the people the brand is meant to describe.' },
       { t: 'Let people speak for the company.', x: 'The best performing work I’ve made here is the work where Verdentra says the least.' },
       { t: 'Solve it once, then run it.', x: 'One strong layout carried five interns. The idea only had to be solved once, and the audience had something to recognise.' },
-      { t: 'Word of mouth is a channel.', x: 'Secret Santa filled up because people talked about it. A post can tell the team something is happening, but a colleague gets them to come.' },
+      { t: 'Word of mouth is a channel.', x: 'Secret Santa worked because people talked about it. A post can tell the team something is happening, but a colleague gets them to come.' },
     ],
   },
   galleryTitle: 'The rest of the wall.',

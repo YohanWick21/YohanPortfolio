@@ -112,7 +112,7 @@ const schema = {
     <div class="vd-in">
       <h2 id="vd-hard">{VD.hard.title}</h2>
       <p class="vd-hard-l">{VD.hard.lead}</p>
-      <div class="vd-hard">{VD.hard.beats.map(b => <div><h3>{b.t}</h3><p>{b.x}</p></div>)}</div>
+      <div class="vd-hard">{VD.hard.beats.map(b => <div><h3>{b.t}</h3>{b.n && <p class="vd-big" data-count><b>Around <span class="vd-n" style={`--to:${b.n};--sfx:''`}><i>{b.n}</i></span></b> {b.of}</p>}<p>{b.x}</p></div>)}</div>
     </div>
   </section>
 
