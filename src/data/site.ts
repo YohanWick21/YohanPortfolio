@@ -68,13 +68,13 @@ const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
 export const CARDS: Record<string, any> = Object.fromEntries(L.cards.map((c: any) => [c.slug, c]));
 CARDS.verdentra = { slug: 'verdentra', category: 'employer', img: 'verdentra-cover.jpg', cat: 'Employer Branding', badge: 'Current',
-  title: 'My First Six Months in Charge of an Employer Brand',
+  title: 'Six Months Building a Brand From the Inside',
   desc: '',
   tags: ['Employer Branding', 'Social Media', 'Internal Comms', 'CSR'] };
 /* The page itself is src/pages/work/verdentra.astro, with copy in verdentra.ts */
 P.verdentra = { chip: 'Verdentra', year: '2026' };
-CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Internal Comms'];
-CARDS.verdentra.desc = 'My first role like this in a professional setting, at a cloud, data and AI consultancy: the thinking, the calls I made and 350,000+ LinkedIn impressions since July.';
+CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Events', 'CSR'];
+CARDS.verdentra.desc = 'My first role like this in a professional setting, at a cloud, data and AI consultancy. I run social media and internal comms, lead the events and CSR committees, and have brought in 350,000+ LinkedIn impressions since July.';
 
 /* ---------- other projects: tighter copy, facts only ---------- */
 const patch = (slug: string, o: any) => { Object.assign(P[slug], o); if (o.desc) CARDS[slug].desc = o.desc; };
@@ -161,7 +161,7 @@ export const ABOUT = {
     'Edited and published digital materials for the faculty community.'][i] ?? x.desc })),
   exp: [
     { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand strategy, visual identity, content and digital experience at a strategy-led creative and digital studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
-    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post', 'Lead the internal communications and engagement that keep the team connected'] },
+    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
     ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.bullets.slice(0, 2) })),
   ],
 };

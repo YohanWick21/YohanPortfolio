@@ -8,8 +8,8 @@ import { VD } from '../../data/verdentra';
 import '../../styles/verdentra.css';
 const cover = asset('verdentra-cover.jpg');
 const post = asset(VD.read.img);
-const pos = (d: number) => `${(d / 214 * 100).toFixed(2)}%`;
-const MONTHS = [['Jun', 0], ['Jul', 30], ['Aug', 61], ['Sep', 92], ['Oct', 122], ['Nov', 153], ['Dec', 183]] as [string, number][];
+const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const T = VD.timeline;
 const wall = [['verdentra-cover.jpg', 'Third anniversary wallpaper'], ['verdentra-poson.jpg', 'Poson greeting'], ['verdentra-wallpaper.jpg', 'Culture wallpaper']].map(([s, tag]) => ({ ...asset(s), tag }));
 const i = ORDER.indexOf('verdentra'), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
 const schema = {
@@ -28,13 +28,27 @@ const schema = {
       <p class="vd-lede">{VD.lede}</p>
       <dl class="vd-facts">{VD.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
     </div>
-    <div class="vd-stats">{VD.stats.map(s => <div><b>{s.value}{s.suffix}</b><span>{s.label}</span></div>)}</div>
+    <div class="vd-stats">{VD.stats.map(s => <div><b class="vd-n" style={`--to:${s.value};--sfx:'${s.suffix}'`} data-count><i>{s.value}{s.suffix}</i></b><span>{s.label}</span></div>)}</div>
     <p class="vd-small">{VD.statNote}</p>
   </header>
 
-  <section class="vd-in vd-time" aria-label="Timeline, June to December 2026">
-    <div class="vd-ruler" aria-hidden="true">{MONTHS.map(([m, d]) => <span style={`left:${pos(d)}`}>{m}</span>)}</div>
-    <ol>{VD.timeline.map(t => <li class={t.up ? 'up' : 'dn'} style={`--x:${pos(t.at)}`}><b>{t.d}</b><span>{t.x}</span></li>)}</ol>
+  <section class="vd-in vd-time" aria-labelledby="vd-time">
+    <div class="vd-lanes">
+      <div class="vd-lane-t vd-o"><h2 id="vd-time">{T.title}</h2><h3>{T.out}</h3></div>
+      <ol class="vd-lane vd-o">{T.outside.map(t => { const im = t.img ? asset(t.img) : null; return <li style={`--c:${t.col}`}>{im && <img src={im.src} alt={t.alt} width={im.w} height={im.h} loading="lazy" />}<b>{t.d}</b><span>{t.x}</span></li>; })}</ol>
+      <div class="vd-ruler" aria-hidden="true">{MONTHS.map(m => <span>{m}</span>)}</div>
+      <div class="vd-lane-t vd-i"><h3>{T.in}</h3><p>{T.note}</p></div>
+      <ol class="vd-lane vd-i">{T.inside.map(t => { const im = t.img ? asset(t.img) : null; return <li style={`--c:${t.col}`}><b>{t.d}</b><span>{t.x}</span>{im && <img src={im.src} alt={t.alt} width={im.w} height={im.h} loading="lazy" />}</li>; })}</ol>
+    </div>
+  </section>
+
+  <section class="vd-sec vd-green" aria-labelledby="vd-role">
+    <div class="vd-in">
+      <h2 id="vd-role">{VD.role.title}</h2>
+      <div class="vd-role">{VD.role.items.map(o => (
+        <article><h3>{o.t}</h3><p class="vd-own">{o.r}</p><div><p>{o.x}</p>{o.list && <ul>{o.list.map(e => <li>{e}</li>)}</ul>}</div></article>
+      ))}</div>
+    </div>
   </section>
 
   <section class="vd-sec vd-tint" aria-labelledby="vd-shift">
@@ -71,12 +85,12 @@ const schema = {
   <section class="vd-sec vd-navy vd-result" aria-labelledby="vd-res">
     <div class="vd-in">
       <h2 id="vd-res">{VD.result.title}</h2>
-      <div class="vd-bar" style={`--s:${(VD.result.share * 100).toFixed(1)}%`}>
-        <div class="a"><b>{VD.result.av}</b><span>{VD.result.a}</span></div>
-        <div class="b"><b>{VD.result.bv}</b><span>{VD.result.b}</span></div>
+      <div class="vd-bar" data-count style={`--s:${(VD.result.share * 100).toFixed(1)}%`}>
+        <div class="a"><b>Nearly <span class="vd-n" style={`--to:${VD.result.av};--sfx:',000'`}><i>{VD.result.av},000</i></span></b><span>{VD.result.a}</span></div>
+        <div class="b"><b>About {VD.result.bv},000</b><span>{VD.result.b}</span></div>
       </div>
       <p class="vd-p">{VD.result.body}</p>
-      <ul class="vd-four">{VD.result.rest.map(n => { const im = asset(`verdentra-interns-${n}.jpg`); return <li><img src={im.src} alt={`Interns, Unfiltered: ${n[0].toUpperCase() + n.slice(1)}`} width={im.w} height={im.h} loading="lazy" /></li>; })}</ul>
+      <ul class="vd-four" data-count>{VD.result.rest.map(n => { const im = asset(`verdentra-interns-${n}.jpg`); return <li><img src={im.src} alt={`Interns, Unfiltered: ${n[0].toUpperCase() + n.slice(1)}`} width={im.w} height={im.h} loading="lazy" /></li>; })}</ul>
     </div>
   </section>
 
@@ -94,7 +108,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="vd-sec vd-green" aria-labelledby="vd-less">
+  <section class="vd-sec vd-tint" aria-labelledby="vd-less">
     <div class="vd-in">
       <h2 id="vd-less">{VD.lessons.title}</h2>
       <div class="vd-less">{VD.lessons.items.map(l => <div><h3>{l.t}</h3><p>{l.x}</p></div>)}</div>
@@ -108,6 +122,14 @@ const schema = {
     </div>
   </section>
 </div>
+<script is:inline>
+  /* Counts and the bar start from zero and play once when they scroll into view. Without JS or with reduced motion they show final values. */
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold: .35 });
+    document.querySelectorAll('.vd [data-count]').forEach(el => { el.classList.add('wait'); io.observe(el); });
+  })();
+</script>
 <nav class="pn paper" aria-label="More projects">
   <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
   <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
