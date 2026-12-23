@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery';
 import Reveal from '../../components/Reveal';
 import { ORDER, P, CARDS, asset } from '../../data/site';
-export function getStaticPaths() { return ORDER.map(slug => ({ params: { slug } })); }
+/* Verdentra has its own page, verdentra.astro */
+export function getStaticPaths() { return ORDER.filter(s => s !== 'verdentra').map(slug => ({ params: { slug } })); }
 const { slug } = Astro.params as { slug: string };
 const p = P[slug], c = CARDS[slug];
 const i = ORDER.indexOf(slug as any), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];

@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Reveal from '../../components/Reveal';
+import Gallery from '../../components/Gallery';
+import VdThinking from '../../components/VdThinking';
+import { asset, P, ORDER } from '../../data/site';
+import { VD } from '../../data/verdentra';
+import '../../styles/verdentra.css';
+const cover = asset('verdentra-cover.jpg');
+const post = asset(VD.read.img);
+const pos = (d: number) => `${(d / 214 * 100).toFixed(2)}%`;
+const MONTHS = [['Jun', 0], ['Jul', 30], ['Aug', 61], ['Sep', 92], ['Oct', 122], ['Nov', 153], ['Dec', 183]] as [string, number][];
+const wall = [['verdentra-cover.jpg', 'Third anniversary wallpaper'], ['verdentra-poson.jpg', 'Poson greeting'], ['verdentra-wallpaper.jpg', 'Culture wallpaper']].map(([s, tag]) => ({ ...asset(s), tag }));
+const i = ORDER.indexOf('verdentra'), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
+const schema = {
+  "@context": "https://schema.org", "@type": "CreativeWork", name: 'Six months at Verdentra', description: VD.seo.desc,
+  url: new URL('/work/verdentra/', Astro.site).href,
+  creator: { "@type": "Person", name: "Yohan Wickramasinghe", url: new URL('/about/', Astro.site).href },
+  about: { "@type": "Organization", name: "Verdentra" },
+};
+---
+<Base title={VD.seo.title} desc={VD.seo.desc} current="work" og={cover.src} schema={schema} footerClass="vd-foot">
+<div class="vd">
+  <header class="vd-hero vd-in">
+    <p class="vd-crumb"><a href="/work/">Work</a> / Verdentra</p>
+    <h1>{VD.h1}</h1>
+    <div class="vd-hero-b">
+      <p class="vd-lede">{VD.lede}</p>
+      <dl class="vd-facts">{VD.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <div class="vd-stats">{VD.stats.map(s => <div><b>{s.value}{s.suffix}</b><span>{s.label}</span></div>)}</div>
+    <p class="vd-small">{VD.statNote}</p>
+  </header>
+
+  <section class="vd-in vd-time" aria-label="Timeline, June to December 2026">
+    <div class="vd-ruler" aria-hidden="true">{MONTHS.map(([m, d]) => <span style={`left:${pos(d)}`}>{m}</span>)}</div>
+    <ol>{VD.timeline.map(t => <li class={t.up ? 'up' : 'dn'} style={`--x:${pos(t.at)}`}><b>{t.d}</b><span>{t.x}</span></li>)}</ol>
+  </section>
+
+  <section class="vd-sec vd-tint" aria-labelledby="vd-shift">
+    <div class="vd-in">
+      <div class="vd-split">
+        <h2 id="vd-shift">{VD.shift.title}</h2>
+        <div>{VD.shift.body.map(t => <p class="vd-p">{t}</p>)}</div>
+      </div>
+      <div class="vd-aud">
+        {VD.audiences.map((a, k) => { const im = asset(a.img); return (
+          <Reveal client:visible delay={k * 0.08}>
+            <article>
+              <div class="vd-aud-i"><img src={im.src} alt={a.alt} width={im.w} height={im.h} loading="lazy" /></div>
+              <p class="vd-who">{a.who}</p>
+              <h3>{a.q}</h3>
+              <p>{a.a}</p>
+            </article>
+          </Reveal>
+        ); })}
+      </div>
+    </div>
+  </section>
+
+  <section class="vd-sec vd-navy" aria-labelledby="vd-read">
+    <div class="vd-in">
+      <div class="vd-split vd-read-h">
+        <h2 id="vd-read">{VD.read.title}</h2>
+        <p class="vd-p">{VD.read.lead}</p>
+      </div>
+      <VdThinking client:visible notes={VD.read.notes} img={post.src} alt={VD.read.alt} w={post.w} h={post.h} />
+    </div>
+  </section>
+
+  <section class="vd-sec vd-navy vd-result" aria-labelledby="vd-res">
+    <div class="vd-in">
+      <h2 id="vd-res">{VD.result.title}</h2>
+      <div class="vd-bar" style={`--s:${(VD.result.share * 100).toFixed(1)}%`}>
+        <div class="a"><b>{VD.result.av}</b><span>{VD.result.a}</span></div>
+        <div class="b"><b>{VD.result.bv}</b><span>{VD.result.b}</span></div>
+      </div>
+      <p class="vd-p">{VD.result.body}</p>
+      <ul class="vd-four">{VD.result.rest.map(n => { const im = asset(`verdentra-interns-${n}.jpg`); return <li><img src={im.src} alt={`Interns, Unfiltered: ${n[0].toUpperCase() + n.slice(1)}`} width={im.w} height={im.h} loading="lazy" /></li>; })}</ul>
+    </div>
+  </section>
+
+  <section class="vd-sec" aria-labelledby="vd-calls">
+    <div class="vd-in">
+      <h2 id="vd-calls">{VD.calls.title}</h2>
+      <div class="vd-calls">
+        {VD.calls.items.map(c => { const im = asset(c.img); return (
+          <article>
+            <div><h3>{c.t}</h3><p class="vd-p">{c.x}</p></div>
+            <img src={im.src} alt={c.alt} width={im.w} height={im.h} loading="lazy" />
+          </article>
+        ); })}
+      </div>
+    </div>
+  </section>
+
+  <section class="vd-sec vd-green" aria-labelledby="vd-less">
+    <div class="vd-in">
+      <h2 id="vd-less">{VD.lessons.title}</h2>
+      <div class="vd-less">{VD.lessons.items.map(l => <div><h3>{l.t}</h3><p>{l.x}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="vd-sec vd-wall" aria-labelledby="vd-wall">
+    <div class="vd-in">
+      <h2 id="vd-wall">{VD.galleryTitle}</h2>
+      <Gallery client:visible items={wall} />
+    </div>
+  </section>
+</div>
+<nav class="pn paper" aria-label="More projects">
+  <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
+  <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
+</nav>
+</Base>

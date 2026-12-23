@@ -68,43 +68,13 @@ const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
 export const CARDS: Record<string, any> = Object.fromEntries(L.cards.map((c: any) => [c.slug, c]));
 CARDS.verdentra = { slug: 'verdentra', category: 'employer', img: 'verdentra-cover.jpg', cat: 'Employer Branding', badge: 'Current',
-  title: 'Building an Employer Brand From the Inside Out',
-  desc: 'x',
+  title: 'My First Six Months in Charge of an Employer Brand',
+  desc: '',
   tags: ['Employer Branding', 'Social Media', 'Internal Comms', 'CSR'] };
-P.verdentra = {
-  title: 'Employer Branding Case Study: Verdentra',
-  chip: 'Verdentra', badge: 'Current', year: '2026', h1: ['Building an Employer', 'Brand From the Inside Out'], desc: CARDS.verdentra.desc,
-  stats: [{ n: '350K+', l: 'LinkedIn impressions, 1 Jul to 23 Dec' }, { n: '50K+', l: 'Instagram views' }, { n: '20K', l: 'Website sessions, same period' }, { n: '2,500', l: 'Visits from the Oct intern series' }],
-  cover: 'verdentra-cover.jpg', ovtitle: 'The idea behind the work',
-  paras: [
-    'Verdentra is a cloud, data and AI consultancy that works with software vendors. I lead its employer branding and communications, so the company is easy to understand and a place people want to join.',
-    'I own the social media output and take every campaign from first idea to published post. I also run the internal communications that keep the team connected. The work below includes Interns, Unfiltered, a five-post series in the interns’ own words, recruitment calls for the blog team, a new joiner welcome template, and celebration pieces like the third anniversary wallpaper and the annual office trip.'],
-  rows: [{ l: 'Role', v: 'Exec. Employer Branding & Comms' }, { l: 'Company', v: 'Verdentra' }, { l: 'Scope', v: 'Social media, internal comms, engagement' }, { l: 'Period', v: 'Since June 2026, posting from 1 July' }],
-  gallery: [
-    ['verdentra-cover.jpg', 'Third anniversary wallpaper'], ['verdentra-interns-akalanka.jpg', 'Interns, Unfiltered: Akalanka'],
-    ['verdentra-blog-team.jpg', 'Blog team recruitment'], ['verdentra-office-trip.jpg', 'Annual office trip'],
-    ['verdentra-interns-thesara.jpg', 'Interns, Unfiltered: Thesara'], ['verdentra-blog-post.jpg', 'Technical blog post'],
-    ['verdentra-movie-night.jpg', 'Movie night'], ['verdentra-interns-seenujan.jpg', 'Interns, Unfiltered: Seenujan'],
-    ['verdentra-new-joiner.jpg', 'New joiner welcome template'], ['verdentra-poson.jpg', 'Poson greeting'],
-    ['verdentra-interns-senal.jpg', 'Interns, Unfiltered: Senal'], ['verdentra-wallpaper.jpg', 'Culture wallpaper'],
-    ['verdentra-interns-umasha.jpg', 'Interns, Unfiltered: Umasha']].map(([src, tag]) => ({ src, tag })),
-  steps: [
-    { t: 'Understand', x: 'Get clear on the audience, whether that is a prospective client, a candidate or the team, and on what the company needs them to feel.' },
-    { t: 'Ideate', x: 'Turn that into a monthly content calendar and campaign ideas before anything is designed.' },
-    { t: 'Create', x: 'Make the posts, carousels and event materials myself, so the idea and the finished piece stay connected. A job post shows the future, not a list of requirements.' },
-    { t: 'Execute', x: 'Publish on a steady calendar, then see what worked. One layout can run across a whole series, as it did for Interns, Unfiltered.' }],
-  concept: {
-    label: 'Every idea sits inside one of five content pillars',
-    pillars: ['Technical point of view', 'Proof of work', 'Partners and ecosystem', 'Careers and culture', 'Community and knowledge'],
-    note: 'Technical thought leadership is led by our COO.' },
-  outcomes: [
-    { t: 'Reach grew on both platforms', x: 'By 14 November, LinkedIn impressions were up 132% on the previous period and reactions were up 184%. Instagram views were up 162%.' },
-    { t: 'One series did the heavy lifting', x: 'In October the five Interns, Unfiltered posts reached nearly 90,000 people on LinkedIn and 6,000 on Instagram, and sent 2,500 visits to the website.' },
-    { t: 'Traffic followed', x: '20,000 website sessions between 1 July and 23 December.' }],
-};
+/* The page itself is src/pages/work/verdentra.astro, with copy in verdentra.ts */
+P.verdentra = { chip: 'Verdentra', year: '2026' };
 CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Internal Comms'];
-CARDS.verdentra.desc = 'Owning social media, internal comms and campaigns for a cloud and AI consultancy. 350,000+ LinkedIn impressions since July, and one intern series drove 2,500 website visits.';
-P.verdentra.desc = CARDS.verdentra.desc;
+CARDS.verdentra.desc = 'My first role like this in a professional setting, at a cloud, data and AI consultancy: the thinking, the calls I made and 350,000+ LinkedIn impressions since July.';
 
 /* ---------- other projects: tighter copy, facts only ---------- */
 const patch = (slug: string, o: any) => { Object.assign(P[slug], o); if (o.desc) CARDS[slug].desc = o.desc; };
