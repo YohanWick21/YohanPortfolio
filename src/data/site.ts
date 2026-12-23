@@ -74,7 +74,7 @@ CARDS.verdentra = { slug: 'verdentra', category: 'employer', img: 'verdentra-cov
 P.verdentra = {
   title: 'Employer Branding Case Study: Verdentra',
   chip: 'Verdentra', badge: 'Current', year: '2026', h1: ['Building an Employer', 'Brand From the Inside Out'], desc: CARDS.verdentra.desc,
-  stats: [{ n: '259K', l: 'LinkedIn impressions, 1 Jul to 14 Nov' }, { n: '32.5K', l: 'Instagram views' }, { n: '15.8K', l: 'Website sessions, same period' }, { n: '2,500', l: 'Visits from the Oct intern series' }],
+  stats: [{ n: '350K+', l: 'LinkedIn impressions, 1 Jul to 23 Dec' }, { n: '50K+', l: 'Instagram views' }, { n: '20K', l: 'Website sessions, same period' }, { n: '2,500', l: 'Visits from the Oct intern series' }],
   cover: 'verdentra-cover.jpg', ovtitle: 'The idea behind the work',
   paras: [
     'Verdentra is a cloud, data and AI consultancy that works with software vendors. I lead its employer branding and communications, so the company is easy to understand and a place people want to join.',
@@ -98,12 +98,12 @@ P.verdentra = {
     pillars: ['Technical point of view', 'Proof of work', 'Partners and ecosystem', 'Careers and culture', 'Community and knowledge'],
     note: 'Technical thought leadership is led by our COO.' },
   outcomes: [
-    { t: 'Reach grew on both platforms', x: 'LinkedIn impressions are up 132% on the previous period and reactions are up 184%. Instagram views are up 162%.' },
+    { t: 'Reach grew on both platforms', x: 'By 14 November, LinkedIn impressions were up 132% on the previous period and reactions were up 184%. Instagram views were up 162%.' },
     { t: 'One series did the heavy lifting', x: 'In October the five Interns, Unfiltered posts reached nearly 90,000 people on LinkedIn and 6,000 on Instagram, and sent 2,500 visits to the website.' },
-    { t: 'Traffic followed', x: '15,807 website sessions from 10,180 users between 1 July and 14 November.' }],
+    { t: 'Traffic followed', x: '20,000 website sessions between 1 July and 23 December.' }],
 };
 CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Internal Comms'];
-CARDS.verdentra.desc = 'Owning social media, internal comms and campaigns for a cloud and AI consultancy. 259,000 LinkedIn impressions since July, and one intern series drove 2,500 website visits.';
+CARDS.verdentra.desc = 'Owning social media, internal comms and campaigns for a cloud and AI consultancy. 350,000+ LinkedIn impressions since July, and one intern series drove 2,500 website visits.';
 P.verdentra.desc = CARDS.verdentra.desc;
 
 /* ---------- other projects: tighter copy, facts only ---------- */
