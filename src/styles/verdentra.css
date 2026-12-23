@@ -129,6 +129,14 @@
 .vd-calls h3{font-size:clamp(1.5rem,2.8vw,2.5rem);letter-spacing:-.035em;margin-bottom:1rem;max-width:19ch}
 .vd-calls img{max-height:27rem;width:auto;justify-self:end;border:1px solid var(--ln)}
 
+/* the hard one */
+.vd-yellow{background:#ffc52e;color:var(--navy)}
+.vd-hard-l{font-weight:600;font-size:clamp(1.1rem,1.5vw,1.3rem);margin-top:1.2rem!important}
+.vd-hard{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:clamp(1.6rem,4vw,4rem);margin-top:clamp(2.2rem,4.5vw,3.8rem)}
+.vd-hard h3{font-size:clamp(1.3rem,2vw,1.75rem);margin-bottom:.8rem}
+.vd-hard p{line-height:1.65;font-size:1.06rem}
+.vd-lane span+b{margin-top:1rem}
+
 /* lessons */
 .vd-less{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,4vw,4rem);margin-top:clamp(2.2rem,4.5vw,3.8rem)}
 .vd-less h3{font-size:clamp(1.3rem,2vw,1.75rem);margin-bottom:.8rem}
@@ -147,7 +155,7 @@
 .foot.vd-foot small,.foot.vd-foot small a{color:#fff;border-top-color:rgba(255,255,255,.35)}
 
 @media (max-width:899px){
-  .vd-split,.vd-hero-b,.vd-aud,.vd-less{grid-template-columns:minmax(0,1fr)}
+  .vd-split,.vd-hero-b,.vd-aud,.vd-less,.vd-hard{grid-template-columns:minmax(0,1fr)}
   .vd-stats{grid-template-columns:1fr 1fr}
   .vd-stats div:first-child{grid-column:1/-1}
   .vd-aud{gap:3rem}

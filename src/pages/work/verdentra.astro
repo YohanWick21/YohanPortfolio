@@ -38,7 +38,7 @@ const schema = {
       <ol class="vd-lane vd-o">{T.outside.map(t => { const im = t.img ? asset(t.img) : null; return <li style={`--c:${t.col}`}>{im && <img src={im.src} alt={t.alt} width={im.w} height={im.h} loading="lazy" />}<b>{t.d}</b><span>{t.x}</span></li>; })}</ol>
       <div class="vd-ruler" aria-hidden="true">{MONTHS.map(m => <span>{m}</span>)}</div>
       <div class="vd-lane-t vd-i"><h3>{T.in}</h3><p>{T.note}</p></div>
-      <ol class="vd-lane vd-i">{T.inside.map(t => { const im = t.img ? asset(t.img) : null; return <li style={`--c:${t.col}`}><b>{t.d}</b><span>{t.x}</span>{im && <img src={im.src} alt={t.alt} width={im.w} height={im.h} loading="lazy" />}</li>; })}</ol>
+      <ol class="vd-lane vd-i">{T.inside.map(t => { const im = t.img ? asset(t.img) : null; return <li style={`--c:${t.col}`}><b>{t.d}</b><span>{t.x}</span>{(t.more ?? []).map(([d, x]) => <><b>{d}</b><span>{x}</span></>)}{im && <img src={im.src} alt={t.alt} width={im.w} height={im.h} loading="lazy" />}</li>; })}</ol>
     </div>
   </section>
 
@@ -105,6 +105,14 @@ const schema = {
           </article>
         ); })}
       </div>
+    </div>
+  </section>
+
+  <section class="vd-sec vd-yellow" aria-labelledby="vd-hard">
+    <div class="vd-in">
+      <h2 id="vd-hard">{VD.hard.title}</h2>
+      <p class="vd-hard-l">{VD.hard.lead}</p>
+      <div class="vd-hard">{VD.hard.beats.map(b => <div><h3>{b.t}</h3><p>{b.x}</p></div>)}</div>
     </div>
   </section>
 

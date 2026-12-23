@@ -5,7 +5,7 @@ export const VD = {
     desc: 'Six months at Verdentra, a cloud, data and AI consultancy: social media, internal comms, events and CSR, how I think through the work, and 350,000+ LinkedIn impressions.',
   },
   h1: 'My first six months building a brand from the inside.',
-  lede: 'I joined Verdentra, a cloud, data and AI consultancy, in June 2026 to run employer branding and comms. I ended up leading its events and its CSR too. It’s my first time doing a role like this in a professional setting, so this page is about how I think as much as what I made.',
+  lede: 'I joined Verdentra, a cloud, data and AI consultancy, in June 2026 to run employer branding and comms. Then I was asked to lead its events and its CSR too. It’s my first time doing a role like this in a professional setting, so this page is about how I think as much as what I made.',
   facts: [['Role', 'Exec. Employer Branding & Comms'], ['Company', 'Verdentra'], ['I run', 'Social media and internal comms'], ['I lead', 'Events and engagement committee, CSR committee'], ['Since', 'June 2026']],
   stats: [{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }],
   statNote: 'From my first post on 1 July to 23 December 2026.',
@@ -25,10 +25,10 @@ export const VD = {
     inside: [
       { col: '4', m: 'September', d: '11 September', x: 'Movie night.', img: 'verdentra-movie-night.jpg', alt: 'Movie night poster' },
       { col: '5', m: 'October', d: '10 and 11 October', x: 'The annual office trip, two days in Wadduwa.', img: 'verdentra-office-trip.jpg', alt: 'Annual office trip poster' },
-      { col: '6', m: 'November', d: 'November', x: 'Diwali at the office.' },
-      { col: '7', m: 'December', d: 'December', x: 'Secret Santa, and a donation to a children’s home.' },
+      { col: '6', m: 'November', d: '9 November', x: 'Diwali at the office.' },
+      { col: '7', m: 'December', d: '4 December', x: 'Games night.', more: [['18 December', 'Secret Santa.'], ['Christmas season', 'School supplies and gifts for a children’s home.']] },
     ],
-    note: 'I lead the committees behind all of these.',
+    note: 'I lead the two committees behind all of these, with at least nine people in each.',
   },
 
   role: {
@@ -36,8 +36,8 @@ export const VD = {
     items: [
       { t: 'Social media', r: 'I own it', x: 'Ideas, writing, design and publishing, all the way through to reading the numbers.' },
       { t: 'Internal comms', r: 'I own it', x: 'New joiner welcomes, announcements, greetings and wallpapers that keep the team in the loop.' },
-      { t: 'Events and engagement', r: 'I lead the committee', x: 'The days people talk about on Monday.', list: ['Movie night', 'Office trip', 'Diwali', 'Games night', 'Secret Santa'] },
-      { t: 'CSR', r: 'I lead the committee', x: 'Verdentra Waves, our work outside the company. Most recently, a donation to a children’s home.' },
+      { t: 'Events and engagement', r: 'I lead a committee of 9+', x: 'I was asked to take this on. It’s the side of the brand that only the team sees.', list: ['Movie night', 'Office trip', 'Diwali', 'Games night', 'Secret Santa'] },
+      { t: 'CSR', r: 'I lead a committee of 9+', x: 'Verdentra Waves, our work outside the company. This Christmas we gave a children’s home essential school supplies, stationery and gifts for the children. I handled the coordination and the comms.' },
     ],
   },
 
@@ -86,13 +86,23 @@ export const VD = {
     ],
   },
 
+  hard: {
+    title: 'The one we nearly ran out of time for.',
+    lead: 'Secret Santa, 18 December.',
+    beats: [
+      { t: 'The problem', x: 'By the time we were ready to start, we realised the window was too short. It was also a stretch when not many people were in the office, which is a hard time to get anyone excited about anything.' },
+      { t: 'What we did', x: 'We went ahead anyway. There wasn’t time for a slow build, so most of the hype came from word of mouth: people telling people, with fewer of them around to tell.' },
+      { t: 'What happened', x: 'A huge turnout. Next time I’d start earlier, but I’d keep the word of mouth.' },
+    ],
+  },
+
   lessons: {
     title: 'What I know now that I didn’t in June.',
     items: [
       { t: 'The brand starts inside.', x: 'Culture posts only work if there’s a culture to post about. Leading the events and the CSR work puts me next to the people the brand is meant to describe.' },
       { t: 'Let people speak for the company.', x: 'The best performing work I’ve made here is the work where Verdentra says the least.' },
       { t: 'Solve it once, then run it.', x: 'One strong layout carried five interns. The idea only had to be solved once, and the audience had something to recognise.' },
-      { t: 'A title is where you start.', x: 'I came in for employer branding and comms. Two committees later, events, CSR and social all feel like one job: giving people a reason to care about this place.' },
+      { t: 'Word of mouth is a channel.', x: 'Secret Santa filled up because people talked about it. A post can tell the team something is happening, but a colleague gets them to come.' },
     ],
   },
   galleryTitle: 'The rest of the wall.',
