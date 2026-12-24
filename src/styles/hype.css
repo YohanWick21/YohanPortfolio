@@ -43,5 +43,9 @@
   .hb-say{grid-template-columns:minmax(0,1fr);gap:.3rem}.hb-say h3:not(:first-child){margin-top:.9rem}
 }
 @media (max-width:480px){.hy-facts{grid-template-columns:minmax(0,1fr);gap:.8rem}}
-/* typographic work card */
-.hy-thumb{position:absolute;inset:0;background:#C8FF00;color:#070707;border:1.5px solid #070707;padding:7% 6%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+/* cover sits beside the title */
+.hy-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.8rem,4vw,4rem);align-items:center}
+.hy-top h1{font-size:clamp(3rem,6.6vw,6.8rem)!important}
+.hy-top .proof{margin:0 11px 11px 0;aspect-ratio:auto;--c:var(--acid)}
+.hy-top .proof img{height:auto;border-color:#070707}
+@media (max-width:860px){.hy-top{grid-template-columns:minmax(0,1fr)}}

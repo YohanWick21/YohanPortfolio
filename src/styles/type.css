@@ -200,8 +200,6 @@ body{font-family:var(--body);line-height:1.62}
 .talk .direct p{margin:.4rem 0 0;color:var(--mute)}
 @media (max-width:860px){.talk{grid-template-columns:minmax(0,1fr)}}
 /* Work page */
-.hy-thumb .display{font-size:clamp(1.8rem,3.6vw,3.4rem);line-height:.8;white-space:nowrap}
-.hy-thumb .display:nth-child(even){align-self:flex-end}
 @media (min-width:821px){
   .pcard.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);grid-template-rows:1fr auto auto auto 1fr}
   .pcard.lead>.proof{grid-row:1/-1}

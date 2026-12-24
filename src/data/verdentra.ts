@@ -6,8 +6,8 @@ export const VD = {
   },
   h1: 'My first six months building a brand from the inside.',
   lede: 'I joined Verdentra, a cloud, data and AI consultancy, in June 2026 to run employer branding and comms. Then I was asked to lead its events and its CSR too. It’s my first time doing a role like this in a professional setting, so this page is about how I think as much as what I made.',
-  facts: [['Role', 'Exec. Employer Branding & Comms'], ['Company', 'Verdentra'], ['I run', 'Social media and internal comms'], ['I lead', 'Events and engagement committee, CSR committee'], ['Since', 'June 2026']],
-  stats: [{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }],
+  facts: [['Role', 'Exec. Employer Branding & Comms'], ['Company', 'Verdentra'], ['I run', 'Social media, website content and internal comms'], ['I lead', 'Events and engagement committee, CSR committee'], ['Since', 'June 2026']],
+  stats: [{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 3, suffix: ',500', label: 'New LinkedIn followers' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }],
   statNote: 'From my first post on 1 July to 23 December 2026.',
 
   /* Two lanes on one June to December ruler. col is the CSS grid column, 1 is June and 7 is December. */
@@ -35,6 +35,7 @@ export const VD = {
     title: 'The title says comms. The job is wider.',
     items: [
       { t: 'Social media', r: 'I own it', x: 'Ideas, writing, design and publishing, all the way through to reading the numbers.' },
+      { t: 'Website and SEO', r: 'I run the content', x: 'Publishing the company blog and making sure pages are optimised for search.' },
       { t: 'Internal comms', r: 'I own it', x: 'New joiner welcomes, announcements, greetings and wallpapers that keep the team in the loop.' },
       { t: 'Events and engagement', r: 'I lead a committee of 9+', x: 'I was asked to take this on. It’s the side of the brand that only the team sees.', list: ['Movie night', 'Office trip', 'Diwali', 'Games night', 'Secret Santa'] },
       { t: 'CSR', r: 'I lead a committee of 9+', x: 'Verdentra Waves, our work outside the company. This Christmas we gave a children’s home essential school supplies, stationery and gifts for the children. I handled the coordination and the comms.' },

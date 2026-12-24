@@ -8,11 +8,13 @@ import { P, ORDER } from '../../data/site';
 import '../../styles/hype.css';
 const i = ORDER.indexOf('hype-invention'), prev = ORDER[i - 1], next = ORDER[i + 1];
 ---
-<Base title="SEO, Paid and Email Copywriting at Hype Invention | Yohan Wickramasinghe" desc={H.desc} current="work">
+<Base title="SEO, Paid and Email Copywriting at Hype Invention | Yohan Wickramasinghe" desc={H.desc} current="work" og="/assets/hype/hype-cover.webp">
   <section class="p-head hy-head">
     <p class="crumb mono"><a href="/work/">Work</a><span>/</span><span>Hype Invention</span></p>
-    <h1 class="display">{H.h1}</h1>
-    <p class="desc">{H.desc}</p>
+    <div class="hy-top">
+      <div><h1 class="display">{H.h1}</h1><p class="desc">{H.desc}</p></div>
+      <div class="proof"><img src="/assets/hype/hype-cover.webp" alt="One line, say it, written six ways: web page, search ad, phone feed, professional post, email and a set of ad tiles" width="1600" height="1000" fetchpriority="high" /></div>
+    </div>
     <dl class="hy-facts">{H.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
   </section>
   <section class="sec paper" aria-labelledby="hy-b">

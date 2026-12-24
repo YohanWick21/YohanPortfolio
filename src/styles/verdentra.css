@@ -26,8 +26,8 @@
 .vd-facts div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.65rem 0;border-top:1px solid var(--ln);font-size:.96rem;line-height:1.45}
 .vd-facts dt{color:var(--soft)}
 .vd-facts dd{font-weight:600}
-.vd-stats{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(1rem,3vw,3rem);margin-top:clamp(2.6rem,5vw,4.4rem);align-items:end}
-.vd-stats b{display:block;font-weight:700;letter-spacing:-.06em;line-height:.95;font-size:clamp(2.6rem,6vw,5.4rem);color:var(--green)}
+.vd-stats{display:grid;grid-template-columns:1.75fr 1fr 1fr 1fr;gap:clamp(1rem,3vw,3rem);margin-top:clamp(2.6rem,5vw,4.4rem);align-items:end}
+.vd-stats b{display:block;font-weight:700;letter-spacing:-.06em;line-height:.95;font-size:clamp(2.4rem,4.6vw,4.2rem);color:var(--green)}
 .vd-stats div:first-child b{font-size:clamp(3.6rem,10vw,9rem)}
 .vd-stats span{display:block;margin-top:.6rem;font-weight:600}
 .vd-small{font-size:.92rem;color:var(--soft);margin-top:1.2rem}
@@ -158,7 +158,7 @@
 
 @media (max-width:899px){
   .vd-split,.vd-hero-b,.vd-aud,.vd-less,.vd-hard{grid-template-columns:minmax(0,1fr)}
-  .vd-stats{grid-template-columns:1fr 1fr}
+  .vd-stats{grid-template-columns:1fr 1fr;align-items:start}
   .vd-stats div:first-child{grid-column:1/-1}
   .vd-aud{gap:3rem}
   .vd-aud-i{height:auto;max-height:none}

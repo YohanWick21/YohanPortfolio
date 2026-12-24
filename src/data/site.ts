@@ -78,7 +78,7 @@ CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign even
 P.verdentra = { chip: 'Verdentra', year: '2026' };
 CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'SEO, Paid and Email', title: 'Writing for Six Channels at Hype Invention',
   desc: 'SEO landing pages, Google, Meta and LinkedIn ad copy, and email content, for clients in Australia, the UK and the US.',
-  tags: ['SEO Content', 'Paid Ad Copy', 'Email'], placeholder: ['Search', 'Meta', 'PMax', 'LinkedIn', 'Email', 'SEO'] };
+  tags: ['SEO Content', 'Paid Ad Copy', 'Email'], src: { src: '/assets/hype/hype-cover.webp', w: 1600, h: 1000 } };
 P['hype-invention'] = { chip: 'Hype Invention', year: '2024/26' };
 CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'Event Marketing & Leadership', title: 'Benchmark 3.0: 400+ Delegates, Target 150',
   desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled our registration target and nearly tripled our attendance target.',
@@ -161,7 +161,7 @@ CARDS.igvirnm.category = 'campaign content';
 CARDS.igvirnm.cat = 'Audience Acquisition';
 CARDS.igvirnm.tags = ['Campaign Marketing', 'Recruitment', 'Social Media'];
 export const FILTERS = [['all', 'All'], ['campaign', 'Campaigns'], ['content', 'Content'], ['event', 'Events'], ['employer', 'Employer brand'], ['branding', 'Branding']];
-export const card = (s: string) => { const c = CARDS[s]; return { slug: s, category: c.category as string, cat: c.cat as string, year: P[s].year as string, title: c.title as string, desc: c.desc as string, tags: c.tags as string[], img: (c.src ?? (c.img ? asset(c.img) : null)) as any, words: c.placeholder as string[] | undefined }; };
+export const card = (s: string) => { const c = CARDS[s]; return { slug: s, category: c.category as string, cat: c.cat as string, year: P[s].year as string, title: c.title as string, desc: c.desc as string, tags: c.tags as string[], img: (c.src ?? (c.img ? asset(c.img) : null)) as any }; };
 
 /* ---------- blog: Medium articles (full text lives on Medium) ---------- */
 const EXCERPTS = [
@@ -184,7 +184,7 @@ export const ABOUT = {
     'Edited the quarterly magazine and managed the club website.',
     'Edited and published digital materials for the faculty community.'][i] ?? x.desc })),
   exp: [
-    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500 new followers in six months', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
+    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500 new followers in six months', 'Publish the company blog and keep website pages optimised for search', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
     { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand positioning, visual identity, content and the website for a creative and technology studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
     ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.company.startsWith('Hype') ? ['Wrote SEO landing pages, blogs and on-page SEO for clients in Australia, the UK and the US', 'Wrote ad copy for Google Search, Performance Max, Meta and LinkedIn, plus content for email flows', 'Covered industries from construction software and CCaaS to wedding dresses and air conditioning'] : x.bullets.slice(0, 2) })),
   ],

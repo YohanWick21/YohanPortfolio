@@ -6,7 +6,6 @@ import StatBand from '../components/StatBand';
 import { Lightbulb, PenTool, Megaphone, BarChart3, ArrowRight, ArrowUpRight, Sparkles, ArrowDown, Send } from 'lucide-react';
 import { getCollection } from 'astro:content';
 import { JOBS, ABOUT, card } from '../data/site';
-import '../styles/hype.css';
 const me = ABOUT.photo;
 const picks = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3'].map(card);
 const COLS = ['var(--electric)', 'var(--pink)'];
@@ -14,11 +13,11 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
 /* Every capability points to the work that shows it */
 const can = [
   { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Marketing communications'], p: 'How we planned Benchmark 3.0 in three phases', href: '/blog/event-marketing-strategy-400-delegates/' },
-  { Ic: Megaphone, t: 'Digital', x: ['Social media', 'SEO content', 'Paid ad copy', 'Email content'], p: 'Six channels at Hype Invention', href: '/work/hype-invention/' },
+  { Ic: Megaphone, t: 'Digital', x: ['Social media', 'SEO and website content', 'Paid ad copy', 'Email content'], p: 'Six channels at Hype Invention', href: '/work/hype-invention/' },
   { Ic: PenTool, t: 'Creative', x: ['Copywriting', 'Campaign concepts', 'Visual direction', 'Content development'], p: 'How I think through a post', href: '/work/verdentra/#vd-read' },
   { Ic: BarChart3, t: 'Analytics', x: ['Performance monitoring', 'Reporting', 'Audience insights', 'Content optimisation'], p: 'How five posts brought in a third of the reach', href: '/work/verdentra/#vd-res' },
 ];
-const tools = ['Figma', 'Photoshop', 'Illustrator', 'Canva'];
+const tools = ['ChatGPT', 'Claude', 'Figma', 'Photoshop', 'Illustrator', 'Canva'];
 const path = [
   { d: '2026 to now', c: 'Verdentra', r: 'Exec. Employer Branding & Comms', x: 'Social media, internal comms, events and CSR for a cloud, data and AI consultancy.', href: '/work/verdentra/' },
   { d: '2026 to now', c: 'Arkive Labs', r: 'Co-founder & Creative Director', x: 'Building a creative and technology studio from nothing: positioning, identity, website and systems.', href: '/work/arkive-labs/' },
@@ -48,7 +47,7 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
     <StatBand client:visible stats={[
       { value: 350, suffix: 'K+', label: 'LinkedIn impressions', note: 'Verdentra, Jul to Dec 2026', href: '/work/verdentra/' },
       { value: 3500, label: 'New LinkedIn followers', note: 'Verdentra, in six months', href: '/work/verdentra/' },
-      { value: 600, suffix: '+', label: 'Event registrations', note: 'Benchmark 3.0, target was 300', href: '/work/benchmark-3/' },
+      { value: 1000, suffix: '+', label: 'Volunteer signups', note: 'My AIESEC iGV campaigns', href: '/work/igvirnm/' },
       { value: 400, suffix: '+', label: 'Delegates in the room', note: 'Benchmark 3.0, target was 150', href: '/work/benchmark-3/' }]} />
   </section>
 
@@ -57,7 +56,7 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
     <div class="cards">
       {picks.map((c, i) => (
         <article class="pcard" style={`--c:${COLS[i % 2]}`}>
-          <a class="proof" href={`/work/${c.slug}/`} aria-label={c.title}>{c.img ? <img src={c.img.src} alt="" width={c.img.w} height={c.img.h} loading="lazy" /> : <div class="hy-thumb">{c.words!.map(w => <span class="display">{w}</span>)}</div>}</a>
+          <a class="proof" href={`/work/${c.slug}/`} aria-label={c.title}><img src={c.img.src} alt="" width={c.img.w} height={c.img.h} loading="lazy" /></a>
           <div class="meta mono"><span>{c.cat}</span><span>{c.year}</span></div>
           <h3 class="display"><a href={`/work/${c.slug}/`} style="text-decoration:none">{c.title} <ArrowUpRight size={22} /></a></h3>
           <p>{c.desc}</p>
