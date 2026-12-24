@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import HypeBoard from '../../components/HypeBoard';
+import Reveal from '../../components/Reveal';
+import { ArrowRight } from 'lucide-react';
+import { HYPE as H } from '../../data/hype';
+import { P, ORDER } from '../../data/site';
+import '../../styles/hype.css';
+const i = ORDER.indexOf('hype-invention'), prev = ORDER[i - 1], next = ORDER[i + 1];
+---
+<Base title="SEO, Paid and Email Copywriting at Hype Invention | Yohan Wickramasinghe" desc={H.desc} current="work">
+  <section class="p-head hy-head">
+    <p class="crumb mono"><a href="/work/">Work</a><span>/</span><span>Hype Invention</span></p>
+    <h1 class="display">{H.h1}</h1>
+    <p class="desc">{H.desc}</p>
+    <dl class="hy-facts">{H.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+  <section class="sec paper" aria-labelledby="hy-b">
+    <div class="sec-head"><h2 class="display" id="hy-b">{H.board.title}</h2><p>{H.board.lead}</p></div>
+    <HypeBoard client:visible channels={H.channels} label={H.board.label} />
+  </section>
+  <section class="sec" aria-labelledby="hy-r">
+    <div class="hy-range">
+      <div><h2 class="display" id="hy-r">{H.range.title}</h2><p>{H.range.lead}</p></div>
+      <ul>{H.range.items.map(([t, x], k) => <Reveal client:visible delay={k * 0.06}><li><h3 class="display">{t}</h3><p>{x}</p></li></Reveal>)}</ul>
+    </div>
+  </section>
+  <section class="sec paper" aria-labelledby="hy-n">
+    <div class="sec-head"><h2 class="display" id="hy-n">{H.now.title}</h2></div>
+    <div class="outcomes">{H.now.items.map(([t, x]) => <article><h3 class="display">{t}</h3><p>{x}</p></article>)}</div>
+    <p class="hy-link"><a href={H.now.link[1]}>{H.now.link[0]} <ArrowRight size={18} /></a></p>
+  </section>
+  <nav class="pn" aria-label="More projects">
+    <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
+    <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
+  </nav>
+</Base>

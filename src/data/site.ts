@@ -62,19 +62,34 @@ const PICK = ['4 Week GV', 'Blog Team Is Back', 'Choose Your Impact', 'Interns, 
 export const JOBS: Job[] = PICK.map(n => ALL_JOBS.find(j => j.name === n)!);
 
 /* ---------- projects ---------- */
-export const ORDER = ['verdentra', 'igvirnm', 'nlds', 'catalyst', 'goldcoin', 'merch'] as const;
+/* Work order everywhere: Work page, homepage and previous/next links. The first five are the main projects. */
+export const MAIN = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3', 'arkive-labs'] as const;
+export const MORE = ['catalyst', 'nlds', 'goldcoin', 'merch'] as const;
+export const ORDER = [...MAIN, ...MORE] as const;
 export type Slug = typeof ORDER[number];
 const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
 export const CARDS: Record<string, any> = Object.fromEntries(L.cards.map((c: any) => [c.slug, c]));
-CARDS.verdentra = { slug: 'verdentra', category: 'employer', img: 'verdentra-cover.jpg', cat: 'Employer Branding', badge: 'Current',
+CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign event', img: 'verdentra-cover.jpg', cat: 'Employer Branding', badge: 'Current',
   title: 'Six Months Building a Brand From the Inside',
   desc: '',
   tags: ['Employer Branding', 'Social Media', 'Internal Comms', 'CSR'] };
 /* The page itself is src/pages/work/verdentra.astro, with copy in verdentra.ts */
 P.verdentra = { chip: 'Verdentra', year: '2026' };
-CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Events', 'CSR'];
-CARDS.verdentra.desc = 'My first role like this in a professional setting, at a cloud, data and AI consultancy. I run social media and internal comms, lead the events and CSR committees, and have brought in 350,000+ LinkedIn impressions since July.';
+CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'SEO, Paid and Email', title: 'Writing for Six Channels at Hype Invention',
+  desc: 'SEO landing pages, Google, Meta and LinkedIn ad copy, and email content, for clients in Australia, the UK and the US.',
+  tags: ['SEO Content', 'Paid Ad Copy', 'Email'], placeholder: ['Search', 'Meta', 'PMax', 'LinkedIn', 'Email', 'SEO'] };
+P['hype-invention'] = { chip: 'Hype Invention', year: '2024/26' };
+CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'Event Marketing & Leadership', title: 'Benchmark 3.0: 400+ Delegates, Target 150',
+  desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled our registration target and nearly tripled our attendance target.',
+  tags: ['Event Marketing', 'Partnerships', 'Leadership'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
+P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
+CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Brand Strategy & Creative Direction', title: 'Building Arkive Labs',
+  desc: 'Co-founding a creative and technology studio with Akesh: the positioning, the identity, the website and the systems behind it.',
+  tags: ['Positioning', 'Brand Identity', 'Website'], src: { src: '/assets/arkive/arkive-card.webp', w: 1200, h: 900 } };
+P['arkive-labs'] = { chip: 'Arkive Labs', year: '2026' };
+CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Communications', 'Events'];
+CARDS.verdentra.desc = 'I run social media and internal comms and lead the events and CSR committees at a cloud, data and AI consultancy. In six months: 350,000+ LinkedIn impressions and 3,500 new followers.';
 
 /* ---------- other projects: tighter copy, facts only ---------- */
 const patch = (slug: string, o: any) => { Object.assign(P[slug], o); if (o.desc) CARDS[slug].desc = o.desc; };
@@ -137,7 +152,16 @@ patch('merch', {
 });
 for (const k of ['nlds', 'catalyst', 'goldcoin', 'merch']) P[k].title ??= CARDS[k].title;
 
-export const FILTERS = [['all', 'All'], ['employer', 'Employer brand'], ['campaign', 'Campaigns'], ['event', 'Events'], ['branding', 'Branding'], ['corporate', 'Corporate']];
+CARDS.catalyst.title = 'Catalyst 5.0 event promotion';
+CARDS.nlds.title = 'NLDS application creatives';
+CARDS.goldcoin.title = 'Gold Coin awards ceremony';
+CARDS.merch.title = 'AIESEC in SLIIT merchandise';
+CARDS.igvirnm.title = 'Recruiting Volunteers for AIESEC iGV';
+CARDS.igvirnm.category = 'campaign content';
+CARDS.igvirnm.cat = 'Audience Acquisition';
+CARDS.igvirnm.tags = ['Campaign Marketing', 'Recruitment', 'Social Media'];
+export const FILTERS = [['all', 'All'], ['campaign', 'Campaigns'], ['content', 'Content'], ['event', 'Events'], ['employer', 'Employer brand'], ['branding', 'Branding']];
+export const card = (s: string) => { const c = CARDS[s]; return { slug: s, category: c.category as string, cat: c.cat as string, year: P[s].year as string, title: c.title as string, desc: c.desc as string, tags: c.tags as string[], img: (c.src ?? (c.img ? asset(c.img) : null)) as any, words: c.placeholder as string[] | undefined }; };
 
 /* ---------- blog: Medium articles (full text lives on Medium) ---------- */
 const EXCERPTS = [
@@ -160,8 +184,8 @@ export const ABOUT = {
     'Edited the quarterly magazine and managed the club website.',
     'Edited and published digital materials for the faculty community.'][i] ?? x.desc })),
   exp: [
-    { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand strategy, visual identity, content and digital experience at a strategy-led creative and digital studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
-    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
-    ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.bullets.slice(0, 2) })),
+    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500 new followers in six months', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
+    { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand positioning, visual identity, content and the website for a creative and technology studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
+    ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.company.startsWith('Hype') ? ['Wrote SEO landing pages, blogs and on-page SEO for clients in Australia, the UK and the US', 'Wrote ad copy for Google Search, Performance Max, Meta and LinkedIn, plus content for email flows', 'Covered industries from construction software and CCaaS to wedding dresses and air conditioning'] : x.bullets.slice(0, 2) })),
   ],
 };
