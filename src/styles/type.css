@@ -190,3 +190,12 @@ body{font-family:var(--body);line-height:1.62}
     @keyframes ev-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
 }
+
+/* Contact */
+.talk{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2.4rem,6vw,6rem);align-items:start}
+.talk .form{max-width:none}
+.talk .direct{margin:0;gap:.9rem}
+.talk .direct h2{margin:0 0 .4rem;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.talk .direct a{display:inline-flex;align-items:center;gap:.6rem;font-size:1.05rem;overflow-wrap:anywhere}
+.talk .direct p{margin:.4rem 0 0;color:var(--mute)}
+@media (max-width:860px){.talk{grid-template-columns:minmax(0,1fr)}}

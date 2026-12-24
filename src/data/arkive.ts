@@ -116,13 +116,13 @@ export const AK = {
     title: 'Building is only the beginning.',
     body: [
       'The foundations are in place: the identity, the website, the services and the systems that run the studio. Now comes the next challenge, taking Arkive to the people and businesses it was built to serve.',
-      'Right now we are reaching out to potential clients and preparing and sending proposals. The hardest part at this stage is getting in front of the right people and winning our first client.',
+      'Building a studio and launching one are different jobs. The first is about making decisions. The second is about getting them in front of the right people, and that is the stage Arkive is at now.',
       'We are still at the beginning of that journey, and that is what makes it exciting.',
     ],
     stages: [
       ['Established', ['Brand identity', 'Website', 'Service architecture', 'Internal operating systems'], true],
-      ['In progress', ['Reaching out to potential clients', 'Preparing and sending proposals'], true],
-      ['Next', ['Our first client'], false],
+      ['In progress', ['Business development', 'Content and visibility'], true],
+      ['Next', ['Client work'], false],
     ],
   },
   closing: { title: 'Built with intention. Ready for what\'s next.' },

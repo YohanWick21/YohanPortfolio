@@ -12,9 +12,9 @@ const toc = headings.filter((h: any) => h.depth === 2);
 // Only articles that use <ev-slot> creative slots are rendered from resolved HTML. Every other article keeps <Content />.
 const d = post.data;
 const cta = d.cta ?? {
-  title: 'Got something rough?',
-  text: 'I turn rough ideas into brands people remember. Send me yours and I will come back with a first idea.',
-  primary: { label: 'Start a project', href: '/contact/' },
+  title: 'Thoughts on this one?',
+  text: 'If you agree, disagree or want to compare notes on marketing, I’d like to hear from you.',
+  primary: { label: 'Get in touch', href: '/contact/' },
   secondary: { label: 'See the work', href: '/work/' },
 };
 const stamp = d.published ? new Date(d.published + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
