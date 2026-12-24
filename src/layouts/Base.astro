@@ -1,7 +1,7 @@
 ---
 import Nav from '../components/Nav';
 import Smooth from '../components/Smooth';
-import { Link2, Globe, ArrowUpRight, Send, Camera } from 'lucide-react';
+import { Link2, Mail, Send, Camera } from 'lucide-react';
 import '../styles/site.css';
 import '../styles/fun.css';
 import '../styles/theme-light.css';
@@ -14,7 +14,7 @@ interface Props { title: string; desc: string; current?: string; og?: string; to
 const { title, desc, current, og, total, footer = true, schema, noindex = false, footerClass = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImg = new URL(og ?? '/assets/yohan-campaign-coordinator.webp', Astro.site).href;
-const WORDS = ['Ideate', 'Create', 'Execute', 'Published', 'Brand', 'Campaigns', 'Culture'];
+const WORDS = ['Strategy', 'Brand', 'Content', 'Campaigns', 'Communications', 'Culture', 'Results'];
 const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
 ---
 <!doctype html>
@@ -44,15 +44,15 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
       <div class="ribbon" aria-hidden="true"><div class="ribbon-track">
         {[0, 1].map(() => WORDS.map((w, i) => <span style={`color:${COLS[i % COLS.length]}`}>{w}<b>✦</b></span>))}
       </div></div>
-      <h2 class="display">Got something rough?</h2>
+      <h2 class="display">Let’s talk.</h2>
       <div class="btns">
-        <a class="btn" href="/contact/"><Send size={18} /> Start a project</a>
-        <a class="btn line" href="https://arkivelabs.com" target="_blank" rel="noopener"><Globe size={18} /> arkivelabs.com</a>
+        <a class="btn" href="/contact/"><Send size={18} /> Get in touch</a>
+        <a class="btn line" href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={18} /> LinkedIn</a>
       </div>
       <small class="mono">
         <span>Yohan Wickramasinghe, Colombo, Sri Lanka</span>
         <span class="socials">
-          <a href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={14} /> LinkedIn</a>
+          <a href="mailto:yohanwick17@gmail.com"><Mail size={14} /> yohanwick17@gmail.com</a>
           <a href="https://www.instagram.com/_.exacdaktylos._/" target="_blank" rel="noopener"><Camera size={14} /> Instagram</a>
         </span>
       </small>

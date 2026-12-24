@@ -1,39 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { Send, Mail, Link2, Globe } from 'lucide-react';
-const kinds = ['Brand and strategy', 'A campaign', 'Employer branding', 'A website', 'Something else'];
+import { Send, Mail, Link2 } from 'lucide-react';
+const kinds = ['An opportunity', 'A collaboration', 'A question about my work', 'Something else'];
 ---
-<Base title="Contact | Start a Brand or Campaign Project" desc="Send Yohan Wickramasinghe a brief for a brand, campaign or employer branding project. A sentence is enough to start." current="contact" footer={false}>
-  <section class="page-head"><h1 class="display">Got something rough?</h1><p class="sub">Send me the rough version. A sentence is enough, and I will come back with a first idea of how I would take it to published.</p></section>
-  <section class="sec paper" aria-label="Send a brief">
-    <form class="form" id="brief" name="brief" method="POST" action="https://api.web3forms.com/submit" data-key={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''}>
-      <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''} />
-      <input type="hidden" name="subject" value="New brief from yohan's portfolio" />
-      <input type="hidden" name="from_name" value="Portfolio contact form" />
-      <p class="hp"><label>Leave this empty <input name="bot-field" /></label></p>
-      <div class="field"><label for="name">Your name</label><input class="in" id="name" name="name" type="text" autocomplete="name" required /></div>
-      <div class="field"><label for="email">Your email</label><input class="in" id="email" name="email" type="email" autocomplete="email" required /></div>
-      <fieldset class="field"><legend>What is it?</legend><div class="opts">{kinds.map((k, i) => <span><input type="radio" name="kind" id={`k${i}`} value={k} checked={i === 0} /><label for={`k${i}`}>{k}</label></span>)}</div></fieldset>
-      <div class="field"><label for="idea">The rough idea</label><textarea class="in" id="idea" name="idea" required placeholder="A sentence is enough. Who is it for, and what should they do?"></textarea></div>
-      <div class="field"><label for="where">Where should it end up? (optional)</label><input class="in" id="where" name="where" type="text" placeholder="Instagram, a website, a careers page, print" /></div>
-      <button class="btn" type="submit"><Send size={18} /> Send the brief</button>
-      <p class="mono" id="brief-msg" role="status" aria-live="polite" style="margin:.8rem 0 0"></p>
-    </form>
-    <div class="direct"><p class="mono">Or reach me directly</p>
-      <a href="mailto:yohanwick17@gmail.com"><Mail size={16} /> yohanwick17@gmail.com</a>
-      <a href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={16} /> LinkedIn</a>
-      <a href="https://arkivelabs.com" target="_blank" rel="noopener"><Globe size={16} /> arkivelabs.com</a></div>
+<Base title="Contact | Yohan Wickramasinghe" desc="Get in touch with Yohan Wickramasinghe, a marketing professional in Colombo working across brand, content, campaigns and communications." current="contact" footer={false}>
+  <section class="page-head"><h1 class="display">Let’s talk.</h1><p class="sub">About an opportunity, a collaboration, or something you saw here and want to know more about.</p></section>
+  <section class="sec paper" aria-label="Contact">
+    <div class="talk">
+      <div class="direct">
+        <h2>Reach me directly</h2>
+        <a href="mailto:yohanwick17@gmail.com"><Mail size={18} /> yohanwick17@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={18} /> LinkedIn</a>
+        <p>Based in Colombo, Sri Lanka.</p>
+      </div>
+      <form class="form" id="contact-form" name="contact" method="POST" action="https://api.web3forms.com/submit" data-key={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''}>
+        <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''} />
+        <input type="hidden" name="subject" value="New message from yohan's portfolio" />
+        <input type="hidden" name="from_name" value="Portfolio contact form" />
+        <p class="hp"><label>Leave this empty <input name="bot-field" /></label></p>
+        <div class="field"><label for="name">Your name</label><input class="in" id="name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="field"><label for="email">Your email</label><input class="in" id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="company">Company or organisation (optional)</label><input class="in" id="company" name="company" type="text" autocomplete="organization" /></div>
+        <fieldset class="field"><legend>What is it about?</legend><div class="opts">{kinds.map((k, i) => <span><input type="radio" name="about" id={`k${i}`} value={k} checked={i === 0} /><label for={`k${i}`}>{k}</label></span>)}</div></fieldset>
+        <div class="field"><label for="message">Your message</label><textarea class="in" id="message" name="message" required></textarea></div>
+        <button class="btn" type="submit"><Send size={18} /> Send message</button>
+        <p class="mono" id="contact-msg" role="status" aria-live="polite" style="margin:.8rem 0 0"></p>
+      </form>
+    </div>
   </section>
 <script>
-  const f = document.getElementById('brief') as HTMLFormElement | null;
-  const msg = document.getElementById('brief-msg');
+  const f = document.getElementById('contact-form') as HTMLFormElement | null;
+  const msg = document.getElementById('contact-msg');
   f?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(f);
     if (d.get('bot-field')) { location.href = '/contact/thanks/'; return; }
     const mail = () => {
-      const body = ['Name: ' + d.get('name'), 'Email: ' + d.get('email'), 'What: ' + d.get('kind'), 'Idea: ' + d.get('idea'), 'Where: ' + d.get('where')].join('\n');
-      location.href = 'mailto:yohanwick17@gmail.com?subject=' + encodeURIComponent('New brief') + '&body=' + encodeURIComponent(body);
+      const body = ['Name: ' + d.get('name'), 'Email: ' + d.get('email'), 'Company: ' + d.get('company'), 'About: ' + d.get('about'), '', d.get('message')].join('\n');
+      location.href = 'mailto:yohanwick17@gmail.com?subject=' + encodeURIComponent('Hello from your portfolio') + '&body=' + encodeURIComponent(body);
     };
     if (!f.dataset.key) { mail(); return; }
     const btn = f.querySelector('button[type=submit]') as HTMLButtonElement; btn.disabled = true;

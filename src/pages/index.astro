@@ -3,24 +3,35 @@ import Base from '../layouts/Base.astro';
 import Machine from '../components/Machine';
 import Reveal from '../components/Reveal';
 import StatBand from '../components/StatBand';
-import { Lightbulb, PenTool, Rocket, ArrowRight, Globe, Sparkles, ArrowDown, Send } from 'lucide-react';
-import { JOBS, A, dims, asset, ABOUT } from '../data/site';
-const strip = [['verdentra-movie-night.jpg', 'Verdentra movie night poster', 'Movie night'], ['verdentra-poson.jpg', 'Verdentra Poson greeting post', 'Poson'], ['verdentra-interns-thesara.jpg', 'Interns, Unfiltered post', 'Interns, Unfiltered'], ['verdentra-new-joiner.jpg', 'Verdentra new joiner welcome template', 'New joiner template']];
-const logo = asset('Full Logo Black.png');
+import { Lightbulb, PenTool, Megaphone, BarChart3, ArrowRight, ArrowUpRight, Sparkles, ArrowDown, Send } from 'lucide-react';
+import { getCollection } from 'astro:content';
+import { JOBS, ABOUT, card } from '../data/site';
 const me = ABOUT.photo;
-const map = [
-  { n: 'Ideate', c: 'var(--sun)', Ic: Lightbulb, t: 'Strategy and positioning', d: 'Positioning and messaging that give a business a clear story.' },
-  { n: 'Create', c: 'var(--pink)', Ic: PenTool, t: 'Brand and creative', d: 'Identity and campaigns that make that story look like you.' },
-  { n: 'Execute', c: 'var(--sky)', Ic: Rocket, t: 'Digital and growth', d: "Websites, content and campaigns, measured so we know what works." },
+const picks = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3'].map(card);
+const COLS = ['var(--electric)', 'var(--pink)'];
+const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+/* Every capability points to the work that shows it */
+const can = [
+  { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Marketing communications'], p: 'How we planned Benchmark 3.0 in three phases', href: '/blog/event-marketing-strategy-400-delegates/' },
+  { Ic: Megaphone, t: 'Digital', x: ['Social media', 'SEO and website content', 'Paid ad copy', 'Email content'], p: 'Six channels at Hype Invention', href: '/work/hype-invention/' },
+  { Ic: PenTool, t: 'Creative', x: ['Copywriting', 'Campaign concepts', 'Visual direction', 'Content development'], p: 'How I think through a post', href: '/work/verdentra/#vd-read' },
+  { Ic: BarChart3, t: 'Analytics', x: ['Performance monitoring', 'Reporting', 'Audience insights', 'Content optimisation'], p: 'How five posts brought in a third of the reach', href: '/work/verdentra/#vd-res' },
 ];
-const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Co-founder, Arkive Labs; Exec. Employer Branding & Comms, Verdentra", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
+const tools = ['ChatGPT', 'Claude', 'Figma', 'Photoshop', 'Illustrator', 'Canva'];
+const path = [
+  { d: '2026 to now', c: 'Verdentra', r: 'Exec. Employer Branding & Comms', x: 'Social media, internal comms, events and CSR for a cloud, data and AI consultancy.', href: '/work/verdentra/' },
+  { d: '2026 to now', c: 'Arkive Labs', r: 'Co-founder & Creative Director', x: 'Building a creative and technology studio from nothing: positioning, identity, website and systems.', href: '/work/arkive-labs/' },
+  { d: '2024 to 2026', c: 'Hype Invention', r: 'Content Writer', x: 'SEO, paid and email copy for clients in Australia, the UK and the US.', href: '/work/hype-invention/' },
+  { d: '2024 to 2026', c: 'AIESEC in SLIIT', r: 'Committee President, then Campaign Coordinator', x: 'Led the committee behind Benchmark 3.0, then planned the campaigns that recruited volunteers for iGV.', href: '/work/benchmark-3/' },
+];
+const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Exec. Employer Branding & Comms, Verdentra; Co-founder, Arkive Labs", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
 ---
-<Base schema={schema} title="Yohan Wickramasinghe | Brand Strategy & Employer Branding" desc="Co-founder of Arkive Labs and employer branding lead at Verdentra. Brand, campaign and design work, from first idea to published post." total={JOBS.length}>
+<Base schema={schema} title="Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Marketing professional in Colombo working across brand strategy, content, campaigns and communications. Case studies from Verdentra, Hype Invention, AIESEC and Arkive Labs." total={JOBS.length}>
   <section class="id-hero" aria-labelledby="h1">
     <div class="copy">
-      <h1 id="h1">I turn rough ideas into brands people remember.</h1>
-      <p class="lede">Co-founder at Arkive Labs. Employer branding at Verdentra.</p>
-      <div class="btns"><a class="btn" href="/work/">See the work <ArrowRight size={18} /></a><a class="btn line" href="/contact/"><Send size={18} /> Start a project</a></div>
+      <h1 id="h1">I turn rough ideas into brands, campaigns and results.</h1>
+      <p class="lede">I’m Yohan, a marketer working across strategy, content, campaigns and communications. Currently at Verdentra, and co-founder of Arkive Labs.</p>
+      <div class="btns"><a class="btn" href="/work/">See the work <ArrowRight size={18} /></a><a class="btn line" href="/contact/"><Send size={18} /> Get in touch</a></div>
     </div>
     <div class="portrait-hero">
       <div class="frame"><img src={me.src} alt="Portrait of Yohan" width={me.w} height={me.h} fetchpriority="high" /></div>
@@ -29,6 +40,30 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
         <span class="core"><ArrowDown size={22} /></span>
       </a>
     </div>
+  </section>
+
+  <section class="sec paper" aria-labelledby="im">
+    <div class="sec-head"><h2 class="display" id="im">The numbers so far</h2><p>And the work each one came from.</p></div>
+    <StatBand client:visible stats={[
+      { value: 350, suffix: 'K+', label: 'LinkedIn impressions', note: 'Verdentra, Jul to Dec 2026', href: '/work/verdentra/' },
+      { value: 3500, label: 'New LinkedIn followers', note: 'Verdentra, in six months', href: '/work/verdentra/' },
+      { value: 1000, suffix: '+', label: 'Volunteer signups', note: 'My AIESEC iGV campaigns', href: '/work/igvirnm/' },
+      { value: 400, suffix: '+', label: 'Delegates in the room', note: 'Benchmark 3.0, target was 150', href: '/work/benchmark-3/' }]} />
+  </section>
+
+  <section class="sec" aria-labelledby="sw">
+    <div class="sec-head"><h2 class="display" id="sw">Selected work</h2><p>Four projects, each with the thinking left in.</p></div>
+    <div class="cards">
+      {picks.map((c, i) => (
+        <article class="pcard" style={`--c:${COLS[i % 2]}`}>
+          <a class="proof" href={`/work/${c.slug}/`} aria-label={c.title}><img src={c.img.src} alt="" width={c.img.w} height={c.img.h} loading="lazy" /></a>
+          <div class="meta mono"><span>{c.cat}</span><span>{c.year}</span></div>
+          <h3 class="display"><a href={`/work/${c.slug}/`} style="text-decoration:none">{c.title} <ArrowUpRight size={22} /></a></h3>
+          <p>{c.desc}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btns" style="margin-top:3rem"><a class="btn" href="/work/">See all work <ArrowRight size={18} /></a></div>
   </section>
 
   <section class="hero press" id="press" aria-labelledby="h2">
@@ -40,29 +75,34 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
     <Machine client:load jobs={JOBS} />
   </section>
 
-  <section class="sec" aria-labelledby="ak-h">
-    <Reveal client:visible><div class="sec-head"><h2 class="display" id="ak-h">Same method, your brand</h2><p>The same three stages run every Arkive Labs project.</p></div></Reveal>
-    <div class="map">
-      {map.map((m, i) => <Reveal client:visible delay={i * 0.1}><article><span class="ico" style={`background:${m.c}`}><m.Ic size={24} strokeWidth={2.4} /></span><br /><span class="n">0{i + 1} {m.n}</span><h3 class="display">{m.t}</h3><p>{m.d}</p></article></Reveal>)}
+  <section class="sec" aria-labelledby="can">
+    <Reveal client:visible><div class="sec-head"><h2 class="display" id="can">What I can do</h2><p>And where to see me doing it.</p></div></Reveal>
+    <div class="can">
+      {can.map((c, i) => <Reveal client:visible delay={i * 0.08}><article><span class="ico" style={`background:${['var(--sun)', 'var(--pink)', 'var(--sky)', 'var(--sun)'][i]}`}><c.Ic size={24} strokeWidth={2.4} /></span><h3 class="display">{c.t}</h3><ul>{c.x.map(t => <li>{t}</li>)}</ul><a href={c.href}>{c.p} <ArrowRight size={16} /></a></article></Reveal>)}
     </div>
-    <Reveal client:visible>
-      <div class="ak">
-        <div class="ak-logo"><img src={logo.src} alt="Arkive Labs logo" width={logo.w} height={logo.h} /></div>
-        <div>
-          <p class="lead">A strategy-led creative and digital studio in Colombo.</p>
-          <div class="btns"><a class="btn" href="/work/arkive-labs/"><Sparkles size={18} /> The studio</a><a class="btn line" href="https://arkivelabs.com" target="_blank" rel="noopener"><Globe size={18} /> Visit arkivelabs.com</a></div>
-        </div>
-      </div>
-    </Reveal>
+    <div class="tools"><p>Tools I use</p><ul class="tag-row">{tools.map(t => <li>{t}</li>)}</ul></div>
   </section>
 
-  <section class="sec paper" aria-labelledby="v-h">
-    <Reveal client:visible><div class="sec-head"><h2 class="display" id="v-h">Inside Verdentra</h2><p>The same press, running every week on a live employer brand.</p></div></Reveal>
-    <StatBand client:visible href="/work/verdentra/" caption="1 Jul to 23 Dec 2026, Verdentra social and website analytics." stats={[{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }]} />
-    <ul class="roles"><li>Exec. Employer Branding &amp; Comms</li><li>Social media</li><li>Internal comms</li></ul>
-    <div class="v-grid">
-      {strip.map(([s, a, c]) => <figure><a class="proof" href="/work/verdentra/"><img src={A(s)} alt={a} width={dims(s).w} height={dims(s).h} loading="lazy" /></a><figcaption class="mono">{c}</figcaption></figure>)}
+  <section class="sec paper" aria-labelledby="path">
+    <div class="xp">
+      <h2 class="display xp-h" id="path">How I got here</h2>
+      <ol class="xp-list">
+        {path.map(x => <li><p class="xp-date">{x.d}</p><div><h3>{x.c}</h3><p class="xp-co">{x.r}</p><p class="path-x">{x.x}</p><a class="path-a" href={x.href}>See the work <ArrowRight size={16} /></a></div></li>)}
+      </ol>
     </div>
-    <div class="btns" style="margin-top:2.4rem"><a class="btn" style="background:var(--ink);border-color:var(--ink);color:var(--stock)" href="/work/">See all work <ArrowRight size={18} /></a></div>
+  </section>
+
+  <section class="sec" aria-labelledby="wr">
+    <Reveal client:visible><div class="sec-head"><h2 class="display" id="wr">What I think</h2><p>I write about marketing, brands and why perfect is boring.</p></div></Reveal>
+    <div class="home-posts">
+      {posts.map((b, i) => (
+        <a class="wpost" href={`/blog/${b.id}/`}>
+          <div class="proof" style={`--c:${['var(--electric)', 'var(--pink)', 'var(--sky)'][i]}`}>{b.data.cover ? <img src={b.data.cover} alt="" loading="lazy" /> : <div class="nocover display">{b.data.title.split(':')[0]}</div>}</div>
+          <h3>{b.data.title}</h3>
+          <p class="mono">{b.data.badge} / {b.data.minutes} min read</p>
+        </a>
+      ))}
+    </div>
+    <div class="btns" style="margin-top:2.4rem"><a class="btn line" href="/blog/">All writing <ArrowRight size={18} /></a></div>
   </section>
 </Base>

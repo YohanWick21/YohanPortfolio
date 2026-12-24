@@ -7,16 +7,16 @@ import { ArrowRight } from 'lucide-react';
 import '../../styles/benchmark.css';
 const a = ABOUT;
 const CC = ['var(--electric)', 'var(--pink)', 'var(--sky)', 'var(--sun)', 'var(--violet)', 'var(--orange)'];
-const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Co-founder, Arkive Labs; Exec. Employer Branding & Comms, Verdentra", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
+const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Exec. Employer Branding & Comms, Verdentra; Co-founder, Arkive Labs", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
 ---
-<Base schema={schema} title="About Yohan Wickramasinghe | Co-founder, Arkive Labs" desc="Yohan Wickramasinghe co-founded Arkive Labs and leads employer branding and communications at Verdentra. Background in design and AIESEC in SLIIT." current="about" og={a.photo.src}>
+<Base schema={schema} title="About Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Yohan Wickramasinghe works across brand, content, campaigns and communications. Currently at Verdentra, co-founder of Arkive Labs, previously at Hype Invention." current="about" og={a.photo.src}>
   <section class="page-head">
     <div class="about">
       <div class="portrait"><img src={a.photo.src} alt="Yohan Wickramasinghe" width={a.photo.w} height={a.photo.h} /></div>
       <div>
         <h1 class="display" style="margin-bottom:1.2rem">Yohan Wickramasinghe</h1>
-        <p class="lead">Co-founder of Arkive Labs. Exec. Employer Branding &amp; Comms at Verdentra.</p>
-        <p>I'm Yohan, co-founder of Arkive Labs and employer branding lead at Verdentra. I started in design with AIESEC in SLIIT, and I still make the work myself, from the idea to the published post.</p>
+        <p class="lead">Exec. Employer Branding &amp; Comms at Verdentra. Co-founder of Arkive Labs.</p>
+        <p>I'm Yohan, a marketer in Colombo. I started out studying software engineering, found marketing through AIESEC in SLIIT, and wrote SEO and ad copy before joining Verdentra. I like working on the whole thing: the plan, the words, the design and what the numbers say afterwards.</p>
         <dl class="dl">{a.details.map((d: any) => <div><dt>{d.l}</dt><dd>{d.href ? <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{d.v}</a> : d.v}</dd></div>)}</dl>
         <div class="btns" style="margin-top:1.6rem"><a class="btn" href="/assets/yohan-cv.pdf" target="_blank" rel="noopener"><FileText size={18} /> View CV</a><a class="btn line" href="/blog/"><BookOpen size={18} /> Read my writing</a></div>
       </div>

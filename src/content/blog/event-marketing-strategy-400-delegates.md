@@ -10,11 +10,11 @@ cover: "/assets/blog/benchmark-event-marketing-cover.webp"
 coverArticle: "/assets/blog/benchmark-event-marketing-cover-article.webp"
 coverAlt: "The event marketing strategy behind 400+ delegates: Benchmark 3.0, 600+ registrations, 400+ delegates, 100 hackathon teams"
 cta:
-  title: "Planning an event or campaign?"
-  text: "Let's build a strategy that gets people through the door."
+  title: "Working on an event or a campaign?"
+  text: "I'm always happy to compare notes on getting people through the door."
   primary:
-    label: "Start a project"
-    href: "/contact/#brief"
+    label: "Get in touch"
+    href: "/contact/"
   secondary:
     label: "See the Benchmark 3.0 case study"
     href: "/work/benchmark-3/"
