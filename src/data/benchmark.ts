@@ -32,9 +32,9 @@ export const BM = {
   award: 'Most Outstanding Event Award, AIESEC in SLIIT',
   awardTitle: 'Most Outstanding Event Award',
   awardOrg: 'AIESEC in SLIIT',
-  eyebrow: 'Leadership & event execution',
+  eyebrow: 'Event marketing & leadership',
   headline: 'Leading *people*. Building *experiences*. Delivering *impact*.',
-  intro: 'An ambitious event brought to life through teamwork, coordination and a shared vision.',
+  intro: 'A two-day UI/UX event and a 100-team hackathon. I led the 18-person committee that planned it, promoted it and ran it.',
   hero: { id: 'benchmark-hero', alt: 'The Benchmark 3.0 organising committee on stage behind the Benchmark letter blocks', ratio: '16 / 9', pos: '50% 78%' },
 
   /* Figures are from the existing portfolio. Edit here once final numbers are verified. */
@@ -45,6 +45,47 @@ export const BM = {
     { value: 100, suffix: '', label: 'Competing hackathon teams' },
     { value: 15, suffix: '', label: 'Partners: 4 monetary and 11 in kind' },
   ],
+
+  plan: {
+    title: 'Against the plan',
+    rows: [
+      { l: 'Registrations', t: 'Target 300', tw: 50, g: '600+', gw: 100 },
+      { l: 'Delegates in the room', t: 'Target 150', tw: 25, g: '400+', gw: 66.7 },
+    ],
+  },
+
+  campaign: {
+    title: 'How we *filled the room*.',
+    lead: '"Students interested in tech" is too broad to write one good sentence for. So we split them into three, and made each a different promise.',
+    audiences: [
+      ['The curious beginner', 'A room where nobody is expected to already know.'],
+      ['The portfolio builder', 'A hackathon project they could put in a case study.'],
+      ['The team captain', 'A competition worth entering with friends.'],
+    ],
+    phasesTitle: 'Then we ran it in three phases',
+    phases: [
+      { n: 'Phase 1', t: 'Intrigue', x: 'Teasers that held back the details. The job was to get people asking what it was.' },
+      { n: 'Phase 2', t: 'Proof', x: 'Speakers, the hackathon and what you leave with. This is where we pushed registrations.' },
+      { n: 'Phase 3', t: 'Urgency', x: 'Real deadlines and real numbers, for the people still deciding.' },
+    ],
+    engine: { t: 'The hackathon did some of the marketing for us.', x: 'Teams needed 3 to 5 people, so every captain who registered had to go and recruit more. With 100 teams, that is 100 people with a personal reason to spread the word.' },
+    link: ['Read the full event marketing breakdown', '/blog/event-marketing-strategy-400-delegates/'],
+  },
+
+  partners: {
+    title: '15 partners said *yes*.',
+    split: [['4', 'gave money'], ['11', 'gave in kind']],
+    body: 'Four backed the event with money and eleven with other support. In return they got media exposure, and the chance to lead sessions during the event, in front of a room of delegates.',
+  },
+
+  change: {
+    title: 'What I would do *differently*.',
+    items: [
+      { t: 'Ask where people came from', x: 'We beat the target without knowing which channel did it. One question on the form would have told us.' },
+      { t: 'Promote the final', x: 'Only the 25 shortlisted teams had a reason to come back on Day 2. The final deserved its own campaign.' },
+      { t: 'Follow up within a week', x: 'We had 400+ delegates paying attention. A proper follow-up would have kept them.' },
+    ],
+  },
 
   challenge: {
     title: 'Bringing an *ambitious vision* to life.',
@@ -66,7 +107,7 @@ export const BM = {
     ],
     functionsLabel: 'Functions I guided',
     functions: ['Marketing', 'Logistics', 'Partnership development', 'Public relations', 'Delegate experience', 'Finance', 'Web development'],
-    build: 'The team also built Benchmark 3.0\'s own WordPress website, SEO-optimised so that searches for "Benchmark" put it at the top.',
+    build: 'The team also built Benchmark 3.0\'s own WordPress website, optimised so people searching for the event could find it.',
   },
 
   moment: {

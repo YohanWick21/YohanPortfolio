@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Reveal from '../../components/Reveal';
+import Gallery from '../../components/Gallery';
+import { asset, P, ORDER } from '../../data/site';
+import { IGV as D } from '../../data/igv';
+import '../../styles/igv.css';
+const i = ORDER.indexOf('igvirnm'), prev = ORDER[i - 1], next = ORDER[i + 1];
+const wall = D.rest.items.map(([s, tag]) => ({ ...asset(s), tag }));
+---
+<Base title={D.title} desc={D.desc} current="work" og={asset('featuredv4.png').src}>
+  <section class="p-head ig-head">
+    <p class="crumb mono"><a href="/work/">Work</a><span>/</span><span>AIESEC iGV</span></p>
+    <div class="ig-top">
+      <div><h1 class="display">{D.h1}</h1><p class="desc">{D.desc}</p></div>
+      <div class="ig-fan" aria-hidden="true">{D.hero.map(s => { const a = asset(s); return <img src={a.src} alt="" width={a.w} height={a.h} />; })}</div>
+    </div>
+    <dl class="ig-facts">{D.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="sec paper" aria-labelledby="ig-f">
+    <div class="sec-head"><h2 class="display" id="ig-f">{D.funnel.title}</h2><p>{D.funnel.lead}</p></div>
+    <ol class="ig-funnel" data-grow>{D.funnel.rows.map(([n, l, w]) => <li><i style={`--w:${w}%`}></i><b class="display">{n}</b><span>{l}</span></li>)}</ol>
+    <p class="ig-note">{D.funnel.note}</p>
+  </section>
+
+  <section class="sec" aria-labelledby="ig-d">
+    <div class="ig-doubts">
+      <div class="ig-stick"><h2 class="display" id="ig-d">{D.doubts.title}</h2><p>{D.doubts.lead}</p></div>
+      <ul>{D.doubts.items.map(([q, a], k) => <Reveal client:visible delay={k * 0.05}><li><h3 class="display">{q}</h3><p>{a}</p></li></Reveal>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec paper" aria-labelledby="ig-r">
+    <div class="ig-region">
+      <div><h2 class="display" id="ig-r">{D.region.title}</h2>{D.region.body.map(t => <p>{t}</p>)}</div>
+      <div class="ig-two">{D.region.posters.map(([s, c]) => { const a = asset(s); return <figure><div class="proof"><img src={a.src} alt={`Poster: ${c}`} width={a.w} height={a.h} loading="lazy" /></div><figcaption>{c}</figcaption></figure>; })}</div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ig-j">
+    <div class="sec-head"><h2 class="display" id="ig-j">{D.jobs.title}</h2></div>
+    <div class="ig-jobs">{D.jobs.items.map(j => (
+      <div class={`ig-job n${j.posters.length}`}>
+        <h3>{j.job}</h3>
+        <div>{j.posters.map(([s, c]) => { const a = asset(s); return <figure><div class="proof"><img src={a.src} alt="" width={a.w} height={a.h} loading="lazy" /></div><figcaption>{c}</figcaption></figure>; })}</div>
+      </div>
+    ))}</div>
+  </section>
+
+  <section class="sec ig-next" aria-labelledby="ig-n"><h2 class="display" id="ig-n">{D.next.title}</h2><p>{D.next.body}</p></section>
+
+  <section class="sec paper" aria-labelledby="ig-g">
+    <div class="sec-head"><h2 class="display" id="ig-g">{D.rest.title}</h2><p>{D.rest.lead}</p></div>
+    <Gallery client:visible items={wall} />
+  </section>
+  <nav class="pn" aria-label="More projects">
+    <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
+    <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
+  </nav>
+<script is:inline src="/grow.js"></script>
+</Base>

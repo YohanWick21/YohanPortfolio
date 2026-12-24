@@ -206,4 +206,4 @@ The room filled because we did four things deliberately: we planned backwards fr
 
 If you're planning an event, write your three numbers first, and everything else follows.
 
-*I'm Yohan, co-founder of Arkive Labs. If you're planning a campaign or an event, [send me the rough idea](/contact/).*
+*I'm Yohan, co-founder of Arkive Labs. If you're planning a campaign or an event, [I'd like to hear about it](/contact/).*
