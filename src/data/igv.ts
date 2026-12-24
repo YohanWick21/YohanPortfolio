@@ -23,7 +23,7 @@ export const IGV = {
   region: {
     title: 'Same offer, different hello',
     body: ['The posters went out in AIESEC’s global WhatsApp groups, where everyone else was posting too. A generic “apply now” disappears in minutes.',
-      'AIESEC also ran global hackathons in certain regions. When one came up, we reworked the copy for the people in it. India came up a lot, and so did Hong Kong. This one said hello to Egypt by name.'],
+      'AIESEC also ran global hackathons in certain regions. When one came up, we reworked the copy for the people in it. This poster says hello to Egypt by name. Most of our volunteers ended up coming from India and Hong Kong.'],
     posters: [['Good Luck Crazy OPS v3.png', 'Written to AIESEC in Egypt'], ['Workspace happening today v3.png', 'Opening hours in IST']] as [string, string][],
   },
   jobs: {
@@ -43,5 +43,5 @@ export const IGV = {
   },
   rest: { title: 'The full set', lead: 'Select any piece to see it full size.',
     items: [['Heartbeat 4 week.png', 'Heartbeat project'], ['OTM 4 week.png', 'On the Map project'], ['Rooted v2.png', 'Rooted project'], ['Skillup 4 week gv.png', 'Skill Up project'], ['$30 + 4 week v3.png', 'Discount offer'], ['Flash hour sale NLDS hackathon.png', 'Flash approvals'], ['Hackathon Post 1.png', 'Hackathon workspace'], ['Awards from NLDS Poster v2.png', 'Award announcement'], ['LCM Post 1.png', 'Christmas event teaser'], ['LCM Happening Tomorrow v6.png', 'Christmas event reminder']] as [string, string][] },
-  next: { title: 'What I can’t tell you', body: 'Which poster did the most. I have the totals, but no data for each poster. Next time, every poster gets its own link, so the next round starts from what worked.' },
+  next: { title: 'What I can’t tell you', body: 'Which poster did the most. I know what the campaigns brought in together, but we have no data for each one, so I won’t claim a winner.' },
 };
