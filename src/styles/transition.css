@@ -2,9 +2,9 @@
 .pt,.ptl{position:fixed;inset:0;z-index:1000;overflow:hidden;display:none}
 .pt-in .pt,.pt-out .pt,.pt-intro .ptl{display:block}
 .pt i{position:absolute;top:0;bottom:0;left:-30vh;right:-30vh;transform:translateX(-101%) skewX(-12deg);will-change:transform}
-.pt i:nth-child(1){background:#FF3D00}
-.pt i:nth-child(2){background:#070707}
-.pt p{position:absolute;inset:0;max-width:none;display:grid;place-content:center;margin:0;padding:0 5vw;text-align:center;color:#C8FF00;font-size:min(12vw,12rem);line-height:.9;text-wrap:balance}
+.pt i:nth-child(1){background:var(--lead,#FF3D00)}
+.pt i:nth-child(2){background:var(--panel,#070707)}
+.pt p{position:absolute;inset:0;max-width:none;display:grid;place-content:center;margin:0;padding:0 5vw;text-align:center;color:var(--name,#C8FF00);font-size:min(12vw,12rem);line-height:.9;text-wrap:balance}
 /* leaving: orange edge first, black panel behind it */
 .pt-out .pt i{animation:pt-cover .42s cubic-bezier(.7,0,.2,1) both}
 .pt-out .pt i:nth-child(2){animation-delay:.06s}
@@ -18,6 +18,23 @@
 @keyframes pt-leave{from{transform:translateX(0) skewX(-12deg)}to{transform:translateX(101%) skewX(-12deg)}}
 @keyframes pt-word-in{from{opacity:0;transform:translateX(-14vw)}to{opacity:1;transform:none}}
 @keyframes pt-word-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(18vw)}}
+
+/* PayHere: the slip replaces the curtain */
+.pt-slip{display:none;position:absolute;inset:0;background:#fff;color:#070707;will-change:transform}
+.pt-paper .pt>i,.pt-paper .pt>p{display:none}
+.pt-paper .pt-slip{display:grid;place-content:center}
+.pt-slip>div{width:min(84vw,54rem)}
+.pt-slip b{display:block;font-size:min(15vw,9.5rem);line-height:.9}
+.pt-slip dl{margin:1.6rem 0;border-top:3px solid #070707}
+.pt-slip dl div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1.5px dashed #8C867A;font-size:clamp(1rem,1.8vw,1.45rem)}
+.pt-slip dd{margin:0;font-weight:800;text-align:right}
+.pt-slip u{display:block;height:3.4rem;background:repeating-linear-gradient(90deg,#070707 0 3px,transparent 3px 7px,#070707 7px 13px,transparent 13px 16px,#070707 16px 18px,transparent 18px 25px)}
+.pt-out .pt-slip{animation:slip-drop .42s cubic-bezier(.3,.9,.3,1) both}
+.pt-in .pt-slip{animation:slip-left .72s .22s cubic-bezier(.6,0,.3,1) both}
+.pt-in .pt-slip:last-child{animation-name:slip-right}
+@keyframes slip-drop{from{transform:translateY(-102%)}to{transform:none}}
+@keyframes slip-left{0%{transform:none}28%{transform:translateX(-1.4%) rotate(-.8deg)}100%{transform:translate(-78%,14%) rotate(-13deg)}}
+@keyframes slip-right{0%{transform:none}28%{transform:translateX(1.4%) rotate(.8deg)}100%{transform:translate(78%,14%) rotate(13deg)}}
 
 .ptl{color:#070707;animation:ptl-off 0s 2s forwards}
 .ptl::before{content:"";position:absolute;top:0;bottom:0;left:-30vh;right:-30vh;background:#C8FF00;transform:skewX(-12deg);animation:pt-leave .6s 1.4s cubic-bezier(.7,0,.2,1) forwards}

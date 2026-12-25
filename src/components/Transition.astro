@@ -5,22 +5,43 @@
 import { P, ORDER } from '../data/site';
 const names: Record<string, string> = { '/': 'Home', '/work/': 'Work', '/blog/': 'Writing', '/about/': 'About', '/contact/': 'Let’s talk', '/contact/thanks/': 'Sent' };
 for (const s of ORDER) names[`/work/${s}/`] = P[s].chip;
+/* Curtain colours from each project's own page: leading edge, panel, name. Anything not listed gets orange, black and lime. */
+const colours: Record<string, string[]> = {
+  '/work/verdentra/': ['#3CC25A', '#00003F', '#FFFFFF'],
+  '/work/hype-invention/': ['#FF3D00', '#C8FF00', '#070707'],
+  '/work/igvirnm/': ['#070707', '#E9002D', '#FFFFFF'],
+  '/work/benchmark-3/': ['#FF5FA8', '#7B3CFF', '#FFFFFF'],
+  '/work/arkive-labs/': ['#B4C6E4', '#E8D8A0', '#000000'],
+};
+/* PayHere only: a transfer slip drops in, then tears along this line */
+const SLIP = '/work/payhere-strategy/';
+const jag = [0, 2.2, -1.6, 1.8, -2.4, 1.2, -1.4, 2.6, -1.8, 1.5, -2.2, 2, -1.2, 1.6, 0];
+const tear = (o: number) => jag.map((j, k) => `${(61 - (22 * k) / (jag.length - 1) + j + o).toFixed(1)}% ${((100 * k) / (jag.length - 1)).toFixed(1)}%`);
+const halves = [`polygon(0 0,${tear(0.3).join(',')},0 100%)`, `polygon(100% 0,${tear(0).join(',')},100% 100%)`];
+const rows = [['Paid to', 'Your favourite home baker'], ['For', 'One chocolate cake'], ['Amount', 'Rs.\u00a04,500.00']];
 const STEPS = ['Ideate', 'Create', 'Execute', 'Published'];
 ---
-<div class="pt" aria-hidden="true"><i></i><i></i><p class="display"></p></div>
+<div class="pt" aria-hidden="true"><i></i><i></i><p class="display"></p>
+  {halves.map((c) => <div class="pt-slip" style={`clip-path:${c}`}><div><b class="display">Transfer slip</b><dl>{rows.map(([a, v]) => <div><dt>{a}</dt><dd>{v}</dd></div>)}</dl><u></u></div></div>)}
+</div>
 <div class="ptl" aria-hidden="true">
   <p class="ptl-top"><b>YW</b><span>Rough idea to published</span></p>
   <div class="ptl-words display">{STEPS.map((w, k) => <span style={`--k:${k}`}>{w}</span>)}</div>
   <div class="ptl-foot"><span class="display"><b>0</b>%</span><i></i></div>
 </div>
-<script is:inline define:vars={{ names }}>
+<script is:inline define:vars={{ names, colours, slip: SLIP }}>
 (() => {
   const root = document.documentElement, label = document.querySelector('.pt p');
-  const say = (path) => { label.textContent = names[path] || (path.startsWith('/blog/') ? 'Writing' : ''); };
-  const clear = () => root.classList.remove('pt-in', 'pt-out', 'pt-intro');
+  const say = (path) => {
+    const c = colours[path], st = document.querySelector('.pt').style;
+    ['--lead', '--panel', '--name'].forEach((v, k) => c ? st.setProperty(v, c[k]) : st.removeProperty(v));
+    root.classList.toggle('pt-paper', path === slip);
+    label.textContent = names[path] || (path.startsWith('/blog/') ? 'Writing' : '');
+  };
+  const clear = () => root.classList.remove('pt-in', 'pt-out', 'pt-intro', 'pt-paper');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (root.classList.contains('pt-in')) { say(location.pathname); setTimeout(clear, 900); }
+  if (root.classList.contains('pt-in')) { say(location.pathname); setTimeout(clear, 1150); }
   if (root.classList.contains('pt-intro')) {
     const n = document.querySelector('.ptl-foot b'), t0 = performance.now();
     const tick = (t) => {
