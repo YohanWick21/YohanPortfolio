@@ -7,7 +7,7 @@ export const VD = {
   h1: 'My first six months building a brand from the inside.',
   lede: 'I joined Verdentra, a cloud, data and AI consultancy, in June 2026 to run employer branding and comms. Then I was asked to lead its events and its CSR too. It’s my first time doing a role like this in a professional setting, so this page is about how I think as much as what I made.',
   facts: [['Role', 'Exec. Employer Branding & Comms'], ['Company', 'Verdentra'], ['I run', 'Social media, website content and internal comms'], ['I lead', 'Events and engagement committee, CSR committee'], ['Since', 'June 2026']],
-  stats: [{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 3, suffix: ',500', label: 'New LinkedIn followers' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }],
+  stats: [{ value: 350, suffix: 'K+', label: 'LinkedIn impressions' }, { value: 3, suffix: ',500+', label: 'New LinkedIn followers' }, { value: 50, suffix: 'K+', label: 'Instagram views' }, { value: 20, suffix: 'K', label: 'Website sessions' }],
   statNote: 'From my first post on 1 July to 23 December 2026.',
 
   /* Two lanes on one June to December ruler. col is the CSS grid column, 1 is June and 7 is December. */

@@ -91,7 +91,7 @@ CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Arkive
 P['payhere-strategy'] = { chip: 'PayHere strategy', year: '2026' };
 P['arkive-labs'] = { chip: 'Arkive Labs', year: '2026' };
 CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Communications', 'Events'];
-CARDS.verdentra.desc = 'I run social media and internal comms and lead the events and CSR committees at a cloud, data and AI consultancy. In six months: 350,000+ LinkedIn impressions and 3,500 new followers.';
+CARDS.verdentra.desc = 'I run social media and internal comms and lead the events and CSR committees at a cloud, data and AI consultancy. In six months: 350,000+ LinkedIn impressions and 3,500+ new followers.';
 
 /* ---------- other projects: tighter copy, facts only ---------- */
 const patch = (slug: string, o: any) => { Object.assign(P[slug], o); if (o.desc) CARDS[slug].desc = o.desc; };
@@ -176,7 +176,7 @@ export const ABOUT = {
     'Edited the quarterly magazine and managed the club website.',
     'Edited and published digital materials for the faculty community.'][i] ?? x.desc })),
   exp: [
-    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500 new followers in six months', 'Publish the company blog and keep website pages optimised for search', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
+    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500+ new followers in six months', 'Publish the company blog and keep website pages optimised for search', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
     { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand positioning, visual identity, content and the website for a creative and technology studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
     ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.company.startsWith('Hype') ? ['Wrote SEO landing pages, blogs and on-page SEO for clients in Australia, the UK and the US', 'Wrote ad copy for Google Search, Performance Max, Meta and LinkedIn, plus content for email flows', 'Covered industries from construction software and CCaaS to wedding dresses and air conditioning'] : x.bullets.slice(0, 2) })),
   ],
