@@ -30,11 +30,12 @@
 .pt-slip dd{margin:0;font-weight:800;text-align:right}
 .pt-slip u{display:block;height:3.4rem;background:repeating-linear-gradient(90deg,#070707 0 3px,transparent 3px 7px,#070707 7px 13px,transparent 13px 16px,#070707 16px 18px,transparent 18px 25px)}
 .pt-out .pt-slip{animation:slip-drop .42s cubic-bezier(.3,.9,.3,1) both}
-.pt-in .pt-slip{animation:slip-left .72s .22s cubic-bezier(.6,0,.3,1) both}
+.pt-in .pt-slip{animation:slip-left 1.5s .75s both;transform-origin:39% 100%}
 .pt-in .pt-slip:last-child{animation-name:slip-right}
 @keyframes slip-drop{from{transform:translateY(-102%)}to{transform:none}}
-@keyframes slip-left{0%{transform:none}28%{transform:translateX(-1.4%) rotate(-.8deg)}100%{transform:translate(-78%,14%) rotate(-13deg)}}
-@keyframes slip-right{0%{transform:none}28%{transform:translateX(1.4%) rotate(.8deg)}100%{transform:translate(78%,14%) rotate(13deg)}}
+/* rips from the top down, hangs for a beat, then the halves fall away */
+@keyframes slip-left{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.4,1)}45%{transform:rotate(-3.5deg);animation-timing-function:cubic-bezier(.55,0,.5,1)}100%{transform:translate(-85%,16%) rotate(-15deg)}}
+@keyframes slip-right{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.4,1)}45%{transform:rotate(3.5deg);animation-timing-function:cubic-bezier(.55,0,.5,1)}100%{transform:translate(85%,16%) rotate(15deg)}}
 
 .ptl{color:#070707;animation:ptl-off 0s 2s forwards}
 .ptl::before{content:"";position:absolute;top:0;bottom:0;left:-30vh;right:-30vh;background:#C8FF00;transform:skewX(-12deg);animation:pt-leave .6s 1.4s cubic-bezier(.7,0,.2,1) forwards}

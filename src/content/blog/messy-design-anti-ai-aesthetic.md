@@ -9,6 +9,7 @@ published: "2026-04"
 cover: "/assets/medium1.webp"
 coverAlt: "AI-perfect gradient on the left, a human-authentic collage with handwritten notes on the right"
 medium: "https://medium.com/@yohanwick17/why-messy-design-is-winning-in-2026-the-rise-of-the-anti-ai-aesthetic-9c04bc798359"
+curtain: { name: "Messy Design", colours: ["#B57BEE", "#7FE0F0", "#070707"] }
 ---
 In the early months of 2026, a strange phenomenon began to take over our digital feeds. The hyper-polished, corporate-clean aesthetic that defined the last decade started to feel invisible. When every brand has access to high-fidelity AI generation that can produce “perfect” imagery in seconds, perfection itself becomes a commodity. It lacks the friction required to stop a thumb from scrolling.
 

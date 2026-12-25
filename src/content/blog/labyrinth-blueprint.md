@@ -9,6 +9,7 @@ published: "2026-04"
 cover: "/assets/blog/labyrinth-blueprint-1.webp"
 coverAlt: "The Labyrinth Blueprint cover artwork"
 medium: "https://medium.com/@yohanwick17/the-labyrinth-blueprint-why-the-funnel-is-a-20th-century-relic-660fd1f90cb6"
+curtain: { name: "The Labyrinth", colours: ["#C2612C", "#F4F3EC", "#070707"] }
 ---
 The marketing funnel is the most comfortable lie we tell ourselves.
 

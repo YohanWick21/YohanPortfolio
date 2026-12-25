@@ -9,6 +9,7 @@ published: "2026-04"
 cover: "/assets/blog/art-of-the-hijack-1.webp"
 coverAlt: "How to Hijack poster summarising the Faber-Castell case study in five lessons"
 medium: "https://medium.com/@yohanwick17/the-art-of-the-hijack-why-shot-on-faber-castell-is-a-strategic-masterpiece-591095567364"
+curtain: { name: "Art of the Hijack", colours: ["#F9BDC6", "#FFD23F", "#070707"] }
 ---
 Your brain sees the minimalist white text. It sees the hyper-realistic texture of a grape. Instantly, you think of Silicon Valley. You think of a \$1,200 smartphone. You think you are looking at an Apple advert.
 

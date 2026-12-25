@@ -9,6 +9,7 @@ published: "2026-04"
 cover: "/assets/blog/architecture-of-attention-1.webp"
 coverAlt: "The Architecture of Attention poster: a fingerprint on a textured orange and purple background"
 medium: "https://medium.com/p/75d0929265a4"
+curtain: { name: "Architecture of Attention", colours: ["#E8702A", "#321746", "#FFFFFF"] }
 ---
 We have reached a point in 2026 where "good design" is no longer enough to win. You can have the cleanest grid and a massive ad spend, but if your content lacks a human signal, it is just background noise. In an era of AI-generated perfection, the Sri Lankan audience has developed a sharp intuition for "fake" content. To get noticed, you have to stop being polished and start being culturally resonant.
 

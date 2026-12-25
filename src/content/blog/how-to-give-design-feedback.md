@@ -9,6 +9,7 @@ published: "2026-11"
 cover: "/assets/blog/design-feedback-cover.webp"
 coverArticle: "/assets/blog/design-feedback-cover-article.webp"
 coverAlt: "Stop asking for the logo bigger: a design feedback habit by Yohan Wickramasinghe"
+curtain: { name: "Design Feedback", colours: ["#7B3CFF", "#FF5FA8", "#110A1C"] }
 ---
 *"Make the logo bigger." "Can we make it pop?" "Something feels off." Every designer has heard all three. None of them tells you what to change, and all of them can be fixed with one habit.*
 

@@ -18,6 +18,7 @@ cta:
   secondary:
     label: "See the Benchmark 3.0 case study"
     href: "/work/benchmark-3/"
+curtain: { name: "400+ Delegates", colours: ["#C8FF00", "#FF3D00", "#070707"] }
 ---
 *Benchmark 3.0 was a two-day UI/UX event with a 100-team hackathon, run by an 18-person committee. It ended with 600+ registrations, 400+ delegates across two days and the Most Outstanding Event award at AIESEC in SLIIT. This is the plan behind the numbers, including the parts that didn't work.*
 

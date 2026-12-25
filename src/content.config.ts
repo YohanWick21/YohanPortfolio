@@ -16,6 +16,8 @@ const blog = defineCollection({
     coverArticle: z.string().optional(),
     coverAlt: z.string().optional(),
     medium: z.string().optional(),
+    /* Page transition into this article: a short name, then leading edge, panel and text colours taken from the cover */
+    curtain: z.object({ name: z.string(), colours: z.array(z.string()).length(3) }).optional(),
     cta: z.object({
       title: z.string(),
       text: z.string(),

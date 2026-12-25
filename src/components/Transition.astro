@@ -2,6 +2,7 @@
 /* Intro (first homepage visit of a session) and the slanted curtain between pages.
    Classes on <html>: pt-intro, pt-out (leaving a page), pt-in (arriving from another page).
    Nothing shows without JavaScript, and it is all skipped for people who prefer reduced motion. */
+import { getCollection } from 'astro:content';
 import { P, ORDER } from '../data/site';
 const names: Record<string, string> = { '/': 'Home', '/work/': 'Work', '/blog/': 'Writing', '/about/': 'About', '/contact/': 'Let’s talk', '/contact/thanks/': 'Sent' };
 for (const s of ORDER) names[`/work/${s}/`] = P[s].chip;
@@ -13,6 +14,7 @@ const colours: Record<string, string[]> = {
   '/work/benchmark-3/': ['#FF5FA8', '#7B3CFF', '#FFFFFF'],
   '/work/arkive-labs/': ['#B4C6E4', '#E8D8A0', '#000000'],
 };
+for (const b of await getCollection('blog')) if (b.data.curtain) { names[`/blog/${b.id}/`] = b.data.curtain.name; colours[`/blog/${b.id}/`] = b.data.curtain.colours; }
 /* PayHere only: a transfer slip drops in, then tears along this line */
 const SLIP = '/work/payhere-strategy/';
 const jag = [0, 2.2, -1.6, 1.8, -2.4, 1.2, -1.4, 2.6, -1.8, 1.5, -2.2, 2, -1.2, 1.6, 0];
@@ -41,7 +43,7 @@ const STEPS = ['Ideate', 'Create', 'Execute', 'Published'];
   const clear = () => root.classList.remove('pt-in', 'pt-out', 'pt-intro', 'pt-paper');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (root.classList.contains('pt-in')) { say(location.pathname); setTimeout(clear, 1150); }
+  if (root.classList.contains('pt-in')) { say(location.pathname); setTimeout(clear, location.pathname === slip ? 2350 : 1150); }
   if (root.classList.contains('pt-intro')) {
     const n = document.querySelector('.ptl-foot b'), t0 = performance.now();
     const tick = (t) => {

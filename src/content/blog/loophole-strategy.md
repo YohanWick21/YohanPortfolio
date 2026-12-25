@@ -9,6 +9,7 @@ published: "2026-05"
 cover: "/assets/medium5.webp"
 coverAlt: "The Loophole Strategy: How TD Bank Hijacked the World’s Biggest Brands"
 medium: "https://medium.com/@yohanwick17/the-loophole-strategy-how-td-bank-hijacked-the-worlds-biggest-brands-b3d2fb2d8eda"
+curtain: { name: "The Loophole", colours: ["#12B455", "#00311C", "#FFFFFF"] }
 ---
 In the battle for attention, most brands play by the rules of the "Walled Garden." They spend decades and millions of pounds trying to make their own logo the most recognisable icon in the room.
 

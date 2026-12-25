@@ -7,6 +7,7 @@ order: 8
 minutes: 3
 cover: "/assets/blog/friction-paradox-cover.webp"
 coverAlt: "The Friction Paradox cover: a brass padlock on an orange background labelled earned access only"
+curtain: { name: "The Friction Paradox", colours: ["#F2C14E", "#C2451A", "#FFFFFF"] }
 ---
 We have been conditioned to believe that friction is the enemy. For a decade, the mandate for every content writer and digital marketer has been the same. Remove every bump in the road. Make the click easier. Make the checkout faster. Make the content snackable.
 

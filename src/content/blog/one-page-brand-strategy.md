@@ -9,6 +9,7 @@ published: "2026-11"
 cover: "/assets/blog/one-page-strategy-cover.webp"
 coverArticle: "/assets/blog/one-page-strategy-cover-article.webp"
 coverAlt: "One page beats the 60-slide deck: a brand strategy argument by Yohan Wickramasinghe"
+curtain: { name: "One Page", colours: ["#070707", "#C8FF00", "#070707"] }
 ---
 *A brand strategy is only as good as the last decision it influenced. If nobody can state it from memory, it isn't guiding anything, no matter how many slides it has.*
 

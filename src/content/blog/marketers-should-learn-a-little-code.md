@@ -9,6 +9,7 @@ published: "2026-11"
 cover: "/assets/blog/marketers-learn-code-cover.webp"
 coverArticle: "/assets/blog/marketers-learn-code-cover-article.webp"
 coverAlt: "A little code makes you faster. AI makes it matter. A marketing skills argument by Yohan Wickramasinghe"
+curtain: { name: "A Little Code", colours: ["#FFD23F", "#3463F5", "#FFFFFF"] }
 ---
 *You don't need to become a developer. You need to be able to open a page, see what's wrong and fix the small things yourself. That gap is where marketing speed is won or lost.*
 
