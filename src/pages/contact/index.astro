@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { Send, Mail, Link2 } from 'lucide-react';
 const kinds = ['An opportunity', 'A collaboration', 'A question about my work', 'Something else'];
 ---
-<Base title="Contact | Yohan Wickramasinghe" desc="Get in touch with Yohan Wickramasinghe, a marketing professional in Colombo working across brand, content, campaigns and communications." current="contact" footer={false}>
+<Base title="Contact | Yohan Wickramasinghe" desc="Get in touch with Yohan Wickramasinghe, a marketing professional in Piliyandala working across brand, content, campaigns and communications." current="contact" footer={false}>
   <section class="page-head"><h1 class="display">Let’s talk.</h1><p class="sub">About an opportunity, a collaboration, or something you saw here and want to know more about.</p></section>
   <section class="sec paper" aria-label="Contact">
     <div class="talk">
@@ -11,7 +11,7 @@ const kinds = ['An opportunity', 'A collaboration', 'A question about my work', 
         <h2>Reach me directly</h2>
         <a href="mailto:yohanwick17@gmail.com"><Mail size={18} /> yohanwick17@gmail.com</a>
         <a href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={18} /> LinkedIn</a>
-        <p>Based in Colombo, Sri Lanka.</p>
+        <p>Based in Piliyandala, Sri Lanka.</p>
       </div>
       <form class="form" id="contact-form" name="contact" method="POST" action="https://api.web3forms.com/submit" data-key={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''}>
         <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY || ''} />

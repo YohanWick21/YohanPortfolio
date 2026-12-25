@@ -13,7 +13,7 @@ export const accent = (i: number) => ACC[i % ACC.length];
 
 /* ---------- homepage press jobs (DRAFT copy, Yohan to review) ---------- */
 export interface Job { name: string; tag: string; img: string; w: number; h: number; href: string; meta: string; brief: string; idea: string; ideate: string; create: string; exec: string; }
-const IGV = 'iGV, AIESEC in SLIIT, 2025/26';
+const IGV = 'iGV, AIESEC in SLIIT, 2025 to 2026';
 const job = (name: string, tag: string, old: string, href: string, meta: string, brief: string, idea: string, ideate: string, create: string, exec: string): Job => ({ name, tag, img: A(old), ...dims(old), href, meta, brief, idea, ideate, create, exec });
 const ALL_JOBS: Job[] = [
   job('4 Week GV', 'Attraction', '4 weeks GV v2.png', '/work/igvirnm/', IGV,
@@ -71,21 +71,21 @@ export type Slug = typeof ORDER[number];
 const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
 export const CARDS: Record<string, any> = Object.fromEntries(L.cards.map((c: any) => [c.slug, c]));
-CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign event', img: 'verdentra-cover.jpg', cat: 'Employer Branding', badge: 'Current',
+CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign event', img: 'verdentra-cover.jpg', cat: 'Verdentra / Employer Branding', badge: 'Current',
   title: 'Six Months Building a Brand From the Inside',
   desc: '',
   tags: ['Employer Branding', 'Social Media', 'Internal Comms', 'CSR'] };
 /* The page itself is src/pages/work/verdentra.astro, with copy in verdentra.ts */
 P.verdentra = { chip: 'Verdentra', year: '2026' };
-CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'SEO, Paid and Email', title: 'Writing for Six Channels at Hype Invention',
+CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'Hype Invention / SEO, Paid and Email', title: 'Writing for Six Channels at Hype Invention',
   desc: 'SEO landing pages, Google, Meta and LinkedIn ad copy, and email content, for clients in Australia, the UK and the US.',
   tags: ['SEO Content', 'Paid Ad Copy', 'Email'], src: { src: '/assets/hype/hype-cover.webp', w: 1600, h: 1000 } };
-P['hype-invention'] = { chip: 'Hype Invention', year: '2024/26' };
-CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'Event Marketing & Leadership', title: 'Benchmark 3.0: 400+ Delegates, Target 150',
+P['hype-invention'] = { chip: 'Hype Invention', year: '2024 to 2026' };
+CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'AIESEC in SLIIT / Event Marketing', title: 'Benchmark 3.0: 400+ Delegates, Target 150',
   desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled our registration target and nearly tripled our attendance target.',
   tags: ['Event Marketing', 'Partnerships', 'Leadership'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
 P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
-CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Brand Strategy & Creative Direction', title: 'Building Arkive Labs',
+CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Arkive Labs / Brand Strategy', title: 'Building Arkive Labs',
   desc: 'Co-founding a creative and technology studio with Akesh: the positioning, the identity, the website and the systems behind it.',
   tags: ['Positioning', 'Brand Identity', 'Website'], src: { src: '/assets/arkive/arkive-card.webp', w: 1200, h: 900 } };
 P['payhere-strategy'] = { chip: 'PayHere strategy', year: '2026' };
@@ -149,7 +149,8 @@ CARDS.goldcoin.title = 'Gold Coin awards ceremony';
 CARDS.merch.title = 'AIESEC in SLIIT merchandise';
 CARDS.igvirnm.title = 'Recruiting Volunteers for AIESEC iGV';
 CARDS.igvirnm.category = 'campaign content';
-CARDS.igvirnm.cat = 'Audience Acquisition';
+CARDS.igvirnm.cat = 'AIESEC in SLIIT / Volunteer Recruitment';
+P.igvirnm.year = '2025 to 2026';
 CARDS.igvirnm.tags = ['Campaign Marketing', 'Recruitment', 'Social Media'];
 export const FILTERS = [['all', 'All'], ['campaign', 'Campaigns'], ['content', 'Content'], ['event', 'Events'], ['employer', 'Employer brand'], ['branding', 'Branding']];
 export const card = (s: string) => { const c = CARDS[s]; return { slug: s, category: c.category as string, cat: c.cat as string, year: P[s].year as string, title: c.title as string, desc: c.desc as string, tags: c.tags as string[], img: (c.src ?? (c.img ? asset(c.img) : null)) as any }; };

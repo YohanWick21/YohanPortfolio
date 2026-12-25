@@ -19,7 +19,7 @@ cta:
     label: "See the Benchmark 3.0 case study"
     href: "/work/benchmark-3/"
 ---
-*Benchmark 3.0 was a two-day UI/UX event with a 100-team hackathon, run by an 18-person committee. It ended with 600+ registrations, 400+ delegates in the room and the Most Outstanding Event award at AIESEC in SLIIT. This is the plan behind the numbers, including the parts that didn't work.*
+*Benchmark 3.0 was a two-day UI/UX event with a 100-team hackathon, run by an 18-person committee. It ended with 600+ registrations, 400+ delegates across two days and the Most Outstanding Event award at AIESEC in SLIIT. This is the plan behind the numbers, including the parts that didn't work.*
 
 I was the Organising Committee President. Below is the structure we used, written so you can lift it for your own event. If you only read one section, read section 3.
 
@@ -35,7 +35,7 @@ I was the Organising Committee President. Below is the structure we used, writte
 
 Registrations are the number everybody posts. Attendance is the number that decides whether the event worked.
 
-Our targets were **300 registrations and 150 delegates in the room.** We finished with **600+ registrations and 400+ delegates**: double the registration target and nearly triple the attendance target.
+Our targets were **300 registrations and 150 delegates.** We finished with **600+ registrations and 400+ delegates across two days**: double the registration target and nearly triple the attendance target.
 
 Between those two numbers sits the **show-up rate**: the share of people who register who actually turn up (delegates divided by registrations). Our targets implied a show-up rate of 50%, since 150 delegates out of 300 registrations.
 
@@ -188,7 +188,7 @@ The room filled because we did four things deliberately: we planned backwards fr
     </div>
   </div>
   <div class="ev-row">
-    <span>Delegates in the room</span>
+    <span>Delegates across two days</span>
     <div class="ev-bars" aria-label="Delegates: target 150, result 400 plus">
       <i class="ev-bar plan" style="--w:25%">Target 150</i>
       <i class="ev-bar got" style="--w:66.7%">400+</i>
@@ -206,4 +206,4 @@ The room filled because we did four things deliberately: we planned backwards fr
 
 If you're planning an event, write your three numbers first, and everything else follows.
 
-*I'm Yohan, co-founder of Arkive Labs. If you're planning a campaign or an event, [I'd like to hear about it](/contact/).*
+*I'm Yohan, co-founder of Arkive Labs. Planning a campaign or an event? [Get in touch](/contact/).*

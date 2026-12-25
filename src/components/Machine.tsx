@@ -9,8 +9,8 @@ const STAGES = [
   { key: 'exec', word: 'Execute', no: '03 / 03', at: 0.66, q: 'Does it work in two seconds, on a phone, with no explanation?', color: '#FF3D00', Icon: Rocket },
   { key: 'pub', word: 'Published', no: 'Done', at: 0.985, q: 'What did this job teach me for the next one?', color: '#C8FF00', Icon: PartyPopper },
 ] as const;
-const PUBTEXT = 'Out the door. Most portfolios start here. The thinking above is where I would start on yours.';
-const ALLTEXT = 'Every job shipped. That is how each one runs, yours included.';
+const PUBTEXT = 'Out the door. Most portfolios start here. I like to show what came before it too.';
+const ALLTEXT = 'That is all five. Each one started as a rough idea and ended up published.';
 const STN = [{ label: 'Ideate', p: 0.12, go: 0.14 }, { label: 'Create', p: 0.5, go: 0.52 }, { label: 'Execute', p: 0.82, go: 0.84 }, { label: 'Published', p: 1, go: 1 }];
 const sm = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const BURST = [Star, Sparkles, Heart, Zap, PartyPopper];
@@ -57,8 +57,6 @@ export default function Machine({ jobs }: { jobs: Job[] }) {
     try { const s = JSON.parse(sessionStorage.getItem('ywShipped2') || '{}'); if (s && typeof s === 'object') setShipped(s); } catch {}
   }, []);
 
-  /* announce shipped count to the nav */
-  useEffect(() => { window.dispatchEvent(new CustomEvent('yw:ship', { detail: nShipped })); }, [nShipped]);
 
   const setPSafe = useCallback((v: number) => setP(Math.max(0, Math.min(1, v))), []);
   const go = useCallback((target: number, dur: number) => {

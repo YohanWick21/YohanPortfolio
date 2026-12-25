@@ -10,8 +10,8 @@ import '@fontsource/barlow-condensed/900-italic.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import '../styles/type.css';
-interface Props { title: string; desc: string; current?: string; og?: string; total?: number; footer?: boolean; schema?: object; noindex?: boolean; footerClass?: string }
-const { title, desc, current, og, total, footer = true, schema, noindex = false, footerClass = '' } = Astro.props;
+interface Props { title: string; desc: string; current?: string; og?: string; footer?: boolean; schema?: object; noindex?: boolean; footerClass?: string }
+const { title, desc, current, og, footer = true, schema, noindex = false, footerClass = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImg = new URL(og ?? '/assets/yohan-campaign-coordinator.webp', Astro.site).href;
 const WORDS = ['Strategy', 'Brand', 'Content', 'Campaigns', 'Communications', 'Culture', 'Results'];
@@ -37,7 +37,7 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <Smooth client:load />
-  <Nav client:load current={current} total={total} />
+  <Nav client:load current={current} />
   <main id="main"><slot /></main>
   {footer && (
     <footer class={`foot ${footerClass}`}>
@@ -50,7 +50,7 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
         <a class="btn line" href="https://www.linkedin.com/in/yohan-wickramasinghe/" target="_blank" rel="noopener"><Link2 size={18} /> LinkedIn</a>
       </div>
       <small class="mono">
-        <span>Yohan Wickramasinghe, Colombo, Sri Lanka</span>
+        <span>Yohan Wickramasinghe, Piliyandala, Sri Lanka</span>
         <span class="socials">
           <a href="mailto:yohanwick17@gmail.com"><Mail size={14} /> yohanwick17@gmail.com</a>
           <a href="https://www.instagram.com/_.exacdaktylos._/" target="_blank" rel="noopener"><Camera size={14} /> Instagram</a>

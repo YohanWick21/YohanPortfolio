@@ -17,7 +17,13 @@ const can = [
   { Ic: PenTool, t: 'Creative', x: ['Copywriting', 'Campaign concepts', 'Visual direction', 'Content development'], p: 'How I think through a post', href: '/work/verdentra/#vd-read' },
   { Ic: BarChart3, t: 'Analytics', x: ['Performance monitoring', 'Reporting', 'Audience insights', 'Content optimisation'], p: 'How five posts brought in a third of the reach', href: '/work/verdentra/#vd-res' },
 ];
-const tools = ['ChatGPT', 'Claude', 'Figma', 'Photoshop', 'Illustrator', 'Canva'];
+/* Confirmed by Yohan. He has not used Semrush, Ahrefs or any ad manager, so those stay off. */
+const tools: [string, string[]][] = [
+  ['Analytics and SEO', ['Google Analytics', 'Search Console', 'LinkedIn analytics', 'Meta Business Suite']],
+  ['Website and email', ['WordPress', 'Mailchimp', 'Klaviyo', 'HubSpot']],
+  ['Design', ['Figma', 'Photoshop', 'Illustrator', 'Canva']],
+  ['Writing and ideas', ['ChatGPT', 'Claude']],
+];
 const path = [
   { d: '2026 to now', c: 'Verdentra', r: 'Exec. Employer Branding & Comms', x: 'Social media, internal comms, events and CSR for a cloud, data and AI consultancy.', href: '/work/verdentra/' },
   { d: '2026 to now', c: 'Arkive Labs', r: 'Co-founder & Creative Director', x: 'Building a creative and technology studio from nothing: positioning, identity, website and systems.', href: '/work/arkive-labs/' },
@@ -26,7 +32,7 @@ const path = [
 ];
 const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Exec. Employer Branding & Comms, Verdentra; Co-founder, Arkive Labs", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
 ---
-<Base schema={schema} title="Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Marketing professional in Colombo working across brand strategy, content, campaigns and communications. Case studies from Verdentra, Hype Invention, AIESEC and Arkive Labs." total={JOBS.length}>
+<Base schema={schema} title="Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Marketing professional in Piliyandala, Sri Lanka, working across brand strategy, content, campaigns and communications. Case studies from Verdentra, Hype Invention, AIESEC and Arkive Labs.">
   <section class="id-hero" aria-labelledby="h1">
     <div class="copy">
       <h1 id="h1">I turn rough ideas into brands, campaigns and results.</h1>
@@ -47,8 +53,8 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
     <StatBand client:visible stats={[
       { value: 350, suffix: 'K+', label: 'LinkedIn impressions', note: 'Verdentra, Jul to Dec 2026', href: '/work/verdentra/' },
       { value: 3500, label: 'New LinkedIn followers', note: 'Verdentra, in six months', href: '/work/verdentra/' },
-      { value: 1000, suffix: '+', label: 'Volunteer signups', note: 'My AIESEC iGV campaigns', href: '/work/igvirnm/' },
-      { value: 400, suffix: '+', label: 'Delegates in the room', note: 'Benchmark 3.0, target was 150', href: '/work/benchmark-3/' }]} />
+      { value: 1000, suffix: '+', label: 'Programme signups', note: 'My AIESEC iGV campaigns', href: '/work/igvirnm/' },
+      { value: 400, suffix: '+', label: 'Delegates across two days', note: 'Benchmark 3.0, target was 150', href: '/work/benchmark-3/' }]} />
   </section>
 
   <section class="sec" aria-labelledby="sw">
@@ -80,7 +86,7 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
     <div class="can">
       {can.map((c, i) => <Reveal client:visible delay={i * 0.08}><article><span class="ico" style={`background:${['var(--sun)', 'var(--pink)', 'var(--sky)', 'var(--sun)'][i]}`}><c.Ic size={24} strokeWidth={2.4} /></span><h3 class="display">{c.t}</h3><ul>{c.x.map(t => <li>{t}</li>)}</ul><a href={c.href}>{c.p} <ArrowRight size={16} /></a></article></Reveal>)}
     </div>
-    <div class="tools"><p>Tools I use</p><ul class="tag-row">{tools.map(t => <li>{t}</li>)}</ul></div>
+    <div class="tools"><h3>Tools I’ve worked with</h3><dl>{tools.map(([g, l]) => <div><dt>{g}</dt><dd><ul class="tag-row">{l.map(t => <li>{t}</li>)}</ul></dd></div>)}</dl></div>
   </section>
 
   <section class="sec paper" aria-labelledby="path">

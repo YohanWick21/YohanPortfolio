@@ -1,16 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Trophy, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const LINKS = [['Work', '/work/', 'work'], ['Writing', '/blog/', 'blog'], ['About', '/about/', 'about']];
 
-export default function Nav({ current, total }: { current?: string; total?: number }) {
+export default function Nav({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    try { setN(Object.keys(JSON.parse(sessionStorage.getItem('ywShipped2') || '{}')).length); } catch {}
-    const h = (e: Event) => setN((e as CustomEvent).detail);
-    window.addEventListener('yw:ship', h); return () => window.removeEventListener('yw:ship', h);
-  }, []);
   useEffect(() => { document.body.classList.toggle('menu-open', open); }, [open]);
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
   return (
@@ -24,7 +18,6 @@ export default function Nav({ current, total }: { current?: string; total?: numb
           {LINKS.map(([name, href, key]) => <a key={key} href={href} aria-current={current === key ? 'page' : undefined}>{name}</a>)}
         </div>
         <div className="cta-group">
-          {total ? <span className="tally" aria-live="polite"><Trophy size={13} /> {n} of {total} shipped</span> : null}
           <a className="btn nav-cta" href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>Contact <ArrowUpRight size={16} /></a>
         </div>
       </nav>

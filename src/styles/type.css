@@ -230,9 +230,12 @@ body{font-family:var(--body);line-height:1.62}
 .can h3{font-size:clamp(2rem,3vw,2.9rem)}
 .can ul{list-style:none;margin:.9rem 0 1.3rem;padding:0;display:grid;gap:.35rem}
 .can a{margin-top:auto;font-weight:700;font-size:.95rem;line-height:1.4;text-underline-offset:3px}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:clamp(2rem,4vw,3.4rem)}
-.tools p{margin:0;font-weight:700}
-.tools .tag-row{margin:0}
+.tools{margin-top:clamp(2rem,4vw,3.4rem)}
+.tools h3{margin:0 0 1.2rem;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.tools dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem 2rem;margin:0;padding-top:1.2rem;border-top:1.5px solid var(--stock)}
+.tools dt{font-weight:700;margin-bottom:.6rem}.tools dd{margin:0}.tools .tag-row{margin:0}
+@media (max-width:1000px){.tools dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tools dl{grid-template-columns:minmax(0,1fr)}}
 .path-x{margin:0 0 .8rem;max-width:54ch}
 .path-a{font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
 .home-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,3vw,2.8rem)}
