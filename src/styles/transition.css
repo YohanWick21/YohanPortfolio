@@ -1,0 +1,38 @@
+/* Page curtain and homepage intro. See components/Transition.astro */
+.pt,.ptl{position:fixed;inset:0;z-index:1000;overflow:hidden;display:none}
+.pt-in .pt,.pt-out .pt,.pt-intro .ptl{display:block}
+.pt i{position:absolute;top:0;bottom:0;left:-30vh;right:-30vh;transform:translateX(-101%) skewX(-12deg);will-change:transform}
+.pt i:nth-child(1){background:#FF3D00}
+.pt i:nth-child(2){background:#070707}
+.pt p{position:absolute;inset:0;max-width:none;display:grid;place-content:center;margin:0;padding:0 5vw;text-align:center;color:#C8FF00;font-size:min(12vw,12rem);line-height:.9;text-wrap:balance}
+/* leaving: orange edge first, black panel behind it */
+.pt-out .pt i{animation:pt-cover .42s cubic-bezier(.7,0,.2,1) both}
+.pt-out .pt i:nth-child(2){animation-delay:.06s}
+.pt-out .pt p{animation:pt-word-in .26s .2s cubic-bezier(.2,.8,.2,1) both}
+/* arriving: carries on in the same direction */
+.pt-in .pt{pointer-events:none}
+.pt-in .pt i{transform:translateX(0) skewX(-12deg);animation:pt-leave .5s .2s cubic-bezier(.7,0,.2,1) both}
+.pt-in .pt i:nth-child(1){animation-delay:.27s}
+.pt-in .pt p{animation:pt-word-out .3s .14s cubic-bezier(.7,0,.9,.4) both}
+@keyframes pt-cover{from{transform:translateX(-101%) skewX(-12deg)}to{transform:translateX(0) skewX(-12deg)}}
+@keyframes pt-leave{from{transform:translateX(0) skewX(-12deg)}to{transform:translateX(101%) skewX(-12deg)}}
+@keyframes pt-word-in{from{opacity:0;transform:translateX(-14vw)}to{opacity:1;transform:none}}
+@keyframes pt-word-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(18vw)}}
+
+.ptl{color:#070707;animation:ptl-off 0s 2s forwards}
+.ptl::before{content:"";position:absolute;top:0;bottom:0;left:-30vh;right:-30vh;background:#C8FF00;transform:skewX(-12deg);animation:pt-leave .6s 1.4s cubic-bezier(.7,0,.2,1) forwards}
+.ptl-top,.ptl-words,.ptl-foot{position:absolute;left:var(--pad);right:var(--pad);animation:ptl-text .3s 1.34s cubic-bezier(.7,0,.9,.4) forwards}
+.ptl-top{top:1.4rem;margin:0;max-width:none;display:flex;justify-content:space-between;font-weight:700}
+.ptl-words{top:50%;height:1em;margin-top:-.55em;font-size:min(23vw,42vh);line-height:.9}
+.ptl-words span{position:absolute;left:0;top:0;opacity:0;animation:ptl-word .3s calc(var(--k)*.3s) both}
+.ptl-words span:last-child{animation:ptl-last .22s .9s cubic-bezier(.2,.9,.2,1.2) both}
+.ptl-foot{bottom:1.6rem}
+.ptl-foot span{font-size:clamp(2.6rem,6vw,5rem);line-height:1}
+.ptl-foot i{display:block;height:10px;margin-top:.5rem;background:#070707;transform-origin:left;animation:ptl-bar 1.25s cubic-bezier(.5,.1,.3,1) both}
+@keyframes ptl-word{0%{opacity:0;transform:translateX(-5vw)}22%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ptl-last{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
+@keyframes ptl-bar{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ptl-text{to{opacity:0;transform:translateX(18vw)}}
+@keyframes ptl-off{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.pt,.ptl{display:none!important}}
+@media print{.pt,.ptl{display:none!important}}

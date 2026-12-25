@@ -1,6 +1,7 @@
 ---
 import Nav from '../components/Nav';
 import Smooth from '../components/Smooth';
+import Transition from '../components/Transition.astro';
 import { Link2, Mail, Send, Camera } from 'lucide-react';
 import '../styles/site.css';
 import '../styles/fun.css';
@@ -10,6 +11,7 @@ import '@fontsource/barlow-condensed/900-italic.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import '../styles/type.css';
+import '../styles/transition.css';
 interface Props { title: string; desc: string; current?: string; og?: string; footer?: boolean; schema?: object; noindex?: boolean; footerClass?: string }
 const { title, desc, current, og, footer = true, schema, noindex = false, footerClass = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -32,9 +34,21 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
   {noindex && <meta name="robots" content="noindex" />}
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8FF00'/%3E%3Ctext x='32' y='42' font-family='Impact,sans-serif' font-size='30' font-style='italic' text-anchor='middle' fill='%23070707'%3EYW%3C/text%3E%3C/svg%3E" />
+  <script is:inline>
+    /* Runs before first paint so the curtain or intro is already in place */
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const go = +sessionStorage.getItem('ywGo'), seen = sessionStorage.getItem('ywSeen');
+        sessionStorage.removeItem('ywGo'); sessionStorage.setItem('ywSeen', '1');
+        if (go && Date.now() - go < 10000) document.documentElement.classList.add('pt-in');
+        else if (!seen && location.pathname === '/' && !location.hash) document.documentElement.classList.add('pt-intro');
+      }
+    } catch {}
+  </script>
   <noscript><style>[style*="opacity: 0"]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+  <Transition />
   <a class="skip" href="#main">Skip to content</a>
   <Smooth client:load />
   <Nav client:load current={current} />
