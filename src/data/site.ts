@@ -65,7 +65,8 @@ export const JOBS: Job[] = PICK.map(n => ALL_JOBS.find(j => j.name === n)!);
 /* Work order everywhere: Work page, homepage and previous/next links. The first five are the main projects. */
 export const MAIN = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3', 'arkive-labs'] as const;
 export const MORE = ['catalyst', 'nlds', 'goldcoin', 'merch'] as const;
-export const ORDER = [...MAIN, ...MORE] as const;
+/* Independent strategy project: its own banner on the Work page, not a client case study */
+export const ORDER = [...MAIN, 'payhere-strategy', ...MORE] as const;
 export type Slug = typeof ORDER[number];
 const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
@@ -87,6 +88,7 @@ P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
 CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Brand Strategy & Creative Direction', title: 'Building Arkive Labs',
   desc: 'Co-founding a creative and technology studio with Akesh: the positioning, the identity, the website and the systems behind it.',
   tags: ['Positioning', 'Brand Identity', 'Website'], src: { src: '/assets/arkive/arkive-card.webp', w: 1200, h: 900 } };
+P['payhere-strategy'] = { chip: 'PayHere strategy', year: '2026' };
 P['arkive-labs'] = { chip: 'Arkive Labs', year: '2026' };
 CARDS.verdentra.tags = ['Employer Branding', 'Social Media', 'Communications', 'Events'];
 CARDS.verdentra.desc = 'I run social media and internal comms and lead the events and CSR committees at a cloud, data and AI consultancy. In six months: 350,000+ LinkedIn impressions and 3,500 new followers.';

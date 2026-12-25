@@ -12,7 +12,7 @@ const COLS = ['var(--electric)', 'var(--pink)'];
 const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 /* Every capability points to the work that shows it */
 const can = [
-  { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Marketing communications'], p: 'How we planned Benchmark 3.0 in three phases', href: '/blog/event-marketing-strategy-400-delegates/' },
+  { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Marketing communications'], p: 'A strategy I wrote for PayHere, unprompted', href: '/work/payhere-strategy/' },
   { Ic: Megaphone, t: 'Digital', x: ['Social media', 'SEO and website content', 'Paid ad copy', 'Email content'], p: 'Six channels at Hype Invention', href: '/work/hype-invention/' },
   { Ic: PenTool, t: 'Creative', x: ['Copywriting', 'Campaign concepts', 'Visual direction', 'Content development'], p: 'How I think through a post', href: '/work/verdentra/#vd-read' },
   { Ic: BarChart3, t: 'Analytics', x: ['Performance monitoring', 'Reporting', 'Audience insights', 'Content optimisation'], p: 'How five posts brought in a third of the reach', href: '/work/verdentra/#vd-res' },

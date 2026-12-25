@@ -1,12 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WorkGrid from '../../components/WorkGrid';
+import { ArrowRight } from 'lucide-react';
+import '../../styles/payhere.css';
 import { MAIN, MORE, FILTERS, card } from '../../data/site';
 const main = MAIN.map(card), more = MORE.map(card);
 ---
 <Base title="Marketing Work and Case Studies | Yohan Wickramasinghe" desc="Marketing work by Yohan Wickramasinghe across employer branding, content, paid copy, campaigns, events and brand strategy, with the thinking behind each one." current="work">
   <section class="page-head"><h1 class="display">Work</h1><p class="sub">Brand, content, campaigns and events, with the thinking behind each one.</p></section>
   <section class="sec paper" aria-label="Main projects"><WorkGrid client:load cards={main} filters={FILTERS} /></section>
+  <section class="sec own-proj" aria-labelledby="own">
+    <h2 class="display" id="own">Stop checking slips</h2>
+    <div><p>An independent project: a marketing strategy for PayHere, from the seller’s problem to the budget and how I’d measure it. PayHere didn’t commission it.</p><a class="btn" href="/work/payhere-strategy/">Read the strategy <ArrowRight size={18} /></a></div>
+  </section>
   <section class="sec" aria-labelledby="more">
     <div class="sec-head"><h2 class="display" id="more">Additional creative work</h2><p>Smaller design projects, from event promotion to merchandise.</p></div>
     <div class="more-grid">

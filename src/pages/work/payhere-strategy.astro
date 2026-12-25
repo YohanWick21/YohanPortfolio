@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Reveal from '../../components/Reveal';
+import { P, ORDER } from '../../data/site';
+import { PH as D } from '../../data/payhere';
+import '../../styles/payhere.css';
+const i = ORDER.indexOf('payhere-strategy'), prev = ORDER[i - 1], next = ORDER[i + 1];
+---
+<Base title={D.title} desc={`${D.desc} An independent, hypothetical project.`} current="work">
+  <section class="p-head phs-head">
+    <p class="crumb mono"><a href="/work/">Work</a><span>/</span><span>PayHere strategy</span></p>
+    <div class="phs-top">
+      <div><h1 class="display">{D.h1}</h1><p class="desc">{D.desc}</p><p class="phs-flag">{D.flag}</p></div>
+      <div class="phs-chat" role="img" aria-label="Example chat: a buyer sends a bank slip for a cake and the baker says she will check her account">
+        <p class="them">Can I get the chocolate cake for Saturday?</p>
+        <p class="me">Yes! Rs. 4,500. Please transfer and send the slip</p>
+        <div class="them phs-slip"><b>Transfer slip</b><i></i><i></i><i></i><span>Rs. 4,500.00</span></div>
+        <p class="me">Thank you, let me check my account</p>
+        <p class="them late">Hi, did you get it?</p>
+      </div>
+    </div>
+    <dl class="phs-facts">{D.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="sec paper" aria-labelledby="phs-w">
+    <div class="sec-head"><h2 class="display" id="phs-w">{D.ways.title}</h2><p>{D.ways.lead}</p></div>
+    <div class="phs-ways">
+      {[D.ways.slip, D.ways.link].map((w, k) => <div class={k ? 'win' : ''}><h3 class="display">{w.t}</h3><ol>{w.steps.map(s => <li>{s}</li>)}</ol></div>)}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="phs-l">
+    <div class="sec-head"><h2 class="display" id="phs-l">{D.look.title}</h2><p>{D.look.lead}</p></div>
+    <div class="phs-look">
+      <ul class="phs-dots">{D.look.rows.map(([n, l]) => <li><p><b class="display">{n}</b> {l}</p><div aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i class={k < n ? 'on' : ''}></i>)}</div></li>)}</ul>
+      <div class="phs-points">{D.look.points.map(([t, x]) => <div><h3>{t}</h3><p>{x}</p></div>)}</div>
+    </div>
+    <p class="phs-note">{D.look.note}</p>
+  </section>
+
+  <section class="sec paper" aria-labelledby="phs-d">
+    <div class="sec-head"><h2 class="display" id="phs-d">{D.doubts.title}</h2><p>{D.doubts.lead}</p></div>
+    <ul class="phs-doubts">{D.doubts.items.map(([q, a]) => <li><h3 class="display">{q}</h3><p>{a}</p></li>)}</ul>
+  </section>
+
+  <section class="sec phs-idea" aria-labelledby="phs-i">
+    <h2 id="phs-i">{D.pos.title}</h2><p class="display phs-line">{D.pos.line}</p><p class="phs-body">{D.pos.body}</p>
+  </section>
+
+  <section class="sec" aria-labelledby="phs-p">
+    <div class="sec-head"><h2 class="display" id="phs-p">{D.posts.title}</h2><p>{D.posts.lead}</p></div>
+    <div class="phs-posts">{D.posts.items.map((p, k) => <Reveal client:visible delay={k * 0.07}><article><p class="phs-k">{p.k}</p><h3 class="display">{p.h}</h3><p>{p.p}</p></article></Reveal>)}</div>
+  </section>
+
+  <section class="sec paper" aria-labelledby="phs-b">
+    <div class="sec-head"><h2 class="display" id="phs-b">{D.plan.title}</h2><p>{D.plan.lead}</p></div>
+    <p class="phs-first">{D.plan.first}</p>
+    <ol class="phs-plan" data-grow>{D.plan.stages.map(s => <li><div class="phs-bar"><i style={`--w:${s.w}%`}></i><b class="display">{s.n}</b><span>{s.w}%</span></div><div class="phs-det"><p><strong>{s.c}</strong><br />{s.wk}</p><p>{s.x}</p></div></li>)}</ol>
+  </section>
+
+  <section class="sec" aria-labelledby="phs-m">
+    <div class="phs-kpi">
+      <div><h2 class="display" id="phs-m">{D.kpi.title}</h2><p class="phs-big">{D.kpi.big}</p><p>{D.kpi.body}</p><p>{D.kpi.how}</p></div>
+      <ul>{D.kpi.rows.map(([a, b, c]) => <li><h3>{a}</h3><p>{b}</p><p>{c}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec paper" aria-labelledby="phs-x">
+    <div class="sec-head"><h2 class="display" id="phs-x">{D.weak.title}</h2></div>
+    <ul class="phs-weak">{D.weak.items.map(t => <li>{t}</li>)}</ul>
+    <p class="phs-src">PayHere’s fees and rules were checked in December 2026: {D.sources.map(([t, u], k) => <>{k > 0 && ', '}<a href={u} target="_blank" rel="noopener">{t}</a></>)}.</p>
+  </section>
+  <nav class="pn" aria-label="More projects">
+    <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
+    <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
+  </nav>
+<script is:inline src="/grow.js"></script>
+</Base>
