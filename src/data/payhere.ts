@@ -14,9 +14,9 @@ export const PH = {
   look: {
     title: 'What 14 small sellers showed me',
     lead: 'I wanted to know how small sellers ask to be paid, so I looked at 14 of their websites in December 2026.',
-    rows: [[9, 'say how you can pay'], [6, 'take cards or another online payment'], [4, 'take bank transfers'], [3, 'name PayHere'], [2, 'ask you to send the slip']] as [number, string][],
+    rows: [[10, 'say how you can pay'], [7, 'take cards or another online payment'], [4, 'take bank transfers'], [3, 'ask you to send the slip'], [3, 'name PayHere']] as [number, string][],
     points: [
-      ['It’s a home seller’s problem', 'All four that take bank transfers are home bakers or craft sellers. The fashion and accessories shops had already moved to online payment.'],
+      ['It’s a home seller’s problem', 'All four that take bank transfers are home bakers or craft sellers, and three of them want the slip. The fashion and accessories shops had already moved to online payment.'],
       ['It can be done from a home kitchen', 'Two of the three sellers naming PayHere make cakes. That’s the proof other bakers need to see.'],
       ['Buyers feel it too', 'I’ve given up on an order because paying took too many windows. Mine was an instalment checkout, but the lesson holds: every extra screen is a chance to leave.']],
     note: 'It’s a quick look, not a survey. I found the sellers through searches that didn’t mention payment, and left out marketplaces and large retailers. Sellers who only use Instagram aren’t in it.',
