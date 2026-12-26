@@ -27,9 +27,9 @@ export const IC = {
     title: 'Who I asked, and what for.',
     lead: 'PR on this event was mostly asking people for something. I led several of the prospect meetings and pitched to a lot of companies.',
     rows: [
-      ['Someone to speak', 'I brought in keynote speakers from Zone24x7, IFS and Sampath Bank.'],
+      ['Someone to speak', 'I brought in keynote speakers from Zone24x7, the University of Moratuwa and Sampath Bank.'],
       ['Someone to teach', 'I reached out to people who could run the sessions and mentor the ideathon teams.'],
-      ['Someone to back it', 'I helped raise the partnerships. Acorn Group, Keells Krest and ZILLIONe backed us financially. Nine more gave in kind, including Pearl Bay and Sampath Bank, our knowledge partner.'],
+      ['Someone to back it', 'I helped raise both financial and in-kind partnerships, including ZILLIONe as an associate partner and Sampath Bank as our knowledge partner.'],
       ['Someone to connect us', 'I was part of bringing N-able on board for the event’s Wi-Fi.'],
       ['Someone to capture it', 'I brought in SLIIT’s Faculty of Computing Media Unit as our photography partner.'],
       ['Someone to spread it', 'I contacted influencers, brands and student societies to promote the event.'],
