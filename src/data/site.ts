@@ -63,7 +63,7 @@ export const JOBS: Job[] = PICK.map(n => ALL_JOBS.find(j => j.name === n)!);
 
 /* ---------- projects ---------- */
 /* Work order everywhere: Work page, homepage and previous/next links. The first six are the main projects. */
-export const MAIN = ['benchmark-3', 'intellicon-24', 'igvirnm', 'verdentra', 'arkive-labs', 'hype-invention'] as const;
+export const MAIN = ['benchmark-3', 'verdentra', 'intellicon-24', 'igvirnm', 'arkive-labs', 'hype-invention'] as const;
 export const MORE = ['catalyst', 'nlds', 'goldcoin', 'merch'] as const;
 /* Independent strategy project: its own banner on the Work page, not a client case study */
 export const ORDER = [...MAIN, 'payhere-strategy', ...MORE] as const;
