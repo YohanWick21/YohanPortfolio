@@ -18,7 +18,7 @@ export default function WorkGrid({ cards, filters }: { cards: Card[]; filters: s
       <motion.div className="cards" layout>
         <AnimatePresence mode="popLayout">
           {cards.map((c, i) => (f === 'all' || c.category.split(' ').includes(f)) && (
-            <motion.article key={c.slug} layout className={'pcard' + (f === 'all' && i === 0 ? ' lead' : '')} data-cat={c.category} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+            <motion.article key={c.slug} layout className={'pcard' + (f === 'all' && (i === 0 || (i === cards.length - 1 && i % 2 === 1)) ? ' lead' : '')} data-cat={c.category} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               style={{ ['--c' as any]: COLS[i % COLS.length] }}>
               <a className="proof" href={`/work/${c.slug}/`} aria-label={c.title}>{c.img && <img src={c.img.src} alt="" width={c.img.w} height={c.img.h} loading="lazy" />}</a>
               <div className="meta mono"><span>{c.cat}</span><span>{c.year}</span></div>

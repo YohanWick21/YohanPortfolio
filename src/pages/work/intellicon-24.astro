@@ -1,0 +1,103 @@
+---
+import '@fontsource/krona-one/400.css';
+import Base from '../../layouts/Base.astro';
+import { ArrowUpRight } from 'lucide-react';
+import { P, ORDER } from '../../data/site';
+import { IC as D } from '../../data/intellicon';
+import '../../styles/intellicon.css';
+const i = ORDER.indexOf('intellicon-24'), prev = ORDER[i - 1], next = ORDER[i + 1];
+const R = D.route, Y = [40, 115, 190, 265, 340];
+const schema = {
+  "@context": "https://schema.org", "@type": "CreativeWork", name: 'IntelliCon ’24', description: D.desc,
+  url: new URL('/work/intellicon-24/', Astro.site).href,
+  creator: { "@type": "Person", name: "Yohan Wickramasinghe", url: new URL('/about/', Astro.site).href },
+  about: { "@type": "Event", name: "IntelliCon '24", startDate: '2024-06-24', endDate: '2024-06-30', organizer: { "@type": "Organization", name: "AIESEC in SLIIT" } },
+};
+---
+<Base title={D.title} desc={D.desc} current="work" schema={schema} og="/assets/intellicon/intellicon-card.webp" footerClass="ic-foot">
+<div class="ic">
+  <header class="ic-hero">
+    <div class="ic-in">
+      <p class="ic-crumb"><a href="/work/">Work</a> / IntelliCon ’24</p>
+      <h1>{D.h1.map(l => <span>{l} </span>)}</h1>
+      <div class="ic-route" role="img" aria-label={R.alt}>
+        <svg class="wide" viewBox="0 0 1200 400" aria-hidden="true">
+          <g class="ln">
+            <path pathLength="1" d="M0 130H130L170 210H250L290 90H370L410 270H490L530 190H610" />
+            {Y.map(y => <path class="fan" pathLength="1" d={`M610 190L690 ${y}H955L1035 190`} />)}
+            <path class="last" pathLength="1" d="M1035 190H1120" />
+          </g>
+          <g class="kink"><path d="M130 130L170 210" /><path d="M250 210L290 90" /><path d="M370 90L410 270" /><path d="M490 270L530 190" /></g>
+          <text x="0" y="92">First plan: a tech</text><text x="0" y="114">exhibition, then the ideathon</text>
+          <text x="330" y="318" text-anchor="middle" class="red">{R.changes}</text>
+          {R.venues.map((v, k) => <text x="700" y={Y[k] - 11}>{v}</text>)}
+          <text x="690" y="385" class="dim">{R.day1}</text>
+          <circle class="dot" cx="1132" cy="190" r="17" />
+          <text x="1200" y="236" text-anchor="end" class="b">{R.end[0]}</text><text x="1200" y="260" text-anchor="end">{R.end[1]}</text>
+        </svg>
+        <div class="tall" aria-hidden="true">
+          <p>{R.start}</p>
+          <svg viewBox="0 0 320 190"><g class="ln"><path pathLength="1" d="M8 0V20L120 50V70L30 100V112L190 142V152L8 176V190" /></g><g class="kink"><path d="M8 20L120 50" /><path d="M120 70L30 100" /><path d="M30 112L190 142" /><path d="M190 152L8 176" /></g><text x="206" y="98" class="red">{R.changes}</text></svg>
+          <p class="dim">{R.day1}</p>
+          <ul>{R.venues.map(v => <li>{v}</li>)}</ul>
+          <p class="end"><b>{R.end[0]}</b> {R.end[1]}</p>
+        </div>
+      </div>
+      <div class="ic-intro">
+        <p class="ic-lede">{D.lede}</p>
+        <dl>{D.facts.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </div>
+  </header>
+
+  <section class="ic-sec ic-silver" aria-labelledby="ic-c">
+    <div class="ic-in">
+      <div class="ic-split"><h2 id="ic-c">{D.change.title}</h2><div>{D.change.body.map(t => <p>{t}</p>)}</div></div>
+      <ul class="ic-stats">{D.stats.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="ic-sec" aria-labelledby="ic-p">
+    <div class="ic-in">
+      <div class="ic-split"><h2 id="ic-p">{D.people.title}</h2><p>{D.people.lead}</p></div>
+      <ul class="ic-asks">{D.people.rows.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="ic-sec ic-navy" aria-labelledby="ic-t">
+    <div class="ic-in ic-talk">
+      <div><h2 id="ic-t">{D.talk.title}</h2>{D.talk.body.map(t => <p>{t}</p>)}</div>
+      <div role="img" aria-label={D.talk.alt}><p class="me"><i></i>{D.talk.me}</p><div class="room">{Array.from({ length: 300 }, () => <i></i>)}</div></div>
+    </div>
+  </section>
+
+  <section class="ic-sec" aria-labelledby="ic-i">
+    <div class="ic-in">
+      <div class="ic-split"><h2 id="ic-i">{D.idea.title}</h2><p>{D.idea.lead}</p></div>
+      <div class="ic-idea">
+        <div class="brief"><h3>{D.idea.brief[0]}</h3><p>{D.idea.brief[1]}</p></div>
+        {D.idea.cats.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
+      </div>
+      <p class="ic-won">{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
+    </div>
+  </section>
+
+  <section class="ic-sec ic-silver" aria-labelledby="ic-m">
+    <div class="ic-in">
+      <h2 id="ic-m">{D.more.title}</h2>
+      <div class="ic-more">
+        <dl>{D.more.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <figure><a href={D.more.site} target="_blank" rel="noopener"><img src={D.more.img.src} alt={D.more.img.alt} width={D.more.img.w} height={D.more.img.h} loading="lazy" /></a><figcaption><a href={D.more.site} target="_blank" rel="noopener">{D.more.siteText} <ArrowUpRight size={18} /></a></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ic-sec ic-red" aria-labelledby="ic-a">
+    <div class="ic-in"><h2 id="ic-a">{D.award.t}</h2><p>{D.award.x}</p></div>
+  </section>
+</div>
+<nav class="pn paper" aria-label="More projects">
+  <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
+  <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
+</nav>
+</Base>

@@ -12,6 +12,7 @@ const colours: Record<string, string[]> = {
   '/work/hype-invention/': ['#FF3D00', '#C8FF00', '#070707'],
   '/work/igvirnm/': ['#070707', '#E9002D', '#FFFFFF'],
   '/work/benchmark-3/': ['#FF5FA8', '#7B3CFF', '#FFFFFF'],
+  '/work/intellicon-24/': ['#E5202E', '#0C1640', '#CDD2DC'],
   '/work/arkive-labs/': ['#B4C6E4', '#E8D8A0', '#000000'],
 };
 for (const b of await getCollection('blog')) if (b.data.curtain) { names[`/blog/${b.id}/`] = b.data.curtain.name; colours[`/blog/${b.id}/`] = b.data.curtain.colours; }

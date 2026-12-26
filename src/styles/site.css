@@ -287,8 +287,6 @@ button{font:inherit;color:inherit}
 .lead-card{border:1.5px solid var(--stock);padding:1.4rem;display:grid;gap:.6rem;align-content:start}
 .lead-card h3{font-size:2.2rem}
 .lead-card p{margin:0;color:var(--mute)}
-/* Five cards: two wide, then three. */
-@media (min-width:861px){.lead-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.lead-grid>*>*{grid-column:span 2}.lead-grid>:nth-child(-n+2)>*{grid-column:span 3}}
 @media (max-width:860px){.lead-grid{grid-template-columns:1fr}}
 
 /* ---------- arkive page ---------- */

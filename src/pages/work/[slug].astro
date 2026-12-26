@@ -4,7 +4,7 @@ import Gallery from '../../components/Gallery';
 import Reveal from '../../components/Reveal';
 import { ORDER, P, CARDS, asset } from '../../data/site';
 /* These have their own page files */
-export function getStaticPaths() { return ORDER.filter(s => !['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3', 'arkive-labs', 'payhere-strategy'].includes(s)).map(slug => ({ params: { slug } })); }
+export function getStaticPaths() { return ORDER.filter(s => !['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3', 'intellicon-24', 'arkive-labs', 'payhere-strategy'].includes(s)).map(slug => ({ params: { slug } })); }
 const { slug } = Astro.params as { slug: string };
 const p = P[slug], c = CARDS[slug];
 const i = ORDER.indexOf(slug as any), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
