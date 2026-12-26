@@ -167,16 +167,21 @@ export const BLOG = (L.blogs as any[]).map((b, i) => ({ ...b, excerpt: EXCERPTS[
 
 /* ---------- about ---------- */
 const a = L.about;
+/* Roles that were never on the old site. They sit after Benchmark and iGV. No dates yet for Assistant Secretary. */
+const withRoles = (l: any[]) => [...l.slice(0, 2),
+  { tag: 'International', title: 'Platform Head - AIESEC in Malaysia', when: 'Oct 2025 - Feb 2026', desc: 'Looked after social media and website content, helped with campaigns and kept everything on brand.' },
+  { tag: 'Student community', title: 'Assistant Secretary - Software Engineering Student Community', desc: 'Served as Assistant Secretary of SLIIT’s student community for software engineering.' },
+  ...l.slice(2)];
 export const ABOUT = {
   photo: asset(a.photo),
   details: a.details, edu: a.edu,
-  lead: a.lead.map((x: any, i: number) => ({ ...x, desc: [
+  lead: withRoles(a.lead.map((x: any, i: number) => ({ ...x, desc: [
     'Led the committee behind Benchmark 3.0: 600+ registrations, 400+ delegates, 100 teams, and the Most Outstanding Event Award at AIESEC in SLIIT.',
     'Led planning and execution of attraction campaigns for iGV IR & M.',
     'Edited the quarterly magazine and managed the club website.',
-    'Edited and published digital materials for the faculty community.'][i] ?? x.desc })),
+    'Edited and published digital materials for the faculty community.'][i] ?? x.desc }))),
   exp: [
-    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500+ new followers in six months', 'Publish the company blog and keep website pages optimised for search', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee, from movie night to the annual office trip', 'Lead the CSR committee, most recently a donation to a children’s home'] },
+    { date: 'Jun 2026 - Present', role: 'Exec. Employer Branding & Comms', company: 'Verdentra', bullets: ['Own social media end to end, from first idea to published post: 350,000+ LinkedIn impressions and 3,500+ new followers in six months', 'Publish the company blog and keep website pages optimised for search', 'Run the internal communications that keep the team connected', 'Lead the events and engagement committee of 9+ people, from movie night to the annual office trip', 'Lead the CSR committee of 9+ people, whose latest project was a donation to a children’s home'] },
     { date: 'Sep 2026 - Present', role: 'Co-founder & Creative Director', company: 'Arkive Labs', bullets: ['Lead brand positioning, visual identity, content and the website for a creative and technology studio', 'Built the studio with my co-founder, keeping strategy, design and technology under one roof'] },
     ...a.exp.map((x: any) => ({ ...(x.company.startsWith('Hype') ? { ...x, date: x.date.replace('- Present', '- Jun 2026') } : x), bullets: x.company.startsWith('Hype') ? ['Wrote SEO landing pages, blogs and on-page SEO for clients in Australia, the UK and the US', 'Wrote ad copy for Google Search, Performance Max, Meta and LinkedIn, plus content for email flows', 'Covered industries from construction software and CCaaS to wedding dresses and air conditioning'] : x.bullets.slice(0, 2) })),
   ],
