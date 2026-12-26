@@ -1,11 +1,11 @@
 /* IntelliCon '24 case study. Facts are from Yohan and the event website (intellicon24.netlify.app), which gives the dates,
-   the committee, the partners and the ideathon brief. No photos yet: the page is designed to stand without them. */
+   the committee, the partners and the ideathon brief. 12 partners is the whole committee's total: Yohan did not work on Acorn, Keells Krest or Pearl Bay. */
 export const IC = {
-  title: 'IntelliCon ’24: AI Event Planning and PR Case Study | Yohan Wickramasinghe',
+  title: 'IntelliCon ’24: AI Event, Partnerships and PR Case Study | Yohan Wickramasinghe',
   desc: 'How I helped plan IntelliCon ’24, AIESEC in SLIIT’s AI event: four changes of plan, six venues, 600+ participants, 20 ideathon teams and 12 partners.',
   h1: ['The plan changed four times.', '600+ people still came.'],
   lede: 'IntelliCon ’24 was AIESEC in SLIIT’s signature AI event. I was one of two vice presidents for research, development and PR, which meant working out what the event would be, then finding the people to make it happen.',
-  facts: [['Role', 'Organising Committee Vice President, R&D and PR'], ['Organisation', 'AIESEC in SLIIT'], ['Event days', '24 and 30 June 2024'], ['Where', 'Six venues in Kandy and Colombo']],
+  facts: [['Role', 'Organising Committee Vice President, R&D and PR'], ['Organisation', 'AIESEC in SLIIT'], ['Event days', '24 and 30 June 2024'], ['Where', 'Six venues in Kandy and Colombo'], ['What I did', 'Event planning, partnerships, speaker and community outreach, an AI session and compering']],
   route: {
     start: 'First plan: a tech exhibition, then the ideathon',
     changes: 'Four changes',
@@ -25,7 +25,7 @@ export const IC = {
   stats: [['600+', 'participants across both days and every venue'], ['6', 'venues, four in Kandy and two in Colombo'], ['20', 'teams in the ideathon'], ['12', 'partners: 3 financial and 9 in kind']],
   people: {
     title: 'Who I asked, and what for.',
-    lead: 'PR on this event was mostly asking people for something. I led several of the prospect meetings and pitched to a lot of companies.',
+    lead: 'PR on this event was mostly asking people for something. I led several of the prospect meetings and pitched to a lot of companies. Between us, the committee secured 12 partners.',
     rows: [
       ['Someone to speak', 'I brought in keynote speakers from Zone24x7, the University of Moratuwa and Sampath Bank.'],
       ['Someone to teach', 'I reached out to people who could run the sessions and mentor the ideathon teams.'],
@@ -37,7 +37,7 @@ export const IC = {
   },
   talk: {
     title: '300 students, one session on AI.',
-    body: ['On day one I was a speaker too. I took a session at Kandy Girls’ High School on the basics: what AI is, and how to start using it.', 'There were 300 students in the room.'],
+    body: ['On day one I was a speaker too. I took a session at Kandy Girls’ High School on the basics: what AI is, and how to start using it.', 'There were around 300 students in the room.'],
     alt: '300 dots, one for each student, with one red dot in front for me',
     me: 'Me',
   },

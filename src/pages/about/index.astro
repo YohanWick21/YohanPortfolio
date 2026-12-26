@@ -9,14 +9,14 @@ const a = ABOUT;
 const CC = ['var(--electric)', 'var(--pink)', 'var(--sky)', 'var(--sun)', 'var(--violet)', 'var(--orange)'];
 const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Exec. Employer Branding & Comms, Verdentra; Co-founder, Arkive Labs", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
 ---
-<Base schema={schema} title="About Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Yohan Wickramasinghe works across brand, content, campaigns and communications. Currently at Verdentra, co-founder of Arkive Labs, previously at Hype Invention." current="about" og={a.photo.src}>
+<Base schema={schema} title="About Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Yohan Wickramasinghe works across brand, campaigns, events, partnerships and community. Currently at Verdentra, co-founder of Arkive Labs, previously at Hype Invention." current="about" og={a.photo.src}>
   <section class="page-head">
     <div class="about">
       <div class="portrait"><img src={a.photo.src} alt="Yohan Wickramasinghe" width={a.photo.w} height={a.photo.h} /></div>
       <div>
         <h1 class="display" style="margin-bottom:1.2rem">Yohan Wickramasinghe</h1>
         <p class="lead">Exec. Employer Branding &amp; Comms at Verdentra. Co-founder of Arkive Labs.</p>
-        <p>I'm Yohan, a marketer in Piliyandala, Sri Lanka. I started out studying software engineering, found marketing through AIESEC in SLIIT, and wrote SEO and ad copy before joining Verdentra. I like working on the whole thing: the plan, the words, the design and what the numbers say afterwards.</p>
+        <p>I’m Yohan, a marketer in Piliyandala, Sri Lanka, working across brand, campaigns and community. I started out studying software engineering, found marketing through AIESEC in SLIIT, and have since led events, brought in partners, written for clients abroad and run communications at a technology company. What I enjoy most is getting people behind an idea and turning it into something real.</p>
         <dl class="dl">{a.details.map((d: any) => <div><dt>{d.l}</dt><dd>{d.href ? <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{d.v}</a> : d.v}</dd></div>)}</dl>
         <div class="btns" style="margin-top:1.6rem"><a class="btn" href="/assets/yohan-cv.pdf" target="_blank" rel="noopener"><FileText size={18} /> View CV</a><a class="btn line" href="/blog/"><BookOpen size={18} /> Read my writing</a></div>
       </div>
@@ -48,7 +48,7 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
           <p>I guided the team across marketing, logistics, partnerships, public relations, delegate experience, finance and web development.</p>
           <a class="bm-btn" href="/work/benchmark-3/">Explore the Experience <ArrowRight size={18} /></a>
         </div>
-        <ul aria-label="Benchmark 3.0 in numbers"><li><b>18</b><span>Committee members led</span></li><li><b>600+</b><span>Registrations</span></li><li><b>400+</b><span>Delegates</span></li><li><b>100</b><span>Hackathon teams</span></li></ul>
+        <ul aria-label="Benchmark 3.0 in numbers"><li><b>18</b><span>Committee members led</span></li><li><b>600+</b><span>Registrations</span></li><li><b>400+</b><span>Delegates across two days</span></li><li><b>100</b><span>Hackathon teams</span></li></ul>
       </article>
     </Reveal>
     <div class="lead-grid">{a.lead.filter((x: any) => !/Benchmark/.test(x.title)).map((x: any, i: number) => <Reveal client:visible delay={(i % 3) * 0.08}><article class="lead-card"><span class="pill" style={`background:${CC[i % CC.length]};color:var(--ink);border-color:var(--ink)`}>{x.tag}</span><h3 class="display">{x.title}</h3>{x.when && <p class="mono">{x.when}</p>}<p>{x.desc}</p></article></Reveal>)}</div>

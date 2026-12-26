@@ -5,14 +5,14 @@ import Reveal from '../components/Reveal';
 import StatBand from '../components/StatBand';
 import { Lightbulb, PenTool, Megaphone, BarChart3, ArrowRight, ArrowUpRight, Sparkles, ArrowDown, Send } from 'lucide-react';
 import { getCollection } from 'astro:content';
-import { JOBS, ABOUT, card } from '../data/site';
+import { JOBS, ABOUT, MAIN, card } from '../data/site';
 const me = ABOUT.photo;
-const picks = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3'].map(card);
+const picks = MAIN.map(card);
 const COLS = ['var(--electric)', 'var(--pink)'];
 const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 /* Every capability points to the work that shows it */
 const can = [
-  { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Marketing communications'], p: 'A strategy I wrote for PayHere, unprompted', href: '/work/payhere-strategy/' },
+  { Ic: Lightbulb, t: 'Strategy', x: ['Brand positioning', 'Audience and message planning', 'Campaign planning', 'Events and partnerships', 'Marketing communications'], p: 'A strategy I wrote for PayHere, unprompted', href: '/work/payhere-strategy/' },
   { Ic: Megaphone, t: 'Digital', x: ['Social media', 'SEO and website content', 'Paid ad copy', 'Email content'], p: 'Six channels at Hype Invention', href: '/work/hype-invention/' },
   { Ic: PenTool, t: 'Creative', x: ['Copywriting', 'Campaign concepts', 'Visual direction', 'Content development'], p: 'How I think through a post', href: '/work/verdentra/#vd-read' },
   { Ic: BarChart3, t: 'Analytics', x: ['Performance monitoring', 'Reporting', 'Audience insights', 'Content optimisation'], p: 'How five posts brought in a third of the reach', href: '/work/verdentra/#vd-res' },
@@ -28,15 +28,15 @@ const path = [
   { d: '2026 to now', c: 'Verdentra', r: 'Exec. Employer Branding & Comms', x: 'Social media, internal comms, events and CSR for a cloud, data and AI consultancy.', href: '/work/verdentra/' },
   { d: '2026 to now', c: 'Arkive Labs', r: 'Co-founder & Creative Director', x: 'Building a creative and technology studio from nothing: positioning, identity, website and systems.', href: '/work/arkive-labs/' },
   { d: '2024 to 2026', c: 'Hype Invention', r: 'Content Writer', x: 'SEO, paid and email copy for clients in Australia, the UK and the US.', href: '/work/hype-invention/' },
-  { d: '2024 to 2026', c: 'AIESEC in SLIIT', r: 'Committee President, then Campaign Coordinator', x: 'Led the committee behind Benchmark 3.0, then planned the campaigns that recruited volunteers for iGV.', href: '/work/benchmark-3/' },
+  { d: '2024 to 2026', c: 'AIESEC in SLIIT', r: 'Committee Vice President, President, then Campaign Coordinator', x: 'Helped plan IntelliCon ’24, led the committee behind Benchmark 3.0, then planned the campaigns that recruited volunteers for iGV.', href: '/work/benchmark-3/' },
 ];
 const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yohan Wickramasinghe", jobTitle: "Exec. Employer Branding & Comms, Verdentra; Co-founder, Arkive Labs", worksFor: [{ "@type": "Organization", name: "Arkive Labs", url: "https://arkivelabs.com" }, { "@type": "Organization", name: "Verdentra" }], sameAs: ["https://www.linkedin.com/in/yohan-wickramasinghe/", "https://www.instagram.com/_.exacdaktylos._/", "https://arkivelabs.com"] };
 ---
-<Base schema={schema} title="Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Marketing professional in Piliyandala, Sri Lanka, working across brand strategy, content, campaigns and communications. Case studies from Verdentra, Hype Invention, AIESEC and Arkive Labs.">
+<Base schema={schema} title="Yohan Wickramasinghe | Marketing, Brand and Communications" desc="Marketing professional in Piliyandala, Sri Lanka, working across brand, campaigns, events, partnerships and community. Case studies from AIESEC, Verdentra, Arkive Labs and Hype Invention.">
   <section class="id-hero" aria-labelledby="h1">
     <div class="copy">
       <h1 id="h1">I turn rough ideas into brands, campaigns and results.</h1>
-      <p class="lede">I’m Yohan, a marketer working across strategy, content, campaigns and communications. Currently at Verdentra, and co-founder of Arkive Labs.</p>
+      <p class="lede">I’m Yohan, a marketer working across brand, campaigns, events and community. Currently at Verdentra, and co-founder of Arkive Labs.</p>
       <div class="btns"><a class="btn" href="/work/">See the work <ArrowRight size={18} /></a><a class="btn line" href="/contact/"><Send size={18} /> Get in touch</a></div>
     </div>
     <div class="portrait-hero">
@@ -58,7 +58,7 @@ const schema = { "@context": "https://schema.org", "@type": "Person", name: "Yoh
   </section>
 
   <section class="sec" aria-labelledby="sw">
-    <div class="sec-head"><h2 class="display" id="sw">Selected work</h2><p>Four projects, each with the thinking left in.</p></div>
+    <div class="sec-head"><h2 class="display" id="sw">Selected work</h2><p>Six projects, each with the thinking left in.</p></div>
     <div class="cards">
       {picks.map((c, i) => (
         <article class="pcard" style={`--c:${COLS[i % 2]}`}>

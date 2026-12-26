@@ -63,7 +63,7 @@ export const JOBS: Job[] = PICK.map(n => ALL_JOBS.find(j => j.name === n)!);
 
 /* ---------- projects ---------- */
 /* Work order everywhere: Work page, homepage and previous/next links. The first six are the main projects. */
-export const MAIN = ['verdentra', 'hype-invention', 'igvirnm', 'benchmark-3', 'intellicon-24', 'arkive-labs'] as const;
+export const MAIN = ['benchmark-3', 'intellicon-24', 'igvirnm', 'verdentra', 'arkive-labs', 'hype-invention'] as const;
 export const MORE = ['catalyst', 'nlds', 'goldcoin', 'merch'] as const;
 /* Independent strategy project: its own banner on the Work page, not a client case study */
 export const ORDER = [...MAIN, 'payhere-strategy', ...MORE] as const;
@@ -83,11 +83,11 @@ CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'H
 P['hype-invention'] = { chip: 'Hype Invention', year: '2024 to 2026' };
 CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'AIESEC in SLIIT / Event Marketing', title: 'Benchmark 3.0: 600+ Registrations, Target 300',
   desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled both our registration target and our day 1 attendance target.',
-  tags: ['Event Marketing', 'Partnerships', 'Leadership'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
+  tags: ['Event Leadership', 'Partnerships', 'Event Marketing'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
 P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
-CARDS['intellicon-24'] = { slug: 'intellicon-24', category: 'event', cat: 'AIESEC in SLIIT / Event Planning and PR', title: 'IntelliCon ’24: 6 Venues, 600+ People',
-  desc: 'I helped plan an AI event across six venues, bring in its speakers and partners, and teach 300 students the basics of AI.',
-  tags: ['Event Planning', 'PR', 'Partnerships', 'Public Speaking'], src: { src: '/assets/intellicon/intellicon-card.webp', w: 1600, h: 1000 } };
+CARDS['intellicon-24'] = { slug: 'intellicon-24', category: 'event', cat: 'AIESEC in SLIIT / AI, Events and Partnerships', title: 'IntelliCon ’24: 6 Venues, 600+ People',
+  desc: 'I helped plan an AI event across six venues, brought in speakers and partners, compered, and ran an AI session for around 300 students.',
+  tags: ['Partnerships', 'Community', 'Public Speaking', 'Event Planning'], src: { src: '/assets/intellicon/intellicon-card.webp', w: 1600, h: 1000 } };
 P['intellicon-24'] = { chip: 'IntelliCon ’24', year: '2024' };
 CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Arkive Labs / Brand Strategy', title: 'Building Arkive Labs',
   desc: 'Co-founding a creative and technology studio with Akesh: the positioning, the identity, the website and the systems behind it.',
@@ -179,7 +179,8 @@ const withRoles = (l: any[]) => [...l.slice(0, 2),
   ...l.slice(2)];
 export const ABOUT = {
   photo: asset(a.photo),
-  details: a.details, edu: a.edu,
+  /* The old site said "GCSE Advanced Level", which mixes up two qualifications. No source names the exam board, so this stays neutral. */
+  details: a.details, edu: a.edu.map((x: any) => (x.icon === 'GCSE' ? { ...x, icon: 'A/L', degree: 'Advanced Level (A Levels)' } : x)),
   lead: withRoles(a.lead.map((x: any, i: number) => ({ ...x, desc: [
     'Led the committee behind Benchmark 3.0: 600+ registrations, 400+ delegates, 100 teams, and the Most Outstanding Event Award at AIESEC in SLIIT.',
     'Led planning and execution of attraction campaigns for iGV IR & M.',
