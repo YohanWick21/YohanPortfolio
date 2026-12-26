@@ -180,7 +180,7 @@ const withRoles = (l: any[]) => [...l.slice(0, 2),
 export const ABOUT = {
   photo: asset(a.photo),
   /* The old site said "GCSE Advanced Level", which mixes up two qualifications. No source names the exam board, so this stays neutral. */
-  details: a.details, edu: a.edu.map((x: any) => (x.icon === 'GCSE' ? { ...x, icon: 'A/L', degree: 'Advanced Level (A Levels)' } : x)),
+  details: a.details, edu: a.edu.map((x: any) => (x.icon === 'GCSE' ? { ...x, icon: 'A/L', degree: 'Advanced Level (A Levels)' } : x.icon === 'BSc' ? { ...x, note: 'Completed, graduating in 2027. ' + x.note } : x)),
   lead: withRoles(a.lead.map((x: any, i: number) => ({ ...x, desc: [
     'Led the committee behind Benchmark 3.0: 600+ registrations, 400+ delegates, 100 teams, and the Most Outstanding Event Award at AIESEC in SLIIT.',
     'Led planning and execution of attraction campaigns for iGV IR & M.',
