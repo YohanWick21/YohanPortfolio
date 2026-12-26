@@ -59,3 +59,6 @@
 .mo .ar-tl{--cx:110px;--cy:150px}.mo .ar-tr{--cx:-110px;--cy:150px}.mo .ar-bl{--cx:110px;--cy:-150px}.mo .ar-br{--cx:-110px;--cy:-150px}
 @keyframes mo-crop{from{opacity:0;transform:translate(var(--cx),var(--cy))}30%{opacity:1}}
 .mo .ar-plate img{animation:mo-fold 1s calc(var(--mo-wait,0s) + 1s) cubic-bezier(.65,0,.15,1) both}
+
+/* rows waiting off to the side must not widen the page */
+#main{overflow-x:clip}

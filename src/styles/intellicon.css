@@ -160,3 +160,10 @@
   .ic-route .tall .end::before{content:"";position:absolute;left:-3px;top:.9rem;width:26px;height:26px;border-radius:50%;background:var(--r)}
   .ic-intro dl div{grid-template-columns:7rem 1fr}
 }
+
+/* Compering section: photo on the left, looking towards the text. Phones keep the text first. */
+@media (min-width:861px){
+  .ic-host .ic-in{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .ic-man{order:-1;justify-self:start}
+  .ic-wave{left:-34%;right:0}
+}
