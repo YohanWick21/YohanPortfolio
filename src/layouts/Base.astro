@@ -12,6 +12,7 @@ import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import '../styles/type.css';
 import '../styles/transition.css';
+import '../styles/motion.css';
 interface Props { title: string; desc: string; current?: string; og?: string; footer?: boolean; schema?: object; noindex?: boolean; footerClass?: string }
 const { title, desc, current, og, footer = true, schema, noindex = false, footerClass = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -42,6 +43,9 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
         sessionStorage.removeItem('ywGo'); sessionStorage.setItem('ywSeen', '1');
         if (go && Date.now() - go < 10000) document.documentElement.classList.add('pt-in');
         else if (!seen && location.pathname === '/' && !location.hash) document.documentElement.classList.add('pt-intro');
+        const h = document.documentElement;
+        h.classList.add('mo');
+        h.style.setProperty('--mo-wait', h.classList.contains('pt-in') ? '.65s' : h.classList.contains('pt-intro') ? '1.6s' : '.05s');
       }
     } catch {}
   </script>
@@ -72,5 +76,6 @@ const COLS = ['#C8FF00', '#F2EDE4', '#FF3D00'];
       </small>
     </footer>
   )}
+  <script is:inline src="/motion.js"></script>
 </body>
 </html>

@@ -111,7 +111,8 @@ const schema = {
         <div class="brief"><h3>{D.idea.brief[0]}</h3><p>{D.idea.brief[1]}</p></div>
         {D.idea.cats.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
       </div>
-      <p class="ic-won" data-ic>{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
+      <div class="ic-win"><p class="ic-won" data-ic>{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
+        <figure data-ic><img src="/assets/intellicon/intellicon-certificates.webp" alt={D.idea.winners[1]} width="1200" height="675" loading="lazy" /><figcaption>{D.idea.winners[0]}</figcaption></figure></div>
     </div>
   </section>
 

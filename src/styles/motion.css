@@ -1,0 +1,61 @@
+/* Motion shared across the site. .mo is set on <html> only when the visitor allows motion. See public/motion.js.
+   --mo-wait holds the first animations back until the page curtain or intro has cleared. */
+.mo-word,.id-hero h1 .mo-word{display:inline-block;animation:mo-word .7s calc(var(--mo-wait,0s) + var(--k)*.06s) cubic-bezier(.2,.9,.2,1) both}
+@keyframes mo-word{from{opacity:0;transform:translateY(.55em) rotate(3deg)}to{opacity:1;transform:none}}
+
+.mo-w.mo-wipe{clip-path:inset(0 100% 0 0)}
+.mo-seen.mo-wipe{animation:mo-wipe .85s var(--mo-d) cubic-bezier(.65,0,.15,1) both}
+@keyframes mo-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mo-w.mo-row>*{opacity:0}
+.mo-seen.mo-row>*{animation:mo-left .7s cubic-bezier(.2,.8,.2,1) both}.mo-seen.mo-row>*+*{animation-name:mo-right;animation-delay:.08s}
+@keyframes mo-left{from{opacity:0;transform:translateX(-2rem)}to{opacity:1;transform:none}}
+@keyframes mo-right{from{opacity:0;transform:translateX(2rem)}to{opacity:1;transform:none}}
+.mo-w.mo-pop{opacity:0}
+.mo-seen.mo-pop{animation:mo-pop .45s var(--mo-d) cubic-bezier(.3,1.7,.5,1) both}
+@keyframes mo-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.mo-w.mo-rise,.mo-w.mo-sink,.mo-w.mo-step{opacity:0}
+.mo-seen.mo-rise{animation:mo-rise .7s var(--mo-d) cubic-bezier(.2,.8,.2,1) both}
+.mo-seen.mo-sink{--y:-1.6rem;animation:mo-rise .7s var(--mo-d) cubic-bezier(.2,.8,.2,1) both}
+.mo-seen.mo-step{--y:.8rem;animation:mo-rise .35s var(--mo-d) cubic-bezier(.2,.8,.2,1) both}
+@keyframes mo-rise{from{opacity:0;transform:translateY(var(--y,1.6rem))}to{opacity:1;transform:none}}
+.mo-w.mo-ruler{clip-path:inset(0 100% 0 0)}.mo-seen.mo-ruler{animation:mo-wipe .95s linear both}
+.mo-w.mo-fold{clip-path:inset(0 0 100% 0)}.mo-seen.mo-fold{animation:mo-fold .8s var(--mo-d) cubic-bezier(.65,0,.15,1) both}
+@keyframes mo-fold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.mo-w.mo-down{clip-path:inset(0 0 100% -1rem)}.mo-seen.mo-down{animation:mo-down 1.6s cubic-bezier(.5,0,.3,1) both}
+@keyframes mo-down{from{clip-path:inset(0 0 100% -1rem)}to{clip-path:inset(0 0 0 -1rem)}}
+.mo-w.mo-spine::before{transform:scaleY(0);transform-origin:top;transition:transform 1.8s cubic-bezier(.5,0,.3,1)}.mo-seen.mo-spine::before{transform:none}
+.mo-read span{opacity:.22;transition:opacity .25s}.mo-read span.on{opacity:1}
+.mo-bar{position:fixed;left:0;right:0;top:0;height:4px;background:#FF3D00;transform:scaleX(0);transform-origin:left;z-index:900;pointer-events:none}
+
+/* Home and About: the colour block slides out from behind the portrait */
+.mo .portrait-hero .frame::before,.mo .portrait::before{animation:mo-block .7s calc(var(--mo-wait,0s) + .45s) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes mo-block{from{transform:none}}
+/* iGV: posters are dealt from one pile */
+.mo .ig-fan img{animation:mo-deal .9s calc(var(--mo-wait,0s) + .25s) cubic-bezier(.3,1.35,.4,1) both}
+.mo .ig-fan img:nth-child(1){--x:70%}.mo .ig-fan img:nth-child(2){--x:0;animation-delay:var(--mo-wait,0s)}.mo .ig-fan img:nth-child(3){--x:-70%}
+@keyframes mo-deal{from{opacity:0;transform:translate(var(--x),12%) rotate(0)}30%{opacity:1}}
+/* Hype: copy writes itself into the format each time a channel is picked */
+.mo .hb-v{animation:mo-type .8s steps(22) both}.mo .hb-f:nth-of-type(2) .hb-v{animation-delay:.18s}.mo .hb-f:nth-of-type(3) .hb-v{animation-delay:.4s}.mo .hb-f:nth-of-type(n+4) .hb-v{animation-delay:.6s}
+@keyframes mo-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mo .hy-top .proof img{animation:mo-wipe 1s calc(var(--mo-wait,0s) + .3s) cubic-bezier(.65,0,.15,1) both}
+/* PayHere: the chat arrives message by message */
+.mo .phs-chat>*{animation:mo-msg .4s calc(var(--mo-wait,0s) + var(--m,0)*.75s + .3s) cubic-bezier(.3,1.4,.5,1) both}
+.mo .phs-chat>:nth-child(2){--m:1}.mo .phs-chat>:nth-child(3){--m:2;--r:-3deg}.mo .phs-chat>:nth-child(4){--m:3}.mo .phs-chat>:nth-child(5){--m:5}
+.phs-chat .them{transform-origin:0 100%}.phs-chat .me{transform-origin:100% 100%}
+@keyframes mo-msg{from{opacity:0;transform:translateY(1rem) scale(.85)}}
+/* Benchmark: stage lights sweep the group photo, and the award catches the light once */
+.mo .bm-hero-img .bm-frame{position:relative;overflow:hidden}
+.mo .bm-hero-img .bm-frame::before,.mo .bm-hero-img .bm-frame::after{content:"";position:absolute;z-index:2;top:-20%;width:46%;height:150%;pointer-events:none;mix-blend-mode:screen;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(10px)}
+.mo .bm-hero-img .bm-frame::before{left:0;background:linear-gradient(rgba(255,95,168,.38),transparent 85%);animation:mo-beam 7s ease-in-out infinite alternate}
+.mo .bm-hero-img .bm-frame::after{right:0;background:linear-gradient(rgba(140,90,255,.45),transparent 85%);animation:mo-beam 8.5s -3s ease-in-out infinite alternate-reverse}
+@keyframes mo-beam{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.mo-shine{position:relative;overflow:hidden}
+.mo-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.mo-seen.mo-shine::after{animation:mo-shine 1.3s .5s cubic-bezier(.4,0,.3,1) both}
+@keyframes mo-shine{to{transform:translateX(100%)}}
+.mo-w.mo-shine .bm-trophy{transform:scale(0)}.mo-seen.mo-shine .bm-trophy{animation:mo-pop .6s .15s cubic-bezier(.3,1.7,.5,1) both}
+/* Arkive: the crop marks open out from the centre, then the mark is revealed */
+.mo .ar-plate .ar-c{animation:mo-crop 1.1s calc(var(--mo-wait,0s) + .35s) cubic-bezier(.6,0,.15,1) both}
+.mo .ar-tl{--cx:110px;--cy:150px}.mo .ar-tr{--cx:-110px;--cy:150px}.mo .ar-bl{--cx:110px;--cy:-150px}.mo .ar-br{--cx:-110px;--cy:-150px}
+@keyframes mo-crop{from{opacity:0;transform:translate(var(--cx),var(--cy))}30%{opacity:1}}
+.mo .ar-plate img{animation:mo-fold 1s calc(var(--mo-wait,0s) + 1s) cubic-bezier(.65,0,.15,1) both}

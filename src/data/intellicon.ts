@@ -47,6 +47,7 @@ export const IC = {
     brief: ['The brief', 'Use AI to manage resources after a natural disaster.'],
     cats: [['School category', 'For students aged 16 to 19.'], ['Open category', 'For undergraduates and anyone interested in AI.']],
     mentor: ['I mentored two teams.', 'One of them won the school category.'],
+    winners: ['The team I mentored, collecting their certificates', 'Four school students in white shirts receiving their certificates'],
   },
   host: {
     title: 'Then I compered at Curtin.',
@@ -60,7 +61,7 @@ export const IC = {
     title: 'What it looked like in the end.',
     credit: 'Photos by Sulana Peiris, SLIIT Faculty of Computing Media Unit',
     items: [['hall', 'A full hall at Curtin Colombo', 'Rows of students filling a lecture hall'], ['team', 'Working on an idea', 'Four participants talking over an idea at a table'], ['pitch', 'A team pitching', 'A team at the front of the hall, one of them speaking into a microphone'],
-      ['feedback', 'Feedback from the front row', 'A guest in a shirt and tie speaking into a microphone'], ['certificates', 'Handing out certificates', 'Students in white shirts receiving certificates'], ['committee', 'The committee, off duty', 'Committee members in event shirts taking a selfie']],
+      ['feedback', 'Feedback from the front row', 'A guest in a shirt and tie speaking into a microphone'], ['thanks', 'The last slide of a pitch', 'Five participants standing in front of a slide that says thank you'], ['committee', 'The committee, off duty', 'Committee members in event shirts taking a selfie']],
   },
   more: {
     title: 'The title said R&D and PR. I did a bit of everything.',

@@ -2,6 +2,7 @@
 (() => {
   const root = document.querySelector('.ic.go');
   if (!root) return;
+  root.querySelectorAll('.ic-photos img,.ic-win img').forEach((im) => { im.loading = 'eager'; });
   const once = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); once.unobserve(e.target); } }), { threshold: .25 });
   root.querySelectorAll('[data-ic]').forEach((el) => once.observe(el));
   /* looping pieces only run while they are on screen */
