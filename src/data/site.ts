@@ -81,8 +81,8 @@ CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'H
   desc: 'SEO landing pages, Google, Meta and LinkedIn ad copy, and email content, for clients in Australia, the UK and the US.',
   tags: ['SEO Content', 'Paid Ad Copy', 'Email'], src: { src: '/assets/hype/hype-cover.webp', w: 1600, h: 1000 } };
 P['hype-invention'] = { chip: 'Hype Invention', year: '2024 to 2026' };
-CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'AIESEC in SLIIT / Event Marketing', title: 'Benchmark 3.0: 400+ Delegates, Target 150',
-  desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled our registration target and nearly tripled our attendance target.',
+CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'AIESEC in SLIIT / Event Marketing', title: 'Benchmark 3.0: 600+ Registrations, Target 300',
+  desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled both our registration target and our day 1 attendance target.',
   tags: ['Event Marketing', 'Partnerships', 'Leadership'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
 P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
 CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Arkive Labs / Brand Strategy', title: 'Building Arkive Labs',

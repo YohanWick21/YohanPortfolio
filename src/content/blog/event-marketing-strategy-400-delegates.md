@@ -36,9 +36,9 @@ I was the Organising Committee President. Below is the structure we used, writte
 
 Registrations are the number everybody posts. Attendance is the number that decides whether the event worked.
 
-Our targets were **300 registrations and 150 delegates.** We finished with **600+ registrations and 400+ delegates across two days**: double the registration target and nearly triple the attendance target.
+Our targets were **300 registrations and 150 delegates on day 1.** We finished with **600+ registrations and 300 delegates on day 1**, double both targets, and 400+ delegates across the two days.
 
-Between those two numbers sits the **show-up rate**: the share of people who register who actually turn up (delegates divided by registrations). Our targets implied a show-up rate of 50%, since 150 delegates out of 300 registrations.
+Between those two numbers sits the **show-up rate**: the share of people who register who actually turn up (delegates divided by registrations). Our targets implied a day 1 show-up rate of 50%: 150 delegates out of 300 registrations.
 
 That gap is a marketing problem too. Everything after someone registers (confirmation, reminders, a reason to still care a week later) is part of the strategy, not admin. Most event plans stop marketing at the registration click. Ours treated the click as the halfway point.
 
@@ -189,10 +189,10 @@ The room filled because we did four things deliberately: we planned backwards fr
     </div>
   </div>
   <div class="ev-row">
-    <span>Delegates across two days</span>
-    <div class="ev-bars" aria-label="Delegates: target 150, result 400 plus">
+    <span>Delegates on day 1</span>
+    <div class="ev-bars" aria-label="Delegates on day 1: target 150, result 300">
       <i class="ev-bar plan" style="--w:25%">Target 150</i>
-      <i class="ev-bar got" style="--w:66.7%">400+</i>
+      <i class="ev-bar got" style="--w:50%">300</i>
     </div>
   </div>
   <div class="ev-row">

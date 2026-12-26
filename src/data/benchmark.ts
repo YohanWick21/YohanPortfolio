@@ -50,7 +50,7 @@ export const BM = {
     title: 'Against the plan',
     rows: [
       { l: 'Registrations', t: 'Target 300', tw: 50, g: '600+', gw: 100 },
-      { l: 'Delegates across two days', t: 'Target 150', tw: 25, g: '400+', gw: 66.7 },
+      { l: 'Delegates on day 1', t: 'Target 150', tw: 25, g: '300', gw: 50 },
     ],
   },
 
