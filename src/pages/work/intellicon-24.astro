@@ -53,6 +53,7 @@ const schema = {
   <section class="ic-sec ic-silver" aria-labelledby="ic-c">
     <div class="ic-in">
       <div class="ic-split"><h2 id="ic-c">{D.change.title}</h2><div>{D.change.body.map(t => <p>{t}</p>)}</div></div>
+      <p class="ic-flyer">{D.flyer}</p>
       <ul class="ic-stats">{D.stats.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}</ul>
     </div>
   </section>
@@ -79,6 +80,14 @@ const schema = {
         {D.idea.cats.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
       </div>
       <p class="ic-won">{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
+    </div>
+  </section>
+
+  <section class="ic-sec ic-navy" aria-labelledby="ic-g">
+    <div class="ic-in">
+      <h2 id="ic-g">{D.photos.title}</h2>
+      <ul class="ic-photos">{D.photos.items.map(([n, c, alt]) => <li><img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="514" height="289" loading="lazy" /><p>{c}</p></li>)}</ul>
+      <p class="ic-credit">{D.photos.credit}</p>
     </div>
   </section>
 

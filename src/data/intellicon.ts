@@ -17,10 +17,11 @@ export const IC = {
   change: {
     title: 'Every change moved everything.',
     body: [
-      'Developing the event plan was our side of the work, and the executive board changed the direction four times. Each time, I had to go back and rework my plan to fit. It was the hardest part of the job.',
+      'Developing the event plan was our side of the work, and the executive board changed the direction four times. Each time I had to rework the plan to fit, and nothing in it stayed the same.',
       'The version we settled on was the hardest one to run. Instead of one exhibition, we took AI sessions out to schools and a university in two cities, then brought everyone together for an ideathon and a panel discussion.',
     ],
   },
+  flyer: 'I was still changing the ideathon’s requirements on the day the flyer went out.',
   stats: [['600+', 'participants across both days and every venue'], ['5', 'venues, three in Kandy and two in Colombo'], ['20', 'teams in the ideathon'], ['11', 'partners: 5 financial and 6 in kind']],
   people: {
     title: 'Who I asked, and what for.',
@@ -45,7 +46,14 @@ export const IC = {
     lead: 'We chose an ideathon over a hackathon, so teams were judged on the idea and the pitch.',
     brief: ['The brief', 'Use AI to manage resources after a natural disaster.'],
     cats: [['School category', 'For students aged 16 to 19.'], ['Open category', 'For undergraduates and anyone interested in AI.']],
-    mentor: ['I mentored two teams.', 'One of them came first.'],
+    mentor: ['I mentored two teams.', 'One of them won the school category.'],
+  },
+  /* Small crops from the Media Unit's album. Swap for the original files when Yohan sends them. */
+  photos: {
+    title: 'What it looked like in the end.',
+    credit: 'Photos by Sulana Peiris, SLIIT Faculty of Computing Media Unit',
+    items: [['panel', 'The panel discussion', 'Five panellists on stools in front of the audience'], ['hall', 'A full hall at Curtin Colombo', 'Rows of students filling a lecture hall'], ['team', 'Teams working on their ideas', 'Three participants talking over an idea at a table'],
+      ['pitch', 'Pitching to the judges', 'A team at the front of the hall, one of them speaking into a microphone'], ['certificates', 'Handing out certificates', 'Students in white shirts receiving certificates'], ['committee', 'The organising committee', 'The organising committee together in event shirts']],
   },
   more: {
     title: 'The title said R&D and PR. I did a bit of everything.',
