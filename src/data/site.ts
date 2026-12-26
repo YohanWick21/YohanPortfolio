@@ -83,7 +83,7 @@ CARDS['hype-invention'] = { slug: 'hype-invention', category: 'content', cat: 'H
 P['hype-invention'] = { chip: 'Hype Invention', year: '2024 to 2026' };
 CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: 'AIESEC in SLIIT / Event Marketing', title: 'Benchmark 3.0: 600+ Registrations, Target 300',
   desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled both our registration target and our day 1 attendance target.',
-  tags: ['Event Leadership', 'Partnerships', 'Event Marketing'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
+  tags: ['Event Leadership', 'Partnerships', 'Event Marketing'], src: { src: '/assets/benchmark/benchmark-cover.webp', w: 1400, h: 875 } };
 P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
 CARDS['intellicon-24'] = { slug: 'intellicon-24', category: 'event', cat: 'AIESEC in SLIIT / AI, Events and Partnerships', title: 'IntelliCon ’24: 6 Venues, 600+ People',
   desc: 'I helped plan an AI event across six venues, brought in speakers and partners, compered, and ran an AI session for around 300 students.',

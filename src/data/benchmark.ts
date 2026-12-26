@@ -5,7 +5,7 @@
   Drop an image into public/assets/benchmark/ named exactly after the identifier below,
   for example public/assets/benchmark/benchmark-hero.jpg. Supported: .webp .jpg .jpeg .png.
   No code change is needed: the placeholder is replaced on the next build.
-  Optional: benchmark-card (Work page thumbnail), benchmark-video.mp4 (event section video).
+  Optional: benchmark-video.mp4 (event section video).
   Keep photos under about 300 KB each (resize to 1600px wide, export as webp or jpg).
 
   HOW TO EDIT TEXT
