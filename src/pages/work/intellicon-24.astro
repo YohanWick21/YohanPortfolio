@@ -6,7 +6,7 @@ import { P, ORDER } from '../../data/site';
 import { IC as D } from '../../data/intellicon';
 import '../../styles/intellicon.css';
 const i = ORDER.indexOf('intellicon-24'), prev = ORDER[i - 1], next = ORDER[i + 1];
-const R = D.route, Y = [40, 115, 190, 265, 340];
+const R = D.route, Y = [30, 94, 158, 222, 286, 350];
 const schema = {
   "@context": "https://schema.org", "@type": "CreativeWork", name: 'IntelliCon ’24', description: D.desc,
   url: new URL('/work/intellicon-24/', Astro.site).href,
@@ -21,7 +21,7 @@ const schema = {
       <p class="ic-crumb"><a href="/work/">Work</a> / IntelliCon ’24</p>
       <h1>{D.h1.map(l => <span>{l} </span>)}</h1>
       <div class="ic-route" role="img" aria-label={R.alt}>
-        <svg class="wide" viewBox="0 0 1200 400" aria-hidden="true">
+        <svg class="wide" viewBox="0 0 1200 404" aria-hidden="true">
           <g class="ln">
             <path pathLength="1" d="M0 130H130L170 210H250L290 90H370L410 270H490L530 190H610" />
             {Y.map(y => <path class="fan" pathLength="1" d={`M610 190L690 ${y}H955L1035 190`} />)}
@@ -31,7 +31,7 @@ const schema = {
           <text x="0" y="92">First plan: a tech</text><text x="0" y="114">exhibition, then the ideathon</text>
           <text x="330" y="318" text-anchor="middle" class="red">{R.changes}</text>
           {R.venues.map((v, k) => <text x="700" y={Y[k] - 11}>{v}</text>)}
-          <text x="690" y="385" class="dim">{R.day1}</text>
+          <text x="690" y="392" class="dim">{R.day1}</text>
           <circle class="dot" cx="1132" cy="190" r="17" />
           <text x="1200" y="236" text-anchor="end" class="b">{R.end[0]}</text><text x="1200" y="260" text-anchor="end">{R.end[1]}</text>
         </svg>
@@ -83,10 +83,17 @@ const schema = {
     </div>
   </section>
 
+  <section class="ic-sec ic-silver" aria-labelledby="ic-h">
+    <div class="ic-in ic-host">
+      <div><h2 id="ic-h">{D.host.title}</h2><p>{D.host.body}</p></div>
+      {D.host.imgs.map(([n, alt]) => <img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="1000" height="1250" loading="lazy" />)}
+    </div>
+  </section>
+
   <section class="ic-sec ic-navy" aria-labelledby="ic-g">
     <div class="ic-in">
       <h2 id="ic-g">{D.photos.title}</h2>
-      <ul class="ic-photos">{D.photos.items.map(([n, c, alt]) => <li><img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="514" height="289" loading="lazy" /><p>{c}</p></li>)}</ul>
+      <ul class="ic-photos">{D.photos.items.map(([n, c, alt]) => <li><img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="1200" height="675" loading="lazy" /><p>{c}</p></li>)}</ul>
       <p class="ic-credit">{D.photos.credit}</p>
     </div>
   </section>

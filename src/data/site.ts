@@ -85,8 +85,8 @@ CARDS['benchmark-3'] = { slug: 'benchmark-3', category: 'event campaign', cat: '
   desc: 'I led the 18-person committee behind AIESEC in SLIIT’s UI/UX event. We doubled both our registration target and our day 1 attendance target.',
   tags: ['Event Marketing', 'Partnerships', 'Leadership'], src: { src: '/assets/benchmark/benchmark-card.webp', w: 1800, h: 1083 } };
 P['benchmark-3'] = { chip: 'Benchmark 3.0', year: '2024' };
-CARDS['intellicon-24'] = { slug: 'intellicon-24', category: 'event', cat: 'AIESEC in SLIIT / Event Planning and PR', title: 'IntelliCon ’24: 5 Venues, 600+ People',
-  desc: 'I helped plan an AI event across five venues, bring in its speakers and partners, and teach 300 students the basics of AI.',
+CARDS['intellicon-24'] = { slug: 'intellicon-24', category: 'event', cat: 'AIESEC in SLIIT / Event Planning and PR', title: 'IntelliCon ’24: 6 Venues, 600+ People',
+  desc: 'I helped plan an AI event across six venues, bring in its speakers and partners, and teach 300 students the basics of AI.',
   tags: ['Event Planning', 'PR', 'Partnerships', 'Public Speaking'], src: { src: '/assets/intellicon/intellicon-card.webp', w: 1600, h: 1000 } };
 P['intellicon-24'] = { chip: 'IntelliCon ’24', year: '2024' };
 CARDS['arkive-labs'] = { slug: 'arkive-labs', category: 'branding', cat: 'Arkive Labs / Brand Strategy', title: 'Building Arkive Labs',
@@ -174,7 +174,7 @@ const a = L.about;
 /* Roles that were never on the old site. They sit after Benchmark and iGV. No dates yet for Assistant Secretary. */
 const withRoles = (l: any[]) => [...l.slice(0, 2),
   { tag: 'International', title: 'Platform Head - AIESEC in Malaysia', when: 'Oct 2025 - Feb 2026', desc: 'Looked after social media and website content, helped with campaigns and kept everything on brand.' },
-  { tag: 'Organising Committee', title: 'Vice President, R&D and PR - IntelliCon ’24', when: '2024', desc: 'Helped plan AIESEC in SLIIT’s AI event across five venues, and brought in speakers, mentors and partners. It drew 600+ participants.' },
+  { tag: 'Organising Committee', title: 'Vice President, R&D and PR - IntelliCon ’24', when: '2024', desc: 'Helped plan AIESEC in SLIIT’s AI event across six venues, brought in speakers and partners, and compered. It drew 600+ participants.' },
   { tag: 'Student community', title: 'Assistant Secretary - Software Engineering Student Community', desc: 'Served as Assistant Secretary of SLIIT’s student community for software engineering.' },
   ...l.slice(2)];
 export const ABOUT = {
