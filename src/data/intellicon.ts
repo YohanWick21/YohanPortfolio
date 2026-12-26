@@ -49,9 +49,12 @@ export const IC = {
     mentor: ['I mentored two teams.', 'One of them won the school category.'],
   },
   host: {
-    title: 'I had the microphone too.',
-    body: 'I was one of the comperes, so I also got to stand in front of the people we’d been inviting.',
-    imgs: [['compere', 'Yohan speaking into a microphone beside the lectern, in the IntelliCon ’24 committee shirt'], ['compere-2', 'Yohan at the lectern with a laptop and a microphone']],
+    title: 'Then I compered at Curtin.',
+    body: ['Compering is a different job from giving a session. Nobody has come to hear you. You’re there to keep the room with you between one thing and the next, and to make the people you’re introducing look good.',
+      'I’d also spent the run-up inviting speakers, mentors and partners, so I was introducing an event I’d helped put together.'],
+    img: ['intellicon-yohan', 'Yohan mid-sentence with a microphone, in the IntelliCon ’24 committee shirt and badge'],
+    beforeTitle: 'Other rooms I’ve done this in',
+    before: [['Toastmasters Gavel Club, Saudi Arabia', 'Where I learned to speak in public'], ['AIESEC in SLIIT', 'Hosted events'], ['Rotaract Club of SLIIT', 'Hosted the installation and several more events']],
   },
   photos: {
     title: 'What it looked like in the end.',

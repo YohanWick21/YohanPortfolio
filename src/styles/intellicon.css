@@ -10,6 +10,12 @@
 .ic p{margin:0;max-width:62ch}
 .ic-crumb{font-size:.95rem;color:var(--s);margin-bottom:clamp(1.6rem,4vw,3rem)!important}
 .ic-crumb a{color:inherit}
+.ic-hero,.ic-red{position:relative;overflow:hidden}.ic-hero .ic-in,.ic-red .ic-in{position:relative}
+.ic-logo{display:block;height:auto}.ic-logo.ic-mark{position:absolute;right:var(--pad);top:-.6rem;width:clamp(200px,20vw,290px)}
+.ic-chev{position:absolute;top:0;height:min(100%,62rem);width:auto;pointer-events:none}.ic-chev path{fill:none;stroke:#1B2A68;stroke-width:16;opacity:.5}
+.ic-chev.l{left:-15rem}.ic-chev.r{right:-13rem;transform:scaleX(-1)}
+.ic-red .ic-chev{height:100%;right:-1rem}.ic-red .ic-chev path{stroke:#fff;stroke-width:26;opacity:.16}
+.ic-route .sig path{stroke:none}
 .ic-hero{padding:clamp(7rem,11vw,9.5rem) 0 clamp(3rem,6vw,5.5rem)}
 .ic-sec{padding:clamp(3.6rem,8vw,7rem) 0}
 .ic-silver{background:var(--s);color:#05070F}.ic-navy{background:var(--n)}
@@ -37,8 +43,16 @@
 .ic-stats span{display:block;font-weight:600;line-height:1.45;max-width:24ch;min-height:4.4em}
 
 .ic-flyer{margin-top:clamp(2.4rem,6vw,4.6rem)!important;max-width:none!important;font:400 clamp(1.7rem,4.4vw,4rem)/1.2 'Krona One',sans-serif;letter-spacing:-.04em;color:#B80F1C;text-wrap:balance}
-.ic-host{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.7fr);gap:clamp(1rem,2.4vw,2.2rem);align-items:end}
-.ic-host div{align-self:start}.ic-host p{margin-top:1.4rem}.ic-host img{display:block;width:100%;height:auto}
+.ic-host{position:relative;padding-bottom:0;overflow:hidden}
+.ic-host .ic-in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,4vw,4rem);align-items:end}
+.ic-man{position:relative;margin:0;width:100%;max-width:36rem;justify-self:end}
+.ic-host img{position:relative;display:block;width:100%;height:auto}
+.ic-host-t{padding-bottom:clamp(3.6rem,8vw,7rem);align-self:center}
+.ic-host-t p{margin-top:1.3rem}.ic-host-t h3{margin-top:2.4rem}
+.ic-host ul{list-style:none;margin:.9rem 0 0;padding:0;max-width:62ch}
+.ic-host li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2rem 1.4rem;padding:.85rem 0;border-top:1.5px solid rgba(5,7,15,.3)}
+.ic-wave{position:absolute;top:0;height:74%;left:-8%;right:-34%;display:flex;align-items:center;justify-content:space-between}
+.ic-wave i{width:8px;height:var(--h);border-radius:8px;background:#A4ADBF}
 .ic-photos{list-style:none;margin:clamp(2rem,5vw,3.6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,2.4rem) clamp(.9rem,1.8vw,1.6rem)}
 .ic-photos img{display:block;width:100%;height:auto}.ic-photos p{margin-top:.6rem;font-weight:600}
 .ic-credit{margin-top:2rem!important;color:var(--s);font-size:.95rem}
@@ -77,21 +91,63 @@
 .foot.ic-foot .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .foot.ic-foot small,.foot.ic-foot small a{color:#fff;border-top-color:rgba(255,255,255,.35)}
 
-@media (prefers-reduced-motion:no-preference){
-  .ic-route .ln path{stroke-dasharray:1;animation:ic-draw 1.1s .5s cubic-bezier(.5,0,.3,1) both}
-  .ic-route .ln .fan{animation-delay:1.5s;animation-duration:.9s}.ic-route .ln .last{animation-delay:2.3s;animation-duration:.25s}
-  .ic-route .kink path{animation:ic-on .2s .75s both}
-  .ic-route .kink path:nth-child(2){animation-delay:.95s}.ic-route .kink path:nth-child(3){animation-delay:1.15s}.ic-route .kink path:nth-child(4){animation-delay:1.35s}
-  .ic-route .dot{animation:ic-on .25s 2.5s both}
-}
+.ic-photos li{overflow:hidden}
+
+/* ---------- motion: everything below only applies once .go is set ---------- */
+.go .ic-logo.ic-mark path{animation:ic-in .7s calc(var(--wait) + .15s) cubic-bezier(.2,.9,.2,1) both}
+.go .ic-logo.ic-mark .p1{--x:-60px;--y:20px}.go .ic-logo.ic-mark .p2{--x:60px;--y:-20px;animation-delay:calc(var(--wait) + .25s)}
+.go .ic-logo.ic-mark .p3{--x:-50px;--y:-23px;animation-delay:calc(var(--wait) + .45s)}.go .ic-logo.ic-mark .p4{--y:30px;animation-delay:calc(var(--wait) + .7s)}
+.go .ic-logo.ic-mark .p5{--y:-34px;animation:ic-in .5s calc(var(--wait) + .95s) cubic-bezier(.3,1.7,.5,1) both,ic-blink 4s calc(var(--wait) + 2.5s) infinite}
+.go .ic-logo.ic-mark .w path{--x:0;--y:0;animation-duration:.4s;animation-delay:calc(var(--wait) + 1.1s)}
+.go .ic-hero h1 span{animation:ic-rise .8s var(--wait) cubic-bezier(.2,.8,.2,1) both}
+.go .ic-hero h1 span+span{animation-delay:calc(var(--wait) + .18s)}
+.go .ic-chev path{animation:ic-lit 3.6s calc(var(--wait) + var(--k)*.28s) infinite}
+.go .ic-red .ic-chev path{animation-name:ic-lit2}
+.go .ic-route .ln path{stroke-dasharray:1;animation:ic-draw 1.2s calc(var(--wait) + .5s) cubic-bezier(.5,0,.3,1) both}
+.go .ic-route .ln .fan{animation-delay:calc(var(--wait) + 1.6s);animation-duration:.9s}.go .ic-route .ln .last{animation-delay:calc(var(--wait) + 2.4s);animation-duration:.25s}
+.go .ic-route .kink path{animation:ic-on .2s calc(var(--wait) + .8s) both}
+.go .ic-route .kink path:nth-child(2){animation-delay:calc(var(--wait) + 1s)}.go .ic-route .kink path:nth-child(3){animation-delay:calc(var(--wait) + 1.2s)}.go .ic-route .kink path:nth-child(4){animation-delay:calc(var(--wait) + 1.4s)}
+.go .ic-route .dot{transform-box:fill-box;transform-origin:center;animation:ic-on .25s calc(var(--wait) + 2.6s) both,ic-hit 5s calc(var(--wait) + 3s) infinite}
+.go .ic-route text{animation:ic-on .5s calc(var(--wait) + .3s) both}
+.go .ic-route text.v,.go .ic-route text.dim{animation-delay:calc(var(--wait) + 2s)}.go .ic-route text.red{animation-delay:calc(var(--wait) + 1.4s)}.go .ic-route text.e{animation-delay:calc(var(--wait) + 2.6s)}
+/* a signal keeps running along the route */
+.go .ic-route .sig path{stroke:#fff;stroke-width:8;stroke-dasharray:.07 2;stroke-dashoffset:.08;animation:5s calc(var(--wait) + 3s) linear infinite}
+.go .ic-route .sig .s1{animation-name:ic-s1}.go .ic-route .sig .s2{animation-name:ic-s2}.go .ic-route .sig .s3{animation-name:ic-s3;stroke-dasharray:.3 2;stroke-dashoffset:.31}
+
+.go [data-read] span{color:#A3AAB9;transition:color .25s}.go [data-read] span.on{color:#B80F1C}
+.go .ic-asks li h3,.go .ic-asks li p{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.go .ic-asks li:not(.seen) h3{transform:translateX(-2.5rem);opacity:0}.go .ic-asks li:not(.seen) p{transform:translateX(2.5rem);opacity:0}
+.go .ic-talk .room i{transform:scale(.25);opacity:.3;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s;transition-delay:calc(var(--d)*.07s)}
+.go .seen .room i{transform:none;opacity:1;animation:ic-hear 3.4s calc(2s + var(--d)*.09s) infinite paused}
+.go .now .room i,.go .now .me i{animation-play-state:running}
+.go .seen .me i{animation:ic-talk 3.4s 1.8s infinite paused}
+.go .ic-host img{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}.go .ic-host img:not(.seen){transform:translateY(14%);opacity:0}
+.go .ic-wave i{animation:ic-voice 1.1s calc(var(--k)*-.137s) ease-in-out infinite alternate paused}.go .ic-wave.now i{animation-play-state:running}
+.go .ic-won b{transition:clip-path .9s .25s cubic-bezier(.6,0,.2,1);clip-path:inset(-.2em 0)}.go .ic-won:not(.seen) b{clip-path:inset(-.2em 100% -.2em 0)}
+.go .ic-photos img{transition:clip-path .9s cubic-bezier(.6,0,.2,1),transform 1.3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.12s);clip-path:inset(0)}
+.go .ic-photos li:not(.seen) img{clip-path:inset(0 100% 0 0);transform:scale(1.14)}
+@keyframes ic-in{from{opacity:0;transform:translate(var(--x,0),var(--y,0))}to{opacity:1;transform:none}}
+@keyframes ic-rise{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
+@keyframes ic-blink{0%,88%,94%,100%{fill:#C40000}91%,97%{fill:#FF5A5A}}
+@keyframes ic-lit{0%,45%,100%{stroke:#1B2A68;opacity:.5}18%{stroke:#8793C9;opacity:.75}}
+@keyframes ic-lit2{0%,45%,100%{opacity:.16}18%{opacity:.6}}
+@keyframes ic-s1{from{stroke-dashoffset:.08}42%,to{stroke-dashoffset:-1.01}}
+@keyframes ic-s2{0%,41%{stroke-dashoffset:.08}78%,to{stroke-dashoffset:-1.01}}
+@keyframes ic-s3{0%,77%{stroke-dashoffset:.31}86%,to{stroke-dashoffset:-1.01}}
+@keyframes ic-hit{0%,84%,100%{transform:none}88%{transform:scale(1.6)}}
+@keyframes ic-hear{0%,30%,100%{transform:none;background:var(--s)}10%{transform:scale(1.35);background:#fff}}
+@keyframes ic-talk{0%,30%,100%{transform:none}8%{transform:scale(1.5)}}
+@keyframes ic-voice{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 @keyframes ic-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ic-on{from{opacity:0}to{opacity:1}}
 
 @media (max-width:860px){
   .ic-split,.ic-intro,.ic-talk,.ic-more,.ic-idea,.ic-asks li{grid-template-columns:minmax(0,1fr)}
   .ic-stats{grid-template-columns:1fr 1fr;align-items:start}.ic-stats li:first-child{grid-column:1/-1}.ic-stats li:last-child{grid-column:1/-1}.ic-stats span{min-height:0}.ic-stats li:last-child span{max-width:none}
-  .ic-host{grid-template-columns:1.4fr 1fr}.ic-host div{grid-column:1/-1;margin-bottom:.8rem}
   .ic-photos{grid-template-columns:1fr 1fr}.ic-photos p{font-size:.95rem;line-height:1.4}
+  .ic-logo.ic-mark{position:static;width:150px;margin-bottom:1.6rem}.ic-chev.l{display:none}.ic-chev.r{right:-12rem;height:34rem}
+  .ic-host .ic-in{grid-template-columns:minmax(0,1fr)}.ic-host-t{padding-bottom:0}.ic-man{max-width:20rem;justify-self:center}.ic-host li{grid-template-columns:1fr}
+  .ic-wave{left:-14%;right:-14%}.ic-wave i{width:5px}.ic-wave i:nth-child(even){display:none}
   .ic-route .wide{display:none}.ic-route .tall{display:block}
   .ic-route .tall p{font-weight:700;margin:0 0 .8rem}.ic-route .tall .dim{margin-top:.8rem}
   .ic-route .tall svg{max-width:320px}

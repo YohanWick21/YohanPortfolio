@@ -4,9 +4,13 @@ import Base from '../../layouts/Base.astro';
 import { ArrowUpRight } from 'lucide-react';
 import { P, ORDER } from '../../data/site';
 import { IC as D } from '../../data/intellicon';
+import IcLogo from '../../components/IcLogo.astro';
 import '../../styles/intellicon.css';
 const i = ORDER.indexOf('intellicon-24'), prev = ORDER[i - 1], next = ORDER[i + 1];
 const R = D.route, Y = [30, 94, 158, 222, 286, 350];
+/* Heights for the voice bars behind the compering photo: loud near the microphone, quiet at the edges */
+const WAVE = Array.from({ length: 48 }, (_, k) => Math.round(8 + 78 * Math.exp(-(((k - 30) / 14) ** 2)) * (0.45 + 0.55 * Math.abs(Math.sin(k * 1.9) * Math.cos(k * 0.73)))));
+const CHEV = [0, 1, 2];
 const schema = {
   "@context": "https://schema.org", "@type": "CreativeWork", name: 'IntelliCon ’24', description: D.desc,
   url: new URL('/work/intellicon-24/', Astro.site).href,
@@ -16,8 +20,19 @@ const schema = {
 ---
 <Base title={D.title} desc={D.desc} current="work" schema={schema} og="/assets/intellicon/intellicon-card.webp" footerClass="ic-foot">
 <div class="ic">
+<script is:inline>
+  /* Animations only switch on when JavaScript runs and the visitor hasn't asked for less motion */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const el = document.currentScript.parentElement;
+    el.classList.add('go');
+    el.style.setProperty('--wait', document.documentElement.classList.contains('pt-in') ? '.75s' : '.1s');
+  }
+</script>
   <header class="ic-hero">
+    <svg class="ic-chev l" viewBox="0 0 420 700" aria-hidden="true">{CHEV.map(k => <path style={`--k:${k}`} d={`M${k * 110 - 60} 0L${k * 110 + 130} 350L${k * 110 - 60} 700`} />)}</svg>
+    <svg class="ic-chev r" viewBox="0 0 420 700" aria-hidden="true">{CHEV.map(k => <path style={`--k:${k}`} d={`M${k * 110 - 60} 0L${k * 110 + 130} 350L${k * 110 - 60} 700`} />)}</svg>
     <div class="ic-in">
+      <IcLogo class="ic-mark" />
       <p class="ic-crumb"><a href="/work/">Work</a> / IntelliCon ’24</p>
       <h1>{D.h1.map(l => <span>{l} </span>)}</h1>
       <div class="ic-route" role="img" aria-label={R.alt}>
@@ -27,13 +42,18 @@ const schema = {
             {Y.map(y => <path class="fan" pathLength="1" d={`M610 190L690 ${y}H955L1035 190`} />)}
             <path class="last" pathLength="1" d="M1035 190H1120" />
           </g>
+          <g class="sig">
+            <path class="s1" pathLength="1" d="M0 130H130L170 210H250L290 90H370L410 270H490L530 190H610" />
+            {Y.map(y => <path class="s2" pathLength="1" d={`M610 190L690 ${y}H955L1035 190`} />)}
+            <path class="s3" pathLength="1" d="M1035 190H1120" />
+          </g>
           <g class="kink"><path d="M130 130L170 210" /><path d="M250 210L290 90" /><path d="M370 90L410 270" /><path d="M490 270L530 190" /></g>
           <text x="0" y="92">First plan: a tech</text><text x="0" y="114">exhibition, then the ideathon</text>
           <text x="330" y="318" text-anchor="middle" class="red">{R.changes}</text>
-          {R.venues.map((v, k) => <text x="700" y={Y[k] - 11}>{v}</text>)}
+          {R.venues.map((v, k) => <text class="v" x="700" y={Y[k] - 11}>{v}</text>)}
           <text x="690" y="392" class="dim">{R.day1}</text>
           <circle class="dot" cx="1132" cy="190" r="17" />
-          <text x="1200" y="236" text-anchor="end" class="b">{R.end[0]}</text><text x="1200" y="260" text-anchor="end">{R.end[1]}</text>
+          <text x="1200" y="236" text-anchor="end" class="b e">{R.end[0]}</text><text x="1200" y="260" text-anchor="end" class="e">{R.end[1]}</text>
         </svg>
         <div class="tall" aria-hidden="true">
           <p>{R.start}</p>
@@ -53,22 +73,34 @@ const schema = {
   <section class="ic-sec ic-silver" aria-labelledby="ic-c">
     <div class="ic-in">
       <div class="ic-split"><h2 id="ic-c">{D.change.title}</h2><div>{D.change.body.map(t => <p>{t}</p>)}</div></div>
-      <p class="ic-flyer">{D.flyer}</p>
-      <ul class="ic-stats">{D.stats.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}</ul>
+      <p class="ic-flyer" data-read>{D.flyer.split(' ').map(w => <><span>{w}</span>{' '}</>)}</p>
+      <ul class="ic-stats">{D.stats.map(([n, l]) => <li><b data-n>{n}</b><span>{l}</span></li>)}</ul>
     </div>
   </section>
 
   <section class="ic-sec" aria-labelledby="ic-p">
     <div class="ic-in">
       <div class="ic-split"><h2 id="ic-p">{D.people.title}</h2><p>{D.people.lead}</p></div>
-      <ul class="ic-asks">{D.people.rows.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul>
+      <ul class="ic-asks">{D.people.rows.map(([a, b]) => <li data-ic><h3>{a}</h3><p>{b}</p></li>)}</ul>
     </div>
   </section>
 
   <section class="ic-sec ic-navy" aria-labelledby="ic-t">
     <div class="ic-in ic-talk">
       <div><h2 id="ic-t">{D.talk.title}</h2>{D.talk.body.map(t => <p>{t}</p>)}</div>
-      <div role="img" aria-label={D.talk.alt}><p class="me"><i></i>{D.talk.me}</p><div class="room">{Array.from({ length: 300 }, () => <i></i>)}</div></div>
+      <div role="img" aria-label={D.talk.alt} data-ic data-loop><p class="me"><i></i>{D.talk.me}</p><div class="room">{Array.from({ length: 300 }, (_, k) => <i style={`--d:${Math.hypot((k % 25) - 12, Math.floor(k / 25) + 1).toFixed(1)}`}></i>)}</div></div>
+    </div>
+  </section>
+
+  <section class="ic-sec ic-silver ic-host" aria-labelledby="ic-h">
+    <div class="ic-in">
+      <div class="ic-host-t">
+        <h2 id="ic-h">{D.host.title}</h2>
+        {D.host.body.map(t => <p>{t}</p>)}
+        <h3>{D.host.beforeTitle}</h3>
+        <ul>{D.host.before.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      </div>
+      <div class="ic-man"><div class="ic-wave" aria-hidden="true">{WAVE.map((h, k) => <i style={`--h:${h}%;--k:${k}`}></i>)}</div><img data-ic src={`/assets/intellicon/${D.host.img[0]}.webp`} alt={D.host.img[1]} width="1045" height="1485" loading="lazy" /></div>
     </div>
   </section>
 
@@ -79,21 +111,14 @@ const schema = {
         <div class="brief"><h3>{D.idea.brief[0]}</h3><p>{D.idea.brief[1]}</p></div>
         {D.idea.cats.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
       </div>
-      <p class="ic-won">{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
-    </div>
-  </section>
-
-  <section class="ic-sec ic-silver" aria-labelledby="ic-h">
-    <div class="ic-in ic-host">
-      <div><h2 id="ic-h">{D.host.title}</h2><p>{D.host.body}</p></div>
-      {D.host.imgs.map(([n, alt]) => <img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="1000" height="1250" loading="lazy" />)}
+      <p class="ic-won" data-ic>{D.idea.mentor[0]} <b>{D.idea.mentor[1]}</b></p>
     </div>
   </section>
 
   <section class="ic-sec ic-navy" aria-labelledby="ic-g">
     <div class="ic-in">
       <h2 id="ic-g">{D.photos.title}</h2>
-      <ul class="ic-photos">{D.photos.items.map(([n, c, alt]) => <li><img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="1200" height="675" loading="lazy" /><p>{c}</p></li>)}</ul>
+      <ul class="ic-photos">{D.photos.items.map(([n, c, alt], k) => <li data-ic style={`--k:${k % 3}`}><img src={`/assets/intellicon/intellicon-${n}.webp`} alt={alt} width="1200" height="675" loading="lazy" /><p>{c}</p></li>)}</ul>
       <p class="ic-credit">{D.photos.credit}</p>
     </div>
   </section>
@@ -109,6 +134,7 @@ const schema = {
   </section>
 
   <section class="ic-sec ic-red" aria-labelledby="ic-a">
+    <svg class="ic-chev r" viewBox="0 0 420 700" aria-hidden="true">{CHEV.map(k => <path style={`--k:${k}`} d={`M${k * 110 - 60} 0L${k * 110 + 130} 350L${k * 110 - 60} 700`} />)}</svg>
     <div class="ic-in"><h2 id="ic-a">{D.award.t}</h2><p>{D.award.x}</p></div>
   </section>
 </div>
@@ -116,4 +142,5 @@ const schema = {
   <a href={`/work/${prev}/`}><span class="mono">Previous</span><span class="display">{P[prev].chip}</span></a>
   <a href={`/work/${next}/`}><span class="mono">Next</span><span class="display">{P[next].chip}</span></a>
 </nav>
+<script is:inline src="/intellicon.js"></script>
 </Base>

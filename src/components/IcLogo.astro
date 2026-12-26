@@ -1,0 +1,24 @@
+---
+/* IntelliCon '24 logo, redrawn as vectors from the event banner. Each piece is its own shape so it can be assembled on load. */
+interface Props { word?: boolean; class?: string }
+const { word = true, class: c = '' } = Astro.props;
+const id = 'icl' + Math.random().toString(36).slice(2, 7);
+---
+<svg class:list={['ic-logo', c]} viewBox={word ? '0 0 190 142' : '4 4 182 108'} role="img" aria-label="IntelliCon ’24 logo">
+  <defs>
+    <linearGradient id={id + 'a'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D5D68" /><stop offset=".45" stop-color="#B4B4BC" /><stop offset=".75" stop-color="#A2A2AA" /><stop offset="1" stop-color="#54545E" /></linearGradient>
+    <linearGradient id={id + 'b'} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A6A6E" /><stop offset=".5" stop-color="#BDBDC0" /><stop offset="1" stop-color="#5C5C60" /></linearGradient>
+  </defs>
+  <g stroke="#DADBE0" stroke-width="1.5" stroke-linejoin="round">
+    <path class="p1" fill={`url(#${id}a)`} d="M9.7 39.2 26.2 46.5V82.5L64.5 65.5 81.3 72.5 10.2 106.3Z" />
+    <path class="p2" fill={`url(#${id}a)`} d="M180 10.2V76.8L163 68V36.2L126 52.3 109 43.2Z" />
+    <path class="p3" fill={`url(#${id}b)`} d="M37.2 22.7 152.3 75.5V92.3L37.7 39Z" />
+    <path class="p4" fill={`url(#${id}a)`} d="M163.8 81.4 180.2 89.2V106.6L163.8 98.5Z" />
+    <path class="p5" fill="#C40000" stroke="#D98C8C" d="M9.7 9.5 26.4 17.6V35.3L9.7 27Z" />
+  </g>
+  {word && <g class="w" transform="translate(4 121) scale(.103)" fill="none" stroke="#F2F3F6" stroke-width="19" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M55 70V150" /><path d="M130 112V72L202 150V70" /><path d="M275 70H355M314 98V150" /><path d="M412 70H494M412 110H488M412 150H494" />
+    <path d="M563 70V108Q565 150 602 150H628" /><path d="M688 70V108Q690 150 727 150H753" /><path d="M815 70V150" /><path d="M962 70H916L882 98V122L916 150H962" />
+    <path d="M1048 70H1082L1112 95V125L1082 150H1048L1018 125V95Z" /><path d="M1174 112V72L1248 150V70" /><path d="M1393 76 1407 62" /><path d="M1482 70H1536Q1553 72 1550 92 1546 108 1522 108H1492Q1466 110 1467 134 1468 150 1490 150H1553" /><path d="M1604 70Q1606 108 1642 108H1680M1685 70V150" />
+  </g>}
+</svg>
