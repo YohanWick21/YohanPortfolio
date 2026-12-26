@@ -6,7 +6,6 @@ import VdThinking from '../../components/VdThinking';
 import { asset, P, ORDER } from '../../data/site';
 import { VD } from '../../data/verdentra';
 import '../../styles/verdentra.css';
-const cover = asset('verdentra-cover.jpg');
 const post = asset(VD.read.img);
 const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const T = VD.timeline;
@@ -19,7 +18,7 @@ const schema = {
   about: { "@type": "Organization", name: "Verdentra" },
 };
 ---
-<Base title={VD.seo.title} desc={VD.seo.desc} current="work" og={cover.src} schema={schema} footerClass="vd-foot">
+<Base title={VD.seo.title} desc={VD.seo.desc} current="work" og="/assets/verdentra-interns-cover.webp" schema={schema} footerClass="vd-foot">
 <div class="vd">
   <header class="vd-hero vd-in">
     <p class="vd-crumb"><a href="/work/">Work</a> / Verdentra</p>

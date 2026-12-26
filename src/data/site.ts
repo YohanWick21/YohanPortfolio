@@ -71,7 +71,7 @@ export type Slug = typeof ORDER[number];
 const L: any = legacy;
 export const P: Record<string, any> = { ...L.projects };
 export const CARDS: Record<string, any> = Object.fromEntries(L.cards.map((c: any) => [c.slug, c]));
-CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign event', img: 'verdentra-cover.jpg', cat: 'Verdentra / Employer Branding', badge: 'Current',
+CARDS.verdentra = { slug: 'verdentra', category: 'employer content campaign event', img: 'verdentra-cover.jpg', cat: 'Verdentra / Employer Branding', badge: 'Current', src: { src: '/assets/verdentra-interns-cover.webp', w: 1600, h: 1000 },
   title: 'Six Months Building a Brand From the Inside',
   desc: '',
   tags: ['Employer Branding', 'Social Media', 'Internal Comms', 'CSR'] };
