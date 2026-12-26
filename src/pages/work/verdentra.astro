@@ -9,7 +9,7 @@ import '../../styles/verdentra.css';
 const post = asset(VD.read.img);
 const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const T = VD.timeline;
-const wall = [['verdentra-cover.jpg', 'Third anniversary wallpaper'], ['verdentra-poson.jpg', 'Poson greeting'], ['verdentra-wallpaper.jpg', 'Culture wallpaper']].map(([s, tag]) => ({ ...asset(s), tag }));
+const wall = [['verdentra-poson.jpg', 'Poson greeting'], ['verdentra-wallpaper.jpg', 'Culture wallpaper']].map(([s, tag]) => ({ ...asset(s), tag }));
 const i = ORDER.indexOf('verdentra'), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
 const schema = {
   "@context": "https://schema.org", "@type": "CreativeWork", name: 'Six months at Verdentra', description: VD.seo.desc,

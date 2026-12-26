@@ -178,3 +178,5 @@
   .vd-role article{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.vd-post path.on{transition:none}.vd-notes li{transition:none}}
+/* Two pictures left on the wall: one row, equal heights (4:5 beside 16:9). Remove when more are added. */
+@media (min-width:700px){.vd-wall .gallery{columns:auto;display:grid;grid-template-columns:.8fr 1.777fr;gap:clamp(1rem,2vw,1.6rem)}}
