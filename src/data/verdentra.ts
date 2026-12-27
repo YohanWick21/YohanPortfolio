@@ -36,7 +36,7 @@ export const VD = {
     items: [
       { t: 'Social media', r: 'I own it', x: 'Ideas, writing, design and publishing, all the way through to reading the numbers.' },
       { t: 'Website and SEO', r: 'I run the content', x: 'Publishing the company blog and making sure pages are optimised for search.' },
-      { t: 'Internal comms', r: 'I own it', x: 'New joiner welcomes, announcements, greetings and wallpapers that keep the team in the loop.' },
+      { t: 'Internal comms', r: 'I own it', x: 'The monthly newsletter, new joiner welcomes, announcements, greetings and wallpapers that keep the team in the loop.' },
       { t: 'Events and engagement', r: 'I lead a committee of 9+', x: 'I was asked to take this on. It’s the side of the brand that only the team sees.', list: ['Movie night', 'Office trip', 'Diwali', 'Games night', 'Secret Santa'] },
       { t: 'CSR', r: 'I lead a committee of 9+', x: 'Verdentra Waves, our work outside the company. This Christmas we gave a children’s home essential school supplies, stationery and gifts for the children. I handled the coordination and the comms.' },
     ],
@@ -52,7 +52,7 @@ export const VD = {
   audiences: [
     { who: 'Clients', q: 'Do these people know their field?', a: 'Technical posts and articles written by our own engineers, with the thought leadership led by our COO.', img: 'verdentra-blog-post.jpg', alt: 'Verdentra blog post graphic about AI coding assistants losing context' },
     { who: 'Candidates', q: 'What is it really like to work there?', a: 'People who already work here, answering in their own words.', img: 'verdentra-interns-thesara.jpg', alt: 'Interns, Unfiltered post featuring Thesara Subasinghe' },
-    { who: 'The team', q: 'Is this a place I’m proud of?', a: 'Movie night, Diwali, games night, Secret Santa. Planned with the same care as anything public.', img: 'verdentra-movie-night.jpg', alt: 'Verdentra movie night poster' },
+    { who: 'The team', q: 'Is this a place I’m proud of?', a: 'Movie night, Diwali, games night, Secret Santa. Planned with the same care as anything public.', img: 'verdentra-diwali-office.jpg', alt: 'A colourful rangoli lit with candles on the floor below the Verdentra sign, for Diwali' },
   ],
 
   read: {
@@ -90,6 +90,7 @@ export const VD = {
   hard: {
     title: 'The one we nearly ran out of time for.',
     lead: 'Secret Santa, 18 December.',
+    img: 'verdentra-secret-santa-tree.jpg', alt: 'The office Christmas tree with wrapped Secret Santa presents underneath',
     beats: [
       { t: 'The problem', x: 'By the time we were ready to start, we realised the window was too short. It was also a stretch when not many people were in the office, which is a hard time to get anyone excited about anything.' },
       { t: 'What we did', x: 'We went ahead anyway. There wasn’t time for a slow build, so most of the hype came from word of mouth: people telling people, with fewer of them around to tell.' },

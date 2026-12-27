@@ -481,5 +481,35 @@
   "path": "assets/verdentra-wallpaper.webp",
   "w": 1365,
   "h": 768
+ },
+ "verdentra-diwali-office.jpg": {
+  "path": "assets/verdentra-diwali-office.webp",
+  "w": 720,
+  "h": 900
+ },
+ "verdentra-secret-santa-tree.jpg": {
+  "path": "assets/verdentra-secret-santa-tree.webp",
+  "w": 780,
+  "h": 1040
+ },
+ "verdentra-newsletter.jpg": {
+  "path": "assets/verdentra-newsletter.webp",
+  "w": 1400,
+  "h": 788
+ },
+ "verdentra-mens-day.jpg": {
+  "path": "assets/verdentra-mens-day.webp",
+  "w": 1080,
+  "h": 1350
+ },
+ "verdentra-games-day.jpg": {
+  "path": "assets/verdentra-games-day.webp",
+  "w": 1080,
+  "h": 1350
+ },
+ "verdentra-hr-intern.jpg": {
+  "path": "assets/verdentra-hr-intern.webp",
+  "w": 1080,
+  "h": 1424
  }
 }

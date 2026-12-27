@@ -178,5 +178,12 @@
   .vd-role article{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.vd-post path.on{transition:none}.vd-notes li{transition:none}}
-/* Two pictures left on the wall: one row, equal heights (4:5 beside 16:9). Remove when more are added. */
-@media (min-width:700px){.vd-wall .gallery{columns:auto;display:grid;grid-template-columns:.8fr 1.777fr;gap:clamp(1rem,2vw,1.6rem)}}
+/* The wall: newsletter and one post on the first row, three posts on the second, each row the same height */
+@media (min-width:1000px){
+  .vd-wall .gallery{columns:auto;display:flex;flex-wrap:wrap;gap:clamp(1rem,2vw,1.6rem)}
+  .vd-wall .g-item{width:auto;margin:0;--r:.8;flex:var(--r) 1 calc(var(--r)*23rem)}
+  .vd-wall .g-item:nth-child(1){--r:1.777}.vd-wall .g-item:nth-child(2){--r:0.8}.vd-wall .g-item:nth-child(3){--r:0.8}.vd-wall .g-item:nth-child(4){--r:0.758}
+}
+.vd-hard-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:clamp(1.6rem,5vw,5rem);align-items:end}
+.vd-hard-t img{width:100%;height:auto}
+@media (max-width:899px){.vd-hard-t{grid-template-columns:minmax(0,1fr)}.vd-hard-t img{max-width:16rem}}
