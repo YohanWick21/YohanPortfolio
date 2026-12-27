@@ -9,7 +9,7 @@ import '../../styles/verdentra.css';
 const post = asset(VD.read.img);
 const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const T = VD.timeline;
-const tree = asset(VD.hard.img);
+const tree = asset(VD.hard.img), santa = asset(VD.hard.team.img);
 const wall = [['verdentra-newsletter.jpg', 'Monthly Bytes, the company newsletter'], ['verdentra-mens-day.jpg', 'International Men’s Day'], ['verdentra-games-day.jpg', 'Games Day poster'], ['verdentra-hr-intern.jpg', 'Hiring post'], ['verdentra-poson.jpg', 'Poson greeting']].map(([s, tag]) => ({ ...asset(s), tag }));
 const i = ORDER.indexOf('verdentra'), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
 const schema = {
@@ -108,6 +108,13 @@ const schema = {
     </div>
   </section>
 
+  <section class="vd-sec vd-green" aria-labelledby="vd-ev">
+    <div class="vd-in">
+      <h2 id="vd-ev">{VD.events.title}</h2>
+      <ul class="vd-ev">{VD.events.items.map(e => { const im = asset(e.img); return <li style={`--r:${(im.w / im.h).toFixed(3)}`}><img src={im.src} alt={e.alt} width={im.w} height={im.h} loading="lazy" /><p>{e.c}</p></li>; })}</ul>
+    </div>
+  </section>
+
   <section class="vd-sec vd-yellow" aria-labelledby="vd-hard">
     <div class="vd-in">
       <div class="vd-hard-t">
@@ -115,6 +122,7 @@ const schema = {
         <img src={tree.src} alt={VD.hard.alt} width={tree.w} height={tree.h} loading="lazy" />
       </div>
       <div class="vd-hard">{VD.hard.beats.map(b => <div><h3>{b.t}</h3>{b.big && <p class="vd-big"><b>{b.big}</b> {b.of}</p>}<p>{b.x}</p></div>)}</div>
+      <img class="vd-santa" src={santa.src} alt={VD.hard.team.alt} width={santa.w} height={santa.h} loading="lazy" />
     </div>
   </section>
 

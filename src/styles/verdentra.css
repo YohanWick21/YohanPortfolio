@@ -187,3 +187,10 @@
 .vd-hard-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:clamp(1.6rem,5vw,5rem);align-items:end}
 .vd-hard-t img{width:100%;height:auto}
 @media (max-width:899px){.vd-hard-t{grid-template-columns:minmax(0,1fr)}.vd-hard-t img{max-width:16rem}}
+/* event photos: two rows, equal heights within each */
+.vd-ev{display:flex;flex-wrap:wrap;gap:clamp(1.2rem,2.2vw,1.9rem) clamp(.9rem,1.8vw,1.5rem);margin-top:clamp(2.2rem,4.5vw,3.8rem)!important}
+.vd-ev li{flex:var(--r) 1 calc(var(--r)*max(12rem,27vw))}
+.vd-ev img{width:100%;height:auto;display:block}
+.vd-ev p{margin-top:.6rem;font-weight:600}
+.vd-santa{width:100%;height:auto;margin-top:clamp(2.2rem,4.5vw,3.8rem)}
+@media (max-width:699px){.vd-ev li{flex:1 1 100%}}

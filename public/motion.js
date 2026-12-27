@@ -15,7 +15,7 @@
     /* pictures print over their colour block */
     ['article.pcard:not([data-cat]) .proof img', 'wipe', .12, 2], ['.wpost .proof>*', 'wipe', .12, 3], ['.more-grid .proof img', 'wipe', .1, 4],
     ['.ig-two .proof img,.ig-job.n3 .proof img', 'wipe', .14, 3], ['.ig-job:not(.n3) .proof img', 'wipe', .14, 3],
-    ['.bm-gallery .bm-frame img,.bm-event-more .bm-frame img', 'wipe', .1, 3], ['.vd-aud-i img', 'wipe', .12, 3], ['.vd-calls img', 'wipe', 0, 1],
+    ['.bm-gallery .bm-frame img,.bm-event-more .bm-frame img', 'wipe', .1, 3], ['.vd-aud-i img', 'wipe', .12, 3], ['.vd-calls img', 'wipe', 0, 1], ['.vd-ev img', 'wipe', .12, 2],
     /* rows */
     ['.vd-role article', 'row', 0, 1], ['.path-row,.xp-list>li', 'row', 0, 1], ['.phs-doubts li', 'row', 0, 1],
     /* small things pop in one at a time */

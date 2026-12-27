@@ -87,10 +87,21 @@ export const VD = {
     ],
   },
 
+  events: {
+    title: 'What the posters were for.',
+    items: [
+      { img: 'verdentra-trip-day.jpg', c: 'The office trip, day', alt: 'The team standing in a circle under the trees for an outdoor game' },
+      { img: 'verdentra-games-night.jpg', c: 'Carrom at games night', alt: 'Colleagues playing carrom around a board in the office' },
+      { img: 'verdentra-diwali-team.jpg', c: 'Diwali at the office', alt: 'A group selfie of the Verdentra team around a table at Diwali' },
+      { img: 'verdentra-trip-evening.jpg', c: 'The office trip, evening', alt: 'The team laughing and clapping at tables in the evening' },
+    ],
+  },
+
   hard: {
     title: 'The one we nearly ran out of time for.',
     lead: 'Secret Santa, 18 December.',
     img: 'verdentra-secret-santa-tree.jpg', alt: 'The office Christmas tree with wrapped Secret Santa presents underneath',
+    team: { img: 'verdentra-secret-santa-team.jpg', alt: 'A group selfie of the Verdentra team at Secret Santa' },
     beats: [
       { t: 'The problem', x: 'By the time we were ready to start, we realised the window was too short. It was also a stretch when not many people were in the office, which is a hard time to get anyone excited about anything.' },
       { t: 'What we did', x: 'We went ahead anyway. There wasn’t time for a slow build, so most of the hype came from word of mouth: people telling people, with fewer of them around to tell.' },

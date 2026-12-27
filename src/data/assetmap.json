@@ -511,5 +511,30 @@
   "path": "assets/verdentra-hr-intern.webp",
   "w": 1080,
   "h": 1424
+ },
+ "verdentra-trip-day.jpg": {
+  "path": "assets/verdentra-trip-day.webp",
+  "w": 1600,
+  "h": 1067
+ },
+ "verdentra-games-night.jpg": {
+  "path": "assets/verdentra-games-night.webp",
+  "w": 1100,
+  "h": 1375
+ },
+ "verdentra-diwali-team.jpg": {
+  "path": "assets/verdentra-diwali-team.webp",
+  "w": 1280,
+  "h": 960
+ },
+ "verdentra-trip-evening.jpg": {
+  "path": "assets/verdentra-trip-evening.webp",
+  "w": 1600,
+  "h": 1067
+ },
+ "verdentra-secret-santa-team.jpg": {
+  "path": "assets/verdentra-secret-santa-team.webp",
+  "w": 1280,
+  "h": 720
  }
 }
