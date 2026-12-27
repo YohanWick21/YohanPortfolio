@@ -25,7 +25,7 @@ export const VD = {
     inside: [
       { col: '4', m: 'September', d: '11 September', x: 'Movie night.', img: 'verdentra-movie-night.jpg', alt: 'Movie night poster' },
       { col: '5', m: 'October', d: '10 and 11 October', x: 'The annual office trip, two days in Wadduwa.', img: 'verdentra-office-trip.jpg', alt: 'Annual office trip poster' },
-      { col: '6', m: 'November', d: '9 November', x: 'Diwali at the office.' },
+      { col: '6', m: 'November', d: '6 November', x: 'Diwali at the office.' },
       { col: '7', m: 'December', d: '4 December', x: 'Games night.', more: [['18 December', 'Secret Santa.'], ['Christmas season', 'School supplies and gifts for a children’s home.']] },
     ],
     note: 'I lead the two committees behind all of these, with at least nine people in each.',
